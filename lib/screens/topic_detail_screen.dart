@@ -5,6 +5,7 @@ import '../models/bio_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/bio_diagram.dart';
+import '../widgets/tactile_components.dart';
 import '../widgets/topic_quiz_widget.dart';
 
 class TopicDetailScreen extends StatefulWidget {
@@ -206,46 +207,50 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 18),
           ],
 
-          _SectionHeading(Icons.menu_book_rounded, 'QUICK REVISION NOTES', accent),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: t.quickNotes
-                    .map((line) => Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                margin: const EdgeInsets.only(top: 8),
-                                width: 7,
-                                height: 7,
-                                decoration: BoxDecoration(
-                                  color: accent,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 11),
-                              Expanded(
-                                child: Text(
-                                  line,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge
-                                      ?.copyWith(
-                                        fontSize: 15 * ts,
-                                        height: 1.58,
-                                      ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ))
-                    .toList(),
-              ),
-            ),
+          CalloutSectionCard(
+            badge: 'NCERT KEY CONCEPT',
+            title: 'Quick Revision Notes',
+            accent: accent,
+            children: List.generate(t.quickNotes.length, (i) {
+              final line = t.quickNotes[i];
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(top: 3),
+                      width: 22,
+                      height: 22,
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: 0.14),
+                        shape: BoxShape.circle,
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        '${i + 1}',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: accent,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 11),
+                    Expanded(
+                      child: Text(
+                        line,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontSize: 15 * ts,
+                              height: 1.58,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
           ),
           const SizedBox(height: 18),
 

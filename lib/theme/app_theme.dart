@@ -44,6 +44,27 @@ class BioColors {
   static const Color borderLight = Color(0xFFE0E5E9);
 }
 
+/// Centralized Notebook Paper & Ink Tokens for Handwritten Notes.
+/// Matches the clean, high-readability warm-white ruled paper aesthetic
+/// without distracting spiral binding or thick side borders.
+class NotebookPaperTokens {
+  static const Color paperBg = Color(0xFFFFFFFF);
+  static const Color paperWarm = Color(0xFFFFFEF9);
+  static const Color ruledLine = Color(0xFFD6E4F0);
+  static const Color headerCoral = Color(0xFFFCA5A5);
+  static const Color inkBlack = Color(0xFF161A1E);
+  static const Color inkCharcoal = Color(0xFF1E242B);
+  static const Color inkTermUnderline = Color(0xFF0F2942);
+  static const Color highlightYellow = Color(0xFFFEF08A);
+  static const Color highlightGreen = Color(0xFFBBF7D0);
+  static const Color highlightOrange = Color(0xFFFED7AA);
+  static const Color highlightPink = Color(0xFFFBCFE8);
+  static const Color highlightBlue = Color(0xFFBAE6FD);
+  static const Color highlightPurple = Color(0xFFE9D5FF);
+  static const Color formulaBoxBg = Color(0xFFEFF6FF);
+  static const String handwritingFamily = 'Kalam';
+}
+
 class AppTheme {
   static ThemeData dark() {
     final scheme = ColorScheme.fromSeed(

@@ -32,12 +32,17 @@ class BioProgressRing extends StatelessWidget {
           SizedBox(
             width: size,
             height: size,
-            child: CircularProgressIndicator(
-              value: progress.clamp(0.0, 1.0),
-              strokeWidth: strokeWidth,
-              backgroundColor: bg,
-              valueColor: AlwaysStoppedAnimation<Color>(fg),
-              strokeCap: StrokeCap.round,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0.0, end: progress.clamp(0.0, 1.0)),
+              duration: const Duration(milliseconds: 600),
+              curve: Curves.easeOutCubic,
+              builder: (context, value, _) => CircularProgressIndicator(
+                value: value,
+                strokeWidth: strokeWidth,
+                backgroundColor: bg,
+                valueColor: AlwaysStoppedAnimation<Color>(fg),
+                strokeCap: StrokeCap.round,
+              ),
             ),
           ),
           ?child,
