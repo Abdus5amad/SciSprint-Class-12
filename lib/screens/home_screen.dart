@@ -16,6 +16,8 @@ import 'practice_screen.dart';
 import 'pyq_bank_screen.dart';
 import 'topic_detail_screen.dart';
 
+/// Home Dashboard matching the exact top-to-bottom reference screenshot layout,
+/// strictly tailored to **Class 12 PCB · CBSE (NCERT)**.
 class HomeScreen extends StatelessWidget {
   final AppState appState;
   final ValueChanged<int> onNavigateTab;
@@ -90,6 +92,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final allTopics = allBiologyTopics;
     final doneTopics = appState.completedTopicIds.length;
     final overallProgress =
@@ -110,91 +113,269 @@ class HomeScreen extends StatelessWidget {
         .toList();
 
     return Scaffold(
+      backgroundColor: isDark ? Colors.black : BioColors.bgLight,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 26),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
           children: [
             // 1. Header
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${_greeting()}, ${appState.studentName}',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontSize: 21,
-                            ),
+                        _greeting(),
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: isDark
+                              ? const Color(0xFF9CA3AF)
+                              : BioColors.textSecondaryLight,
+                        ),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        appState.studentName,
+                        style: TextStyle(
+                          fontSize: 27,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -0.6,
+                          height: 1.12,
+                          color: isDark
+                              ? Colors.white
+                              : BioColors.textPrimaryLight,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Class 12 PCB · BioSprint 12',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              fontSize: 12.5,
-                            ),
+                        'Class 12 PCB · CBSE (NCERT)',
+                        style: TextStyle(
+                          fontSize: 12.2,
+                          color: isDark
+                              ? const Color(0xFF9CA3AF)
+                              : BioColors.textSecondaryLight,
+                        ),
                       ),
                     ],
                   ),
                 ),
-                IconButton(
-                  tooltip: 'Settings',
-                  onPressed: () => onNavigateTab(4),
-                  style: IconButton.styleFrom(
-                    backgroundColor: Theme.of(context).cardTheme.color,
-                    side: BorderSide(color: Theme.of(context).dividerColor),
+                TactileScale(
+                  onTap: () => onNavigateTab(4),
+                  child: Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF181B23) : Colors.white,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isDark
+                            ? const Color(0xFF282C38)
+                            : BioColors.borderLight,
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.settings_outlined,
+                      size: 20,
+                      color: isDark ? Colors.white : BioColors.textPrimaryLight,
+                    ),
                   ),
-                  icon: const Icon(Icons.settings_rounded, size: 20),
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
 
-            // 2. Subjects & Mock Test (2×2 Grid)
-            const _Heading('Class 12 PCB'),
-            GridView.count(
-              crossAxisCount: 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              childAspectRatio: 1.48,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              children: [
-                for (final subj in BioSubject.values)
-                  _SubjectGridTile(
-                    subject: subj,
-                    appState: appState,
-                    onTap: () {
-                      appState.setActiveSubject(subj);
-                      onNavigateTab(1);
-                    },
+            // 2. CHOOSE YOUR SUBJECT (3 side-by-side tinted cards)
+            Text(
+              'CHOOSE YOUR SUBJECT',
+              style: TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.9,
+                color: isDark
+                    ? const Color(0xFF8A91A2)
+                    : BioColors.textSecondaryLight,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: BioSubject.values.asMap().entries.map((entry) {
+                final i = entry.key;
+                final subj = entry.value;
+                final subjTopics = topicsForSubject(subj);
+                final doneT = subjTopics
+                    .where((t) => appState.completedTopicIds.contains(t.id))
+                    .length;
+                final pct = subjTopics.isEmpty
+                    ? 0
+                    : ((doneT / subjTopics.length) * 100).round();
+
+                final (tintBg, badgeBg, borderCol) = switch (subj) {
+                  BioSubject.biology => (
+                      isDark
+                          ? const Color(0xFF0F261A)
+                          : const Color(0xFFE6F8EE),
+                      const Color(0xFF22C55E),
+                      const Color(0xFF22C55E),
+                    ),
+                  BioSubject.chemistry => (
+                      isDark
+                          ? const Color(0xFF0D2330)
+                          : const Color(0xFFE5F6FC),
+                      const Color(0xFF06B6D4),
+                      const Color(0xFF06B6D4),
+                    ),
+                  BioSubject.physics => (
+                      isDark
+                          ? const Color(0xFF191C36)
+                          : const Color(0xFFEEECFE),
+                      const Color(0xFF8F98F5),
+                      const Color(0xFF8F98F5),
+                    ),
+                };
+
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: i == 0 ? 0 : 4.5,
+                      right: i == 2 ? 0 : 4.5,
+                    ),
+                    child: TactileScale(
+                      onTap: () {
+                        appState.setActiveSubject(subj);
+                        onNavigateTab(1);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.fromLTRB(11, 13, 10, 12),
+                        decoration: BoxDecoration(
+                          color: tintBg,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: borderCol.withValues(alpha: 0.32),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: badgeBg,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Icon(
+                                subj.icon,
+                                size: 18,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              subj.label,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w800,
+                                color: isDark
+                                    ? Colors.white
+                                    : BioColors.textPrimaryLight,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '$doneT/${subjTopics.length} · $pct%',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: borderCol,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures()
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                _GridTile(
-                  icon: Icons.assignment_rounded,
-                  title: 'Full PCB Mock',
-                  subtitle: '20 mixed · 20 min',
-                  badge: 'LIVE',
-                  color: BioColors.warning,
-                  onTap: () => _openFullPcbMock(context),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 12),
+
+            // 3. Full PCB Mock Test horizontal bar card
+            TactileScale(
+              onTap: () => _openFullPcbMock(context),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
+                decoration: BoxDecoration(
+                  color: isDark ? const Color(0xFF151821) : Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: isDark
+                        ? const Color(0xFF262A36)
+                        : BioColors.borderLight,
+                  ),
                 ),
-              ],
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Full PCB Mock Test',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14.5,
+                              color: isDark
+                                  ? Colors.white
+                                  : BioColors.textPrimaryLight,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Bio + Chem + Phy · 20 mixed MCQs · 20 min',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: isDark
+                                  ? const Color(0xFF9CA3AF)
+                                  : BioColors.textSecondaryLight,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      color: BioColors.primary,
+                      size: 22,
+                    ),
+                  ],
+                ),
+              ),
             ),
             const SizedBox(height: 14),
 
-            // 3. Continue Learning hero gradient card
+            // 4. CONTINUE LEARNING large emerald gradient card with WHITE Resume pill
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(22),
                 gradient: const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF144B34), Color(0xFF0A241A)],
+                  colors: [Color(0xFF133824), Color(0xFF0D2318)],
                 ),
                 border: Border.all(
-                  color: BioColors.primary.withValues(alpha: 0.42),
+                  color: const Color(0xFF1E5C3B).withValues(alpha: 0.7),
                 ),
               ),
               child: Column(
@@ -202,35 +383,43 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Text(
-                        'CONTINUE LEARNING',
-                        style: TextStyle(
-                          color: BioColors.primary,
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: const Text(
+                          'CONTINUE LEARNING',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.7,
+                          ),
                         ),
                       ),
                       const Spacer(),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
+                            horizontal: 9, vertical: 4),
                         decoration: BoxDecoration(
-                          color: BioColors.warning.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(8),
+                          color: const Color(0xFF1F3828),
+                          borderRadius: BorderRadius.circular(999),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(Icons.local_fire_department_rounded,
-                                size: 13, color: BioColors.warning),
+                                size: 13, color: Color(0xFFFBBF24)),
                             const SizedBox(width: 3),
                             Text(
                               '${appState.streakDays}d streak',
                               style: const TextStyle(
-                                color: BioColors.warning,
+                                color: Colors.white,
                                 fontWeight: FontWeight.w800,
-                                fontSize: 11,
+                                fontSize: 10.5,
                               ),
                             ),
                           ],
@@ -238,165 +427,245 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 14),
                   Text(
-                    continueChapter?.title ?? continueTopic.subject.label,
+                    continueChapter != null
+                        ? 'Chapter ${continueChapter.ncertNumber}: ${continueChapter.title}'
+                        : continueTopic.subject.label,
                     style: const TextStyle(
-                      color: Color(0xFFA7F3D0),
+                      color: Color(0xFF9DE6BE),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 4),
                   Text(
                     continueTopic.title,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 18.5,
+                      fontSize: 20,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: -0.3,
+                      height: 1.2,
+                      letterSpacing: -0.35,
                     ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '${continueTopic.estimatedMinutes} min read · ${continueTopic.questions.length} Qs',
-                    style: const TextStyle(
-                      color: BioColors.textSecondaryDark,
-                      fontSize: 12,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => TopicDetailScreen(
-                            topic: continueTopic,
-                            appState: appState,
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Text(
+                        '${continueTopic.estimatedMinutes} min · ${continueTopic.questions.length} Qs',
+                        style: const TextStyle(
+                          color: Color(0xFFA8CBB7),
+                          fontSize: 12.2,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const Spacer(),
+                      TactileScale(
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => TopicDetailScreen(
+                                topic: continueTopic,
+                                appState: appState,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 18, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.play_arrow_rounded,
+                                  color: Colors.black, size: 18),
+                              SizedBox(width: 4),
+                              Text(
+                                'Resume',
+                                style: TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13.5,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      );
-                    },
-                    icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                    label: const Text('Resume Topic'),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: BioColors.primary,
-                      foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 10),
-                    ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 14),
 
-            // 4. Progress rings (2-col)
+            // 5. Progress pills (Daily Goal & Syllabus)
             Row(
               children: [
                 Expanded(
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          BioProgressRing(
-                            progress: goalProgress,
-                            size: 46,
-                            strokeWidth: 5,
-                            color: BioColors.chemistry,
-                            child: Text(
-                              '${(goalProgress * 100).round()}%',
-                              style: const TextStyle(
-                                  fontSize: 10.5, fontWeight: FontWeight.w800),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text('Daily Goal',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 13)),
-                                Text(
-                                  '${appState.studyMinutesToday}/${appState.studyGoalMinutes} min',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(fontSize: 11.5),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 13, vertical: 13),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF171A22) : Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: isDark
+                            ? const Color(0xFF252936)
+                            : BioColors.borderLight,
                       ),
+                    ),
+                    child: Row(
+                      children: [
+                        BioProgressRing(
+                          progress: goalProgress,
+                          size: 42,
+                          strokeWidth: 4.5,
+                          color: BioColors.primary,
+                          child: Text(
+                            '${(goalProgress * 100).round()}%',
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              fontFeatures: [FontFeature.tabularFigures()],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Daily Goal',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
+                                ),
+                              ),
+                              Text(
+                                '${appState.studyMinutesToday}/${appState.studyGoalMinutes} min',
+                                style: TextStyle(
+                                  fontSize: 11.2,
+                                  color: isDark
+                                      ? const Color(0xFF9CA3AF)
+                                      : BioColors.textSecondaryLight,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          BioProgressRing(
-                            progress: overallProgress,
-                            size: 46,
-                            strokeWidth: 5,
-                            color: BioColors.primary,
-                            child: Text(
-                              '${(overallProgress * 100).round()}%',
-                              style: const TextStyle(
-                                  fontSize: 10.5, fontWeight: FontWeight.w800),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text('Syllabus',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 13)),
-                                Text(
-                                  '$doneTopics/${allTopics.length} topics',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(fontSize: 11.5),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 13, vertical: 13),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF171A22) : Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: isDark
+                            ? const Color(0xFF252936)
+                            : BioColors.borderLight,
                       ),
+                    ),
+                    child: Row(
+                      children: [
+                        BioProgressRing(
+                          progress: overallProgress,
+                          size: 42,
+                          strokeWidth: 4.5,
+                          color: const Color(0xFF8F98F5),
+                          child: Text(
+                            '${(overallProgress * 100).round()}%',
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              fontFeatures: [FontFeature.tabularFigures()],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Syllabus',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
+                                ),
+                              ),
+                              Text(
+                                '$doneTopics/${allTopics.length} topics',
+                                style: TextStyle(
+                                  fontSize: 11.2,
+                                  color: isDark
+                                      ? const Color(0xFF9CA3AF)
+                                      : BioColors.textSecondaryLight,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 22),
 
-            // 5. Study Hub (2×2 Grid)
-            const _Heading('Study Hub'),
+            // 6. Quick Access (2×2 tall cards)
+            const _SectionTitle('Quick Access'),
             GridView.count(
               crossAxisCount: 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              childAspectRatio: 1.48,
+              crossAxisSpacing: 11,
+              mainAxisSpacing: 11,
+              childAspectRatio: 1.24,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                _GridTile(
-                  icon: Icons.draw_rounded,
+                _RefToolCard(
+                  icon: Icons.auto_awesome_rounded,
+                  iconBg: const Color(0xFF202242),
+                  iconColor: const Color(0xFF939CF8),
+                  title: 'Exam Booster',
+                  subtitle: 'Differences & Q&A',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => ExamBoosterScreen(appState: appState),
+                    ),
+                  ),
+                ),
+                _RefToolCard(
+                  icon: Icons.layers_rounded,
+                  iconBg: const Color(0xFF2B1C14),
+                  iconColor: const Color(0xFFFCA46E),
+                  title: 'Daily 10 Cards',
+                  subtitle: 'Active recall',
+                  onTap: () => _openDailyTenCards(context),
+                ),
+                _RefToolCard(
+                  icon: Icons.edit_note_rounded,
+                  iconBg: const Color(0xFF102A1C),
+                  iconColor: const Color(0xFF34D37B),
                   title: 'Handwritten Notes',
-                  subtitle: '37 chapters ready',
-                  badge: 'PCB',
-                  color: BioColors.chemistry,
+                  subtitle: '37 chapters & diagrams',
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) =>
@@ -404,148 +673,177 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                _GridTile(
-                  icon: Icons.history_edu_rounded,
-                  title: 'PYQ Board Bank',
-                  subtitle: '200B · 200C · 200P',
-                  badge: '600 Qs',
-                  color: BioColors.primary,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const PyqBankScreen()),
-                  ),
-                ),
-                _GridTile(
-                  icon: Icons.radio_button_checked_rounded,
+                _RefToolCard(
+                  icon: Icons.fact_check_outlined,
+                  iconBg: const Color(0xFF2E2712),
+                  iconColor: const Color(0xFFF5C842),
                   title: 'OMR Practice',
-                  subtitle: '10 sets / subject',
-                  badge: '${appState.omrResults.length} done',
-                  color: BioColors.physics,
+                  subtitle: '10 sets/subject · Timed',
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => OmrHubScreen(appState: appState),
                     ),
                   ),
                 ),
-                _GridTile(
-                  icon: Icons.style_rounded,
-                  title: 'Daily 10 Cards',
-                  subtitle: '${appState.masteredFlashcardCount} mastered',
-                  color: BioColors.warning,
-                  onTap: () => _openDailyTenCards(context),
-                ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 22),
 
-            // 6. Exam Prep Tools (2×2 Grid)
-            const _Heading('Exam Prep Tools'),
+            // 7. Exam Prep Tools (2×3 tall cards)
+            const _SectionTitle('Exam Prep Tools'),
             GridView.count(
               crossAxisCount: 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              childAspectRatio: 1.55,
+              crossAxisSpacing: 11,
+              mainAxisSpacing: 11,
+              childAspectRatio: 1.24,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                _GridTile(
-                  icon: Icons.bolt_rounded,
-                  title: 'Exam Booster',
-                  subtitle: 'Quick revision',
-                  color: BioColors.warning,
+                _RefToolCard(
+                  icon: Icons.history_edu_rounded,
+                  iconBg: const Color(0xFF102A1C),
+                  iconColor: const Color(0xFF34D37B),
+                  title: 'PYQ & Exam Bank',
+                  subtitle: '600 CBSE-pattern Qs',
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => ExamBoosterScreen(appState: appState),
-                    ),
+                    MaterialPageRoute(builder: (_) => const PyqBankScreen()),
                   ),
                 ),
-                _GridTile(
-                  icon: Icons.functions_rounded,
+                _RefToolCard(
+                  icon: Icons.calculate_outlined,
+                  iconBg: const Color(0xFF2B1C14),
+                  iconColor: const Color(0xFFFCA46E),
                   title: 'Formula Bank',
-                  subtitle: 'PCB equations',
-                  color: BioColors.chemistry,
+                  subtitle: 'Equations & Key Qs',
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => const FormulaBankScreen(),
                     ),
                   ),
                 ),
-                _GridTile(
-                  icon: Icons.biotech_rounded,
+                _RefToolCard(
+                  icon: Icons.hub_outlined,
+                  iconBg: const Color(0xFF1E2042),
+                  iconColor: const Color(0xFF939CF8),
                   title: 'Diagram Lab',
-                  subtitle: 'Zoomable figures',
-                  color: BioColors.primary,
+                  subtitle: 'Zoomable NCERT diagrams',
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => const DiagramLabScreen(),
                     ),
                   ),
                 ),
-                _GridTile(
-                  icon: Icons.psychology_rounded,
+                _RefToolCard(
+                  icon: Icons.lightbulb_outline_rounded,
+                  iconBg: const Color(0xFF2E2712),
+                  iconColor: const Color(0xFFF5C842),
                   title: 'Memory Tricks',
-                  subtitle: 'Mnemonics & A–Z',
-                  color: BioColors.physics,
+                  subtitle: 'Mnemonics & quick tables',
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => const MemoryTricksScreen(),
                     ),
                   ),
                 ),
+                _RefToolCard(
+                  icon: Icons.menu_book_outlined,
+                  iconBg: const Color(0xFF2B1C14),
+                  iconColor: const Color(0xFFFCA46E),
+                  title: 'Definitions',
+                  subtitle: 'A–Z & chapter terms',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const DefinitionsScreen(),
+                    ),
+                  ),
+                ),
+                _RefToolCard(
+                  icon: Icons.library_books_outlined,
+                  iconBg: const Color(0xFF102A1C),
+                  iconColor: const Color(0xFF34D37B),
+                  title: 'Practice & Mocks',
+                  subtitle: '20 mocks/subject',
+                  onTap: () => onNavigateTab(3),
+                ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 22),
 
-            // 7. Recently Studied
+            // 8. Recently Studied (horizontal strip, shown ONCE)
             if (recentTopics.isNotEmpty) ...[
-              const _Heading('Recently Studied'),
+              const _SectionTitle('Recently Studied'),
               SizedBox(
-                height: 82,
+                height: 92,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: recentTopics.length,
                   separatorBuilder: (_, _) => const SizedBox(width: 10),
                   itemBuilder: (_, i) {
                     final t = recentTopics[i];
-                    return SizedBox(
-                      width: 210,
-                      child: Card(
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(18),
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => TopicDetailScreen(
-                                topic: t,
-                                appState: appState,
-                              ),
-                            ),
+                    final isDone = appState.completedTopicIds.contains(t.id);
+                    return TactileScale(
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => TopicDetailScreen(
+                            topic: t,
+                            appState: appState,
                           ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
+                        ),
+                      ),
+                      child: Container(
+                        width: 228,
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: isDark ? const Color(0xFF171A22) : Colors.white,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: isDark
+                                ? const Color(0xFF252936)
+                                : BioColors.borderLight,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
                               children: [
                                 Text(
-                                  t.subject.label.toUpperCase(),
+                                  '${t.subject.label} · ${t.estimatedMinutes} min',
                                   style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w800,
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
                                     color: t.subject.color,
                                   ),
                                 ),
-                                const SizedBox(height: 3),
+                                const Spacer(),
                                 Text(
-                                  t.title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w700,
+                                  isDone ? 'Done' : 'In progress',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                    color: isDark
+                                        ? const Color(0xFF9CA3AF)
+                                        : BioColors.textSecondaryLight,
                                   ),
                                 ),
                               ],
                             ),
-                          ),
+                            const SizedBox(height: 6),
+                            Text(
+                              t.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w800,
+                                height: 1.25,
+                                color: isDark
+                                    ? Colors.white
+                                    : BioColors.textPrimaryLight,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     );
@@ -555,36 +853,70 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 16),
             ],
 
-            // 8. Daily Revision Test card
-            Card(
-              child: ListTile(
-                contentPadding: const EdgeInsets.all(14),
-                leading: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: BioColors.primary.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(12),
+            // 9. Daily Revision Test card
+            TactileScale(
+              onTap: () => _openDailyRevisionTest(context),
+              child: Container(
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  color: isDark ? const Color(0xFF171A22) : Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: isDark
+                        ? const Color(0xFF252936)
+                        : BioColors.borderLight,
                   ),
-                  child: const Icon(Icons.replay_circle_filled_rounded,
-                      color: BioColors.primary, size: 22),
                 ),
-                title: const Text(
-                  'Daily Revision Test',
-                  style: TextStyle(fontWeight: FontWeight.w800),
-                ),
-                subtitle: Text(
-                  'Accuracy ${appState.overallAccuracy.round()}% · ${appState.totalAttempted} Qs attempted · ${appState.mistakeQuestionIds.length} mistakes',
-                  style: const TextStyle(fontSize: 11.8),
-                ),
-                trailing: FilledButton(
-                  onPressed: () => _openDailyRevisionTest(context),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: BioColors.primary,
-                    foregroundColor: Colors.black,
-                    minimumSize: const Size(64, 36),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                  ),
-                  child: const Text('Start'),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF2B1C14),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.quiz_outlined,
+                        color: Color(0xFFFCA46E),
+                        size: 20,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Daily Revision Test',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14.5,
+                              color: isDark
+                                  ? Colors.white
+                                  : BioColors.textPrimaryLight,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '1,200 offline Qs · ${appState.masteredFlashcardCount} cards mastered',
+                            style: TextStyle(
+                              fontSize: 11.8,
+                              color: isDark
+                                  ? const Color(0xFF9CA3AF)
+                                  : BioColors.textSecondaryLight,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: isDark
+                          ? const Color(0xFF9CA3AF)
+                          : BioColors.textSecondaryLight,
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -595,123 +927,39 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _Heading extends StatelessWidget {
+class _SectionTitle extends StatelessWidget {
   final String text;
-  const _Heading(this.text);
+  const _SectionTitle(this.text);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 11),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 16.5),
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+            ),
       ),
     );
   }
 }
 
-class _SubjectGridTile extends StatelessWidget {
-  final BioSubject subject;
-  final AppState appState;
-  final VoidCallback onTap;
-
-  const _SubjectGridTile({
-    required this.subject,
-    required this.appState,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final chs = chaptersForSubject(subject);
-    final subjTopics = topicsForSubject(subject);
-    final doneT = subjTopics
-        .where((t) => appState.completedTopicIds.contains(t.id))
-        .length;
-    final pct = subjTopics.isEmpty ? 0 : ((doneT / subjTopics.length) * 100).round();
-
-    return TactileScale(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: subject.color.withValues(alpha: isDark ? 0.30 : 0.25),
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: subject.color.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(11),
-                  ),
-                  child: Icon(subject.icon, color: subject.color, size: 19),
-                ),
-                const Spacer(),
-                Text(
-                  '$pct%',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w900,
-                    color: subject.color,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  subject.label,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 15,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${chs.length} chapters · Notes',
-                  style: TextStyle(
-                    fontSize: 11.2,
-                    color: isDark
-                        ? BioColors.textSecondaryDark
-                        : BioColors.textSecondaryLight,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _GridTile extends StatelessWidget {
+class _RefToolCard extends StatelessWidget {
   final IconData icon;
+  final Color iconBg;
+  final Color iconColor;
   final String title;
   final String subtitle;
-  final String? badge;
-  final Color color;
   final VoidCallback onTap;
 
-  const _GridTile({
+  const _RefToolCard({
     required this.icon,
+    required this.iconBg,
+    required this.iconColor,
     required this.title,
     required this.subtitle,
-    this.badge,
-    required this.color,
     required this.onTap,
   });
 
@@ -722,77 +970,51 @@ class _GridTile extends StatelessWidget {
     return TactileScale(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
-          color: isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
+          color: isDark ? const Color(0xFF171A22) : Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isDark ? BioColors.borderDark : BioColors.borderLight,
+            color: isDark ? const Color(0xFF232734) : BioColors.borderLight,
           ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(11),
-                  ),
-                  child: Icon(icon, color: color, size: 19),
-                ),
-                const Spacer(),
-                if (badge != null)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
-                    decoration: BoxDecoration(
-                      color: color.withValues(alpha: 0.16),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      badge!,
-                      style: TextStyle(
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w900,
-                        color: color,
-                      ),
-                    ),
-                  )
-                else
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 13,
-                    color: isDark
-                        ? BioColors.textMutedDark
-                        : BioColors.textMutedLight,
-                  ),
-              ],
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: iconBg,
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: Icon(icon, color: iconColor, size: 19),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    fontSize: 13.8,
+                    fontSize: 14.2,
+                    height: 1.18,
+                    color: isDark ? Colors.white : BioColors.textPrimaryLight,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 3),
                 Text(
                   subtitle,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 11.2,
+                    height: 1.25,
                     color: isDark
-                        ? BioColors.textSecondaryDark
+                        ? const Color(0xFF9CA3AF)
                         : BioColors.textSecondaryLight,
                   ),
                 ),

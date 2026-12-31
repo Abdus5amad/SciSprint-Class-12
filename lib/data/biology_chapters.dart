@@ -5,6 +5,7 @@ import 'c12_chemistry_chapters.dart';
 import 'c12_chemistry_extra.dart';
 import 'c12_physics_chapters.dart';
 import 'c12_physics_extra.dart';
+import 'extra_flashcards.dart';
 
 /// Central validated Class 12 CBSE / NCERT rationalised PCB curriculum catalogue.
 /// Biology: 13 chapters · Chemistry: 10 chapters · Physics: 14 chapters.
@@ -38,10 +39,10 @@ List<BioChapter> chaptersForSubject(BioSubject subject) => switch (subject) {
 List<BioTopic> topicsForSubject(BioSubject subject) =>
     chaptersForSubject(subject).expand((c) => c.topics).toList(growable: false);
 
-List<BioFlashcard> flashcardsForSubject(BioSubject subject) =>
-    chaptersForSubject(subject)
-        .expand((c) => c.allFlashcards)
-        .toList(growable: false);
+List<BioFlashcard> flashcardsForSubject(BioSubject subject) => List.unmodifiable([
+      ...chaptersForSubject(subject).expand((c) => c.allFlashcards),
+      ...extraPcbFlashcards.where((fc) => fc.subject == subject),
+    ]);
 
 List<BioTopic> get allBiologyTopics =>
     allPcbChapters.expand((c) => c.topics).toList(growable: false);
@@ -49,8 +50,10 @@ List<BioTopic> get allBiologyTopics =>
 List<BioQuestion> get allBiologyQuestions =>
     allPcbChapters.expand((c) => c.allQuestions).toList(growable: false);
 
-List<BioFlashcard> get allBiologyFlashcards =>
-    allPcbChapters.expand((c) => c.allFlashcards).toList(growable: false);
+List<BioFlashcard> get allBiologyFlashcards => List.unmodifiable([
+      ...allPcbChapters.expand((c) => c.allFlashcards),
+      ...extraPcbFlashcards,
+    ]);
 
 BioTopic? findTopicById(String id) {
   for (final c in allPcbChapters) {
