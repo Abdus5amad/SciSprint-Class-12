@@ -179,14 +179,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
                       '${widget.appState.mistakeQuestionIds.length} to review',
                       style: const TextStyle(fontSize: 11.5),
                     ),
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              ProfileScreen(appState: widget.appState),
-                        ),
-                      );
-                    },
+                    onTap: () => ProfileScreen.openMistakeNotebook(
+                      context,
+                      widget.appState,
+                    ),
                   ),
                 ),
               ),

@@ -278,6 +278,25 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
             ),
             if (isExpanded) ...[
               const Divider(height: 1),
+              if (ch.onePageSummary.isNotEmpty)
+                ListTile(
+                  dense: true,
+                  leading: Icon(Icons.summarize_rounded, color: color, size: 20),
+                  title: Text(
+                    'Quick Revision Summary',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13.5,
+                      color: color,
+                    ),
+                  ),
+                  subtitle: Text(
+                    '${ch.onePageSummary.length} key takeaways',
+                    style: const TextStyle(fontSize: 11.5),
+                  ),
+                  trailing: Icon(Icons.open_in_new_rounded, color: color, size: 18),
+                  onTap: () => _showChapterSummary(context, ch, color),
+                ),
               ...ch.topics.map((t) => _buildTopicRow(context, t, color)),
             ],
           ],
@@ -332,6 +351,63 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
             Icon(Icons.bookmark_rounded, size: 18, color: color),
           const Icon(Icons.chevron_right_rounded, size: 20),
         ],
+      ),
+    );
+  }
+
+  void _showChapterSummary(BuildContext context, BioChapter ch, Color color) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.58,
+        minChildSize: 0.4,
+        maxChildSize: 0.88,
+        builder: (_, scroll) => ListView(
+          controller: scroll,
+          padding: const EdgeInsets.all(20),
+          children: [
+            Row(
+              children: [
+                Icon(Icons.summarize_rounded, color: color),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Ch ${ch.ncertNumber} · Quick Revision Summary',
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(color: color),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            ...ch.onePageSummary.map((line) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(top: 7),
+                        width: 7,
+                        height: 7,
+                        decoration:
+                            BoxDecoration(color: color, shape: BoxShape.circle),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          line,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
+                      ),
+                    ],
+                  ),
+                )),
+          ],
+        ),
       ),
     );
   }

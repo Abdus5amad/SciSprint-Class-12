@@ -8,23 +8,6 @@ import 'ch07_reproduction.dart';
 import 'ch08_heredity.dart';
 import 'ch13_our_environment.dart';
 
-/// Preserved Class 10 NCERT Biology foundation chapters (zero content removed).
-const List<BioChapter> foundationBiologyChapters = [
-  BioChapter(
-    id: 'ch05',
-    subject: BioSubject.biology,
-    ncertNumber: 5,
-    unitLabel: 'Foundation · NCERT Class 10',
-    title: 'Life Processes',
-    subtitle: 'Nutrition, Respiration, Transportation & Excretion',
-    iconName: 'favorite',
-    accentColorValue: 0xFF16A36A,
-    onePageSummary: [],
-    topics: [],
-    isFoundation: true,
-  ),
-];
-
 /// Full unified curriculum: Class 12 PCB + preserved Biology foundation chapters.
 final List<BioChapter> allBiologyChapters = [
   ...class12BiologyChapters,

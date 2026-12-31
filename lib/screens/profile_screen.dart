@@ -28,10 +28,6 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final totalTopics = allBiologyTopics.length;
     final doneTopics = appState.completedTopicIds.length;
-    final bookmarkedTopics = appState.bookmarkedTopicIds
-        .map(findTopicById)
-        .whereType<BioTopic>()
-        .toList();
     final mistakeQuestions = appState.mistakeQuestionIds
         .map(findQuestionById)
         .whereType<BioQuestion>()
@@ -136,16 +132,16 @@ class ProfileScreen extends StatelessWidget {
                   title: const Text('Mistake Notebook'),
                   subtitle: Text('${mistakeQuestions.length} questions saved'),
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => _openMistakeNotebook(context, mistakeQuestions),
+                  onTap: () => ProfileScreen.openMistakeNotebook(context, appState),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.bookmark_rounded,
                       color: BioColors.primary),
                   title: const Text('Bookmarked Topics'),
-                  subtitle: Text('${bookmarkedTopics.length} topics saved'),
+                  subtitle: Text('${appState.bookmarkedTopicIds.length} topics saved'),
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => _openBookmarks(context, bookmarkedTopics),
+                  onTap: () => _openBookmarks(context),
                 ),
               ],
             ),
@@ -395,105 +391,122 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  void _openMistakeNotebook(BuildContext context, List<BioQuestion> mistakes) {
+  static void openMistakeNotebook(BuildContext context, AppState appState) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('Mistake Notebook')),
-          body: mistakes.isEmpty
-              ? const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Text(
-                      'No mistakes yet! Missed questions from quizzes and mock tests appear here.',
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                )
-              : ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: mistakes.length,
-                  itemBuilder: (ctx, i) {
-                    final q = mistakes[i];
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(q.prompt,
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.w700)),
-                              const SizedBox(height: 6),
-                              Text('Answer: ${q.answer}',
-                                  style: const TextStyle(
-                                      color: BioColors.success,
-                                      fontWeight: FontWeight.w700)),
-                              const SizedBox(height: 4),
-                              Text(q.explanation),
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: TextButton.icon(
-                                  onPressed: () {
-                                    appState.removeMistake(q.id);
-                                    Navigator.of(ctx).pop();
-                                  },
-                                  icon: const Icon(Icons.check_rounded, size: 18),
-                                  label: const Text('Mark Revised'),
-                                ),
-                              ),
-                            ],
-                          ),
+        builder: (_) => ListenableBuilder(
+          listenable: appState,
+          builder: (ctx, _) {
+            final mistakes = appState.mistakeQuestionIds
+                .map(findQuestionById)
+                .whereType<BioQuestion>()
+                .toList();
+            return Scaffold(
+              appBar: AppBar(title: const Text('Mistake Notebook')),
+              body: mistakes.isEmpty
+                  ? const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(24),
+                        child: Text(
+                          'No mistakes yet! Missed questions from quizzes and mock tests appear here.',
+                          textAlign: TextAlign.center,
                         ),
                       ),
-                    );
-                  },
-                ),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: mistakes.length,
+                      itemBuilder: (_, i) {
+                        final q = mistakes[i];
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(q.prompt,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w700)),
+                                  const SizedBox(height: 6),
+                                  Text('Answer: ${q.answer}',
+                                      style: const TextStyle(
+                                          color: BioColors.success,
+                                          fontWeight: FontWeight.w700)),
+                                  const SizedBox(height: 4),
+                                  Text(q.explanation),
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: TextButton.icon(
+                                      onPressed: () =>
+                                          appState.removeMistake(q.id),
+                                      icon: const Icon(Icons.check_rounded,
+                                          size: 18),
+                                      label: const Text('Mark Revised'),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            );
+          },
         ),
       ),
     );
   }
 
-  void _openBookmarks(BuildContext context, List<BioTopic> topics) {
+  void _openBookmarks(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('Bookmarked Topics')),
-          body: topics.isEmpty
-              ? const Center(child: Text('No bookmarked topics yet.'))
-              : ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: topics.length,
-                  itemBuilder: (_, i) {
-                    final t = topics[i];
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Card(
-                        child: ListTile(
-                          leading: Icon(Icons.bookmark_rounded,
-                              color: t.subject.color),
-                          title: Text(t.title,
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w700)),
-                          subtitle: Text(
-                              findChapterById(t.chapterId)?.title ??
-                                  t.subject.label),
-                          trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => TopicDetailScreen(
-                                topic: t,
-                                appState: appState,
+        builder: (_) => ListenableBuilder(
+          listenable: appState,
+          builder: (_, _) {
+            final topics = appState.bookmarkedTopicIds
+                .map(findTopicById)
+                .whereType<BioTopic>()
+                .toList();
+            return Scaffold(
+              appBar: AppBar(title: const Text('Bookmarked Topics')),
+              body: topics.isEmpty
+                  ? const Center(child: Text('No bookmarked topics yet.'))
+                  : ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: topics.length,
+                      itemBuilder: (_, i) {
+                        final t = topics[i];
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Card(
+                            child: ListTile(
+                              leading: Icon(Icons.bookmark_rounded,
+                                  color: t.subject.color),
+                              title: Text(t.title,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w700)),
+                              subtitle: Text(
+                                  findChapterById(t.chapterId)?.title ??
+                                      t.subject.label),
+                              trailing: const Icon(Icons.chevron_right_rounded),
+                              onTap: () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => TopicDetailScreen(
+                                    topic: t,
+                                    appState: appState,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
+                        );
+                      },
+                    ),
+            );
+          },
         ),
       ),
     );
