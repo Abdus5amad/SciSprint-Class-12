@@ -247,7 +247,6 @@ class _NotebookReaderScreen extends StatefulWidget {
 
 class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
   final PageController _pc = PageController();
-  final TransformationController _zoomCtrl = TransformationController();
   int _page = 0;
   bool _fullscreen = false;
 
@@ -259,16 +258,7 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
   @override
   void dispose() {
     _pc.dispose();
-    _zoomCtrl.dispose();
     super.dispose();
-  }
-
-  void _toggleDoubleTapZoom() {
-    if (_zoomCtrl.value != Matrix4.identity()) {
-      _zoomCtrl.value = Matrix4.identity();
-    } else {
-      _zoomCtrl.value = Matrix4.identity()..scaleByDouble(1.9, 1.9, 1, 1);
-    }
   }
 
   @override
@@ -315,29 +305,21 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                 Expanded(
                   child: PageView.builder(
                     controller: _pc,
-                    onPageChanged: (i) {
-                      _zoomCtrl.value = Matrix4.identity();
-                      setState(() => _page = i);
-                    },
+                    onPageChanged: (i) => setState(() => _page = i),
                     itemCount: _totalPages,
                     itemBuilder: (_, idx) {
-                      // Page 0: Cropped border-free high-res illustrated sheet (if present)
                       if (widget.sheetAsset != null && idx == 0) {
-                        return GestureDetector(
-                          onDoubleTap: _toggleDoubleTapZoom,
-                          child: InteractiveViewer(
-                            transformationController: _zoomCtrl,
-                            minScale: 1.0,
-                            maxScale: 4.5,
-                            child: Container(
-                              color: const Color(0xFFFFFCF5),
-                              alignment: Alignment.topCenter,
-                              child: SingleChildScrollView(
-                                child: Image.asset(
-                                  widget.sheetAsset!,
-                                  width: double.infinity,
-                                  fit: BoxFit.fitWidth,
-                                ),
+                        return _ZoomablePage(
+                          key: ValueKey('sheet_${ch.id}'),
+                          maxScale: 4.5,
+                          child: Container(
+                            color: const Color(0xFFFFFCF5),
+                            alignment: Alignment.topCenter,
+                            child: SingleChildScrollView(
+                              child: Image.asset(
+                                widget.sheetAsset!,
+                                width: double.infinity,
+                                fit: BoxFit.fitWidth,
                               ),
                             ),
                           ),
@@ -346,51 +328,47 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
 
                       final logicalIdx = idx - _hasSheet;
                       final isSummary = logicalIdx == 0;
-                      return GestureDetector(
-                        onDoubleTap: _toggleDoubleTapZoom,
-                        child: InteractiveViewer(
-                          transformationController: _zoomCtrl,
-                          minScale: 1.0,
-                          maxScale: 4.0,
-                          child: Container(
-                            width: double.infinity,
-                            color: const Color(0xFFFFFCF5),
-                            child: CustomPaint(
-                              painter: _CleanRuledPainter(),
-                              child: ListView(
-                                padding: const EdgeInsets.fromLTRB(
-                                    18, 18, 18, 28),
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        '${ch.subject.label.toUpperCase()} · CH ${ch.ncertNumber}',
-                                        style: const TextStyle(
-                                          color: Color(0xFFBE185D),
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 0.7,
-                                        ),
+                      return _ZoomablePage(
+                        key: ValueKey('page_${ch.id}_$idx'),
+                        maxScale: 4.0,
+                        child: Container(
+                          width: double.infinity,
+                          color: const Color(0xFFFFFCF5),
+                          child: CustomPaint(
+                            painter: _CleanRuledPainter(),
+                            child: ListView(
+                              padding:
+                                  const EdgeInsets.fromLTRB(18, 18, 18, 28),
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      '${ch.subject.label.toUpperCase()} · CH ${ch.ncertNumber}',
+                                      style: const TextStyle(
+                                        color: Color(0xFFBE185D),
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: 0.7,
                                       ),
-                                      const Spacer(),
-                                      Text(
-                                        'Reader Page ${idx + 1} / $_totalPages',
-                                        style: const TextStyle(
-                                          color: Color(0xFF64748B),
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w700,
-                                        ),
+                                    ),
+                                    const Spacer(),
+                                    Text(
+                                      'Reader Page ${idx + 1} / $_totalPages',
+                                      style: const TextStyle(
+                                        color: Color(0xFF64748B),
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w700,
                                       ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 12),
-                                  if (isSummary)
-                                    ..._buildSummaryPage(ch)
-                                  else
-                                    ..._buildTopicPage(
-                                        ch, ch.topics[logicalIdx - 1]),
-                                ],
-                              ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+                                if (isSummary)
+                                  ..._buildSummaryPage(ch)
+                                else
+                                  ..._buildTopicPage(
+                                      ch, ch.topics[logicalIdx - 1]),
+                              ],
                             ),
                           ),
                         ),
@@ -686,3 +664,51 @@ class _MiniRuledPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
+
+class _ZoomablePage extends StatefulWidget {
+  final Widget child;
+  final double maxScale;
+
+  const _ZoomablePage({
+    super.key,
+    required this.child,
+    this.maxScale = 4.0,
+  });
+
+  @override
+  State<_ZoomablePage> createState() => _ZoomablePageState();
+}
+
+class _ZoomablePageState extends State<_ZoomablePage> {
+  final TransformationController _ctrl = TransformationController();
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _toggleZoom() {
+    if (_ctrl.value.getMaxScaleOnAxis() > 1.05) {
+      _ctrl.value = Matrix4.identity();
+    } else {
+      _ctrl.value = Matrix4.identity()..scaleByDouble(1.9, 1.9, 1.0, 1.0);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onDoubleTap: _toggleZoom,
+      child: InteractiveViewer(
+        transformationController: _ctrl,
+        minScale: 1.0,
+        maxScale: widget.maxScale,
+        panEnabled: true,
+        scaleEnabled: true,
+        child: widget.child,
+      ),
+    );
+  }
+}
+
