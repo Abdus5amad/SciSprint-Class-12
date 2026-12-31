@@ -25,7 +25,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     }
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => _FlashcardPlayerScreen(
+        builder: (_) => FlashcardPlayerScreen(
           title: title,
           cards: cards,
           appState: widget.appState,
@@ -252,29 +252,37 @@ class _SmartDeckCard extends StatelessWidget {
   }
 }
 
-class _FlashcardPlayerScreen extends StatefulWidget {
+class FlashcardPlayerScreen extends StatefulWidget {
   final String title;
   final List<BioFlashcard> cards;
   final AppState appState;
 
-  const _FlashcardPlayerScreen({
+  const FlashcardPlayerScreen({
+    super.key,
     required this.title,
     required this.cards,
     required this.appState,
   });
 
   @override
-  State<_FlashcardPlayerScreen> createState() => _FlashcardPlayerScreenState();
+  State<FlashcardPlayerScreen> createState() => _FlashcardPlayerScreenState();
 }
 
-class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
+class _FlashcardPlayerScreenState extends State<FlashcardPlayerScreen> {
+  late List<BioFlashcard> _deck;
   int _idx = 0;
   bool _showBack = false;
   int _knownCount = 0;
   int _reviseCount = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    _deck = List<BioFlashcard>.from(widget.cards);
+  }
+
   void _rate(bool knowIt) {
-    final card = widget.cards[_idx];
+    final card = _deck[_idx];
     widget.appState.reviewFlashcard(cardId: card.id, knowIt: knowIt);
     setState(() {
       if (knowIt) {
@@ -287,29 +295,98 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
     });
   }
 
+  void _shuffle() {
+    setState(() {
+      _deck.shuffle();
+      _idx = 0;
+      _showBack = false;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Deck shuffled!')),
+    );
+  }
+
+  Future<bool> _confirmExit() async {
+    if (_idx >= _deck.length || (_knownCount == 0 && _reviseCount == 0)) {
+      return true;
+    }
+    final res = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Exit Flashcards?'),
+        content: Text(
+          'Your reviewed cards ($_knownCount Know, $_reviseCount Don’t Know) are already saved.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Stay'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Exit'),
+          ),
+        ],
+      ),
+    );
+    return res ?? false;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final finished = _idx >= widget.cards.length;
-    return Scaffold(
+    final finished = _idx >= _deck.length;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final leave = await _confirmExit();
+        if (leave && context.mounted) Navigator.of(context).pop();
+      },
+      child: Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
         actions: finished
             ? null
             : [
                 IconButton(
+                  tooltip: 'Shuffle deck',
+                  onPressed: _shuffle,
+                  icon: const Icon(Icons.shuffle_rounded),
+                ),
+                IconButton(
+                  tooltip: 'Previous card',
+                  onPressed: _idx == 0
+                      ? null
+                      : () => setState(() {
+                            _idx--;
+                            _showBack = false;
+                          }),
+                  icon: const Icon(Icons.chevron_left_rounded),
+                ),
+                IconButton(
+                  tooltip: 'Next card',
+                  onPressed: _idx + 1 >= _deck.length
+                      ? null
+                      : () => setState(() {
+                            _idx++;
+                            _showBack = false;
+                          }),
+                  icon: const Icon(Icons.chevron_right_rounded),
+                ),
+                IconButton(
                   tooltip: 'Save flashcard',
                   onPressed: () {
                     widget.appState
-                        .toggleFlashcardBookmark(widget.cards[_idx].id);
+                        .toggleFlashcardBookmark(_deck[_idx].id);
                     setState(() {});
                   },
                   icon: Icon(
                     widget.appState.savedFlashcardIds
-                            .contains(widget.cards[_idx].id)
+                            .contains(_deck[_idx].id)
                         ? Icons.bookmark_rounded
                         : Icons.bookmark_border_rounded,
                     color: widget.appState.savedFlashcardIds
-                            .contains(widget.cards[_idx].id)
+                            .contains(_deck[_idx].id)
                         ? BioColors.primary
                         : null,
                   ),
@@ -350,18 +427,18 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                 children: [
                   Row(
                     children: [
-                      Text('Card ${_idx + 1} / ${widget.cards.length}',
+                      Text('Card ${_idx + 1} / ${_deck.length}',
                           style: const TextStyle(fontWeight: FontWeight.w800)),
                       const Spacer(),
                       Chip(
-                        backgroundColor: widget.cards[_idx].subject.color
+                        backgroundColor: _deck[_idx].subject.color
                             .withValues(alpha: 0.14),
                         labelStyle: TextStyle(
-                          color: widget.cards[_idx].subject.color,
+                          color: _deck[_idx].subject.color,
                           fontWeight: FontWeight.w800,
                           fontSize: 11,
                         ),
-                        label: Text(widget.cards[_idx].subject.label),
+                        label: Text(_deck[_idx].subject.label),
                         visualDensity: VisualDensity.compact,
                       ),
                     ],
@@ -370,10 +447,10 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: LinearProgressIndicator(
-                      value: (_idx + 1) / widget.cards.length,
+                      value: (_idx + 1) / _deck.length,
                       minHeight: 6,
                       valueColor: AlwaysStoppedAnimation<Color>(
-                          widget.cards[_idx].subject.color),
+                          _deck[_idx].subject.color),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -386,7 +463,7 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                         tween: Tween<double>(end: _showBack ? math.pi : 0),
                         builder: (context, angle, _) {
                           final isBack = angle > math.pi / 2;
-                          final accent = widget.cards[_idx].subject.color;
+                          final accent = _deck[_idx].subject.color;
                           return Transform(
                             alignment: Alignment.center,
                             transform: Matrix4.identity()
@@ -443,8 +520,8 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                                     const SizedBox(height: 18),
                                     Text(
                                       isBack
-                                          ? widget.cards[_idx].back
-                                          : widget.cards[_idx].front,
+                                          ? _deck[_idx].back
+                                          : _deck[_idx].front,
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         fontSize: 20,
@@ -509,6 +586,7 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                 ],
               ),
             ),
+      ),
     );
   }
 }

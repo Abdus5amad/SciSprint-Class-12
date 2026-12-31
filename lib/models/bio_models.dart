@@ -26,9 +26,9 @@ extension BioSubjectX on BioSubject {
       };
 
   Color get color => switch (this) {
-        BioSubject.biology => const Color(0xFF16A36A),
-        BioSubject.chemistry => const Color(0xFF6D28D9),
-        BioSubject.physics => const Color(0xFF2563EB),
+        BioSubject.biology => const Color(0xFF19C77A),
+        BioSubject.chemistry => const Color(0xFF06B6D4),
+        BioSubject.physics => const Color(0xFFA855F7),
       };
 
   IconData get icon => switch (this) {

@@ -24,6 +24,8 @@ class AppState extends ChangeNotifier {
   static const _kStudyMinutesToday = 'study_minutes_today';
   static const _kTotalStudyMinutes = 'total_study_minutes';
   static const _kTestResults = 'test_results';
+  static const _kOmrResults = 'omr_results';
+  static const _kHandwrittenBookmarks = 'handwritten_bookmarks';
   static const _kCompletedMockIds = 'completed_mock_ids';
   static const _kDailyQDate = 'daily_q_date';
   static const _kDailyQChoice = 'daily_q_choice';
@@ -34,7 +36,7 @@ class AppState extends ChangeNotifier {
   bool onboardingDone = false;
   String studentName = 'Student';
   int studyGoalMinutes = 30;
-  bool isDarkMode = false;
+  bool isDarkMode = true;
   double textScale = 1.0; // 0.9, 1.0, 1.15, 1.3
   bool notificationsEnabled = true;
 
@@ -43,12 +45,14 @@ class AppState extends ChangeNotifier {
   final Set<String> completedTopicIds = {};
   final List<String> recentTopicIds = [];
   final Set<String> bookmarkedTopicIds = {};
+  final Set<String> handwrittenBookmarks = {};
   final Set<String> savedFlashcardIds = {};
   final Set<String> savedQuestionIds = {};
   final Set<String> mistakeQuestionIds = {};
   final Set<String> completedMockTestIds = {};
   final Map<String, FlashcardProgress> flashcardProgress = {};
   final List<TestResult> testResults = [];
+  final List<TestResult> omrResults = [];
 
   int totalAttempted = 0;
   int totalCorrect = 0;
@@ -81,7 +85,7 @@ class AppState extends ChangeNotifier {
     onboardingDone = p.getBool(_kOnboardingDone) ?? false;
     studentName = p.getString(_kStudentName) ?? 'Student';
     studyGoalMinutes = p.getInt(_kStudyGoal) ?? 30;
-    isDarkMode = p.getBool(_kDarkMode) ?? false;
+    isDarkMode = p.getBool(_kDarkMode) ?? true;
     textScale = p.getDouble(_kTextScale) ?? 1.0;
     notificationsEnabled = p.getBool(_kNotifications) ?? true;
 
@@ -94,6 +98,9 @@ class AppState extends ChangeNotifier {
     bookmarkedTopicIds
       ..clear()
       ..addAll(p.getStringList(_kBookmarkedTopics) ?? const []);
+    handwrittenBookmarks
+      ..clear()
+      ..addAll(p.getStringList(_kHandwrittenBookmarks) ?? const []);
     savedFlashcardIds
       ..clear()
       ..addAll(p.getStringList(_kSavedCards) ?? const []);
@@ -138,6 +145,19 @@ class AppState extends ChangeNotifier {
         for (final item in decoded) {
           if (item is Map<String, dynamic>) {
             testResults.add(TestResult.fromJson(item));
+          }
+        }
+      } catch (_) {}
+    }
+
+    omrResults.clear();
+    final rawOmr = p.getString(_kOmrResults);
+    if (rawOmr != null && rawOmr.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(rawOmr) as List<dynamic>;
+        for (final item in decoded) {
+          if (item is Map<String, dynamic>) {
+            omrResults.add(TestResult.fromJson(item));
           }
         }
       } catch (_) {}
@@ -380,16 +400,39 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void toggleHandwrittenBookmark(String noteId) {
+    if (!handwrittenBookmarks.add(noteId)) {
+      handwrittenBookmarks.remove(noteId);
+    }
+    _prefs?.setStringList(
+        _kHandwrittenBookmarks, handwrittenBookmarks.toList());
+    notifyListeners();
+  }
+
+  void saveOmrResult(TestResult result) {
+    omrResults.insert(0, result);
+    if (omrResults.length > 50) {
+      omrResults.removeRange(50, omrResults.length);
+    }
+    final mins = (result.secondsTaken / 60).ceil().clamp(1, 60);
+    addStudyMinutes(mins);
+    final encoded = jsonEncode(omrResults.map((r) => r.toJson()).toList());
+    _prefs?.setString(_kOmrResults, encoded);
+    notifyListeners();
+  }
+
   Future<void> resetAllProgress() async {
     completedTopicIds.clear();
     recentTopicIds.clear();
     bookmarkedTopicIds.clear();
+    handwrittenBookmarks.clear();
     savedFlashcardIds.clear();
     savedQuestionIds.clear();
     mistakeQuestionIds.clear();
     completedMockTestIds.clear();
     flashcardProgress.clear();
     testResults.clear();
+    omrResults.clear();
     totalAttempted = 0;
     totalCorrect = 0;
     streakDays = 1;
@@ -401,6 +444,8 @@ class AppState extends ChangeNotifier {
     for (final key in [
       _kCompletedTopics,
       _kRecentTopics,
+      _kOmrResults,
+      _kHandwrittenBookmarks,
       _kBookmarkedTopics,
       _kSavedCards,
       _kSavedQuestions,
