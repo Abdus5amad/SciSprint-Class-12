@@ -2,23 +2,13 @@ import '../models/bio_models.dart';
 import 'c12_biology_chapters.dart';
 import 'c12_chemistry_chapters.dart';
 import 'c12_physics_chapters.dart';
-import 'ch05_life_processes.dart';
-import 'ch06_control_coordination.dart';
-import 'ch07_reproduction.dart';
-import 'ch08_heredity.dart';
-import 'ch13_our_environment.dart';
 
-/// Full unified curriculum: Class 12 PCB + preserved Biology foundation chapters.
-final List<BioChapter> allBiologyChapters = [
-  ...class12BiologyChapters,
-  ..._markFoundation(const [
-    ch05LifeProcesses,
-    ch06ControlCoordination,
-    ch07Reproduction,
-    ch08Heredity,
-    ch13OurEnvironment,
-  ]),
-];
+/// Central validated Class 12 CBSE / NCERT PCB curriculum catalogue.
+/// Class 10 Biology source files remain preserved on disk without leaking
+/// into any Class 12 PCB module.
+final List<BioChapter> allBiologyChapters = List.unmodifiable(
+  class12BiologyChapters,
+);
 
 final List<BioChapter> allChemistryChapters = List.unmodifiable(
   class12ChemistryChapters,
@@ -28,29 +18,11 @@ final List<BioChapter> allPhysicsChapters = List.unmodifiable(
   class12PhysicsChapters,
 );
 
-final List<BioChapter> allPcbChapters = [
+final List<BioChapter> allPcbChapters = List.unmodifiable([
   ...allBiologyChapters,
   ...allChemistryChapters,
   ...allPhysicsChapters,
-];
-
-List<BioChapter> _markFoundation(List<BioChapter> chapters) {
-  return chapters
-      .map((c) => BioChapter(
-            id: c.id,
-            subject: BioSubject.biology,
-            ncertNumber: c.ncertNumber,
-            unitLabel: 'Biology Foundation · Ch ${c.ncertNumber}',
-            title: c.title,
-            subtitle: c.subtitle,
-            iconName: c.iconName,
-            accentColorValue: c.accentColorValue,
-            onePageSummary: c.onePageSummary,
-            topics: c.topics,
-            isFoundation: true,
-          ))
-      .toList(growable: false);
-}
+]);
 
 List<BioChapter> chaptersForSubject(BioSubject subject) => switch (subject) {
       BioSubject.biology => allBiologyChapters,
@@ -98,7 +70,7 @@ BioQuestion? findQuestionById(String id) {
   return null;
 }
 
-/// Deterministic daily MCQ picked from authentic question bank (rotates daily).
+/// Deterministic daily MCQ picked exclusively from Class 12 PCB questions.
 BioQuestion getDailyPracticeQuestion() {
   final mcqs = allBiologyQuestions
       .where((q) => q.type == QuestionType.mcq && q.options.length == 4)

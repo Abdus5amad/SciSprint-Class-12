@@ -271,6 +271,7 @@ class MockTestMeta {
 }
 
 class DifferencePair {
+  final BioSubject subject;
   final String title;
   final String leftHeader;
   final String rightHeader;
@@ -278,6 +279,7 @@ class DifferencePair {
   final String chapterId;
 
   const DifferencePair({
+    this.subject = BioSubject.biology,
     required this.title,
     required this.leftHeader,
     required this.rightHeader,
@@ -287,18 +289,28 @@ class DifferencePair {
 }
 
 class ExamQA {
+  final BioSubject subject;
   final String question;
   final String answer;
   final String chapterTitle;
+  final String topic;
+  final String concept;
+  final String examNote;
+  final Difficulty difficulty;
   final bool isLongAnswer;
   final String tag;
 
   const ExamQA({
+    this.subject = BioSubject.biology,
     required this.question,
     required this.answer,
     required this.chapterTitle,
+    this.topic = '',
+    this.concept = '',
+    this.examNote = '',
+    this.difficulty = Difficulty.medium,
     required this.isLongAnswer,
-    this.tag = 'Practice Question (NCERT Based)',
+    this.tag = 'NCERT-Based Practice Question',
   });
 }
 

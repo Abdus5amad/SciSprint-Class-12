@@ -45,8 +45,8 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Notebook-style digital revision sheets stored offline — pinch to zoom, bookmark, and swipe pages.',
-                    style: TextStyle(fontSize: 12.5),
+                    'Digital ruled-paper revision sheets stored offline — pinch to zoom, bookmark, and swipe pages. (Custom scanned PDF import can be added when real scans are provided.)',
+                    style: TextStyle(fontSize: 12.2),
                   ),
                 ),
               ],
