@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/biology_chapters.dart';
+import '../data/exam_tools_data.dart';
 import '../models/bio_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -63,10 +64,10 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 14),
             Row(
               children: [
-                ('Compact', 0.9),
-                ('Normal', 1.0),
-                ('Large', 1.15),
-                ('XL', 1.3),
+                ('90%', 0.9),
+                ('100%', 1.0),
+                ('115%', 1.15),
+                ('130%', 1.3),
               ].map((opt) {
                 final selected =
                     (widget.appState.textScale - opt.$2).abs() < 0.05;
@@ -102,6 +103,18 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     final isSaved = widget.appState.bookmarkedTopicIds.contains(t.id);
     final accent = t.subject.color;
     final ts = widget.appState.textScale;
+
+    final chPrefix = chapter != null ? 'Ch ${chapter.ncertNumber}' : '';
+    final matchingTricks = memoryTricksItems
+        .where((m) =>
+            m.subject == t.subject &&
+            (chPrefix.isEmpty || m.chapter.startsWith(chPrefix)))
+        .toList();
+    final matchingFormulas = formulaBankItems
+        .where((f) =>
+            f.subject == t.subject &&
+            (chPrefix.isEmpty || f.chapter.startsWith(chPrefix)))
+        .toList();
 
     final allTopics = topicsForSubject(t.subject);
     final idx = allTopics.indexWhere((x) => x.id == t.id);
@@ -146,45 +159,35 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       ),
       body: ListView(
         controller: _scrollController,
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 44),
         children: [
+          // Header tags
           Wrap(
             spacing: 8,
             runSpacing: 6,
             children: [
-              Chip(
-                backgroundColor: accent.withValues(alpha: 0.14),
-                labelStyle: TextStyle(color: accent, fontWeight: FontWeight.w700),
-                label: Text('${t.subject.label} · Topic ${t.number}'),
-                visualDensity: VisualDensity.compact,
-              ),
-              Chip(
-                label: Text('${t.estimatedMinutes} min read'),
-                visualDensity: VisualDensity.compact,
-              ),
-              if (t.diagram != null)
-                const Chip(
-                  avatar: Icon(Icons.biotech_rounded, size: 14),
-                  label: Text('Diagram'),
-                  visualDensity: VisualDensity.compact,
-                ),
+              _BadgePill('${t.subject.label} · Topic ${t.number}', accent),
+              _BadgePill('${t.estimatedMinutes} min read', BioColors.textSecondaryDark),
+              if (t.diagram != null) _BadgePill('Diagram', BioColors.chemistry),
             ],
           ),
           const SizedBox(height: 10),
           Text(
             t.title,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontSize: 23 * ts,
+                  fontSize: 24 * ts,
+                  height: 1.2,
                 ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
                 t.intro,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: 15 * ts,
+                      fontSize: 15.5 * ts,
+                      height: 1.58,
                     ),
               ),
             ),
@@ -192,8 +195,9 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           const SizedBox(height: 18),
 
           if (t.learningObjectives.isNotEmpty) ...[
-            _SectionHeading(Icons.flag_rounded, 'Learning Objectives', accent),
-            _CalloutCard(
+            _SectionHeading(Icons.flag_rounded, 'LEARNING OBJECTIVES', accent),
+            _HighlightBox(
+              badge: 'NCERT TARGET',
               color: accent,
               icon: Icons.check_circle_outline_rounded,
               items: t.learningObjectives,
@@ -202,7 +206,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 18),
           ],
 
-          _SectionHeading(Icons.format_list_bulleted_rounded, 'Detailed Quick Notes', accent),
+          _SectionHeading(Icons.menu_book_rounded, 'QUICK REVISION NOTES', accent),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -210,12 +214,12 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: t.quickNotes
                     .map((line) => Padding(
-                          padding: const EdgeInsets.only(bottom: 11),
+                          padding: const EdgeInsets.only(bottom: 12),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                margin: const EdgeInsets.only(top: 7),
+                                margin: const EdgeInsets.only(top: 8),
                                 width: 7,
                                 height: 7,
                                 decoration: BoxDecoration(
@@ -223,14 +227,17 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                                   shape: BoxShape.circle,
                                 ),
                               ),
-                              const SizedBox(width: 10),
+                              const SizedBox(width: 11),
                               Expanded(
                                 child: Text(
                                   line,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyLarge
-                                      ?.copyWith(fontSize: 14.5 * ts),
+                                      ?.copyWith(
+                                        fontSize: 15 * ts,
+                                        height: 1.58,
+                                      ),
                                 ),
                               ),
                             ],
@@ -243,13 +250,13 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           const SizedBox(height: 18),
 
           if (t.diagram != null) ...[
-            _SectionHeading(Icons.biotech_rounded, 'Labelled Diagram', accent),
+            _SectionHeading(Icons.biotech_rounded, 'IMPORTANT DIAGRAM', accent),
             BioDiagramCard(type: t.diagram!, caption: t.diagramCaption),
             const SizedBox(height: 18),
           ],
 
           if (t.table != null) ...[
-            _SectionHeading(Icons.table_chart_rounded, t.table!.title, accent),
+            _SectionHeading(Icons.table_chart_rounded, t.table!.title.toUpperCase(), accent),
             Card(
               clipBehavior: Clip.antiAlias,
               child: Table(
@@ -262,38 +269,38 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                 children: [
                   TableRow(
                     decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.14),
+                      color: accent.withValues(alpha: 0.16),
                     ),
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(11),
                         child: Text(t.table!.leftHeader,
                             style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: accent,
-                                fontSize: 13 * ts)),
+                                fontSize: 13.5 * ts)),
                       ),
                       Padding(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(11),
                         child: Text(t.table!.rightHeader,
                             style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: accent,
-                                fontSize: 13 * ts)),
+                                fontSize: 13.5 * ts)),
                       ),
                     ],
                   ),
                   ...t.table!.rows.map((r) => TableRow(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.all(10),
+                            padding: const EdgeInsets.all(11),
                             child: Text(r.left,
-                                style: TextStyle(fontSize: 12.8 * ts)),
+                                style: TextStyle(fontSize: 13.2 * ts, height: 1.45)),
                           ),
                           Padding(
-                            padding: const EdgeInsets.all(10),
+                            padding: const EdgeInsets.all(11),
                             child: Text(r.right,
-                                style: TextStyle(fontSize: 12.8 * ts)),
+                                style: TextStyle(fontSize: 13.2 * ts, height: 1.45)),
                           ),
                         ],
                       )),
@@ -303,43 +310,66 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 18),
           ],
 
-          _SectionHeading(Icons.lightbulb_outline_rounded, 'Scientific Explanation', accent),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                t.coreConcept,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: 14.5 * ts,
-                    ),
+          _SectionHeading(Icons.lightbulb_outline_rounded, 'CONCEPT EXPLANATION', accent),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: BioColors.surfaceDark,
+              borderRadius: BorderRadius.circular(18),
+              border: Border(
+                left: BorderSide(color: accent, width: 4),
               ),
+            ),
+            child: Text(
+              t.coreConcept,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: 15 * ts,
+                    height: 1.6,
+                  ),
             ),
           ),
           const SizedBox(height: 18),
 
           if (t.definitions.isNotEmpty) ...[
-            _SectionHeading(Icons.menu_book_rounded, 'Important Definitions', accent),
+            _SectionHeading(Icons.bookmark_added_rounded, 'IMPORTANT DEFINITIONS', BioColors.primary),
             ...t.definitions.map((d) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: RichText(
-                        text: TextSpan(
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                fontSize: 14 * ts,
-                              ),
-                          children: [
-                            TextSpan(
-                              text: '${d.term}: ',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w800,
-                                color: accent,
-                              ),
+                  padding: const EdgeInsets.only(bottom: 9),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: BioColors.primary.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(
+                        color: BioColors.primary.withValues(alpha: 0.30),
+                      ),
+                    ),
+                    child: RichText(
+                      text: TextSpan(
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontSize: 14.5 * ts,
+                              height: 1.52,
                             ),
-                            TextSpan(text: d.meaning),
-                          ],
-                        ),
+                        children: [
+                          const TextSpan(
+                            text: 'DEFINITION · ',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w900,
+                              color: BioColors.primary,
+                              letterSpacing: 0.6,
+                            ),
+                          ),
+                          TextSpan(
+                            text: '${d.term}: ',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              decoration: TextDecoration.underline,
+                              decorationColor: BioColors.error,
+                              decorationThickness: 2,
+                            ),
+                          ),
+                          TextSpan(text: d.meaning),
+                        ],
                       ),
                     ),
                   ),
@@ -347,8 +377,97 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 14),
           ],
 
+          if (matchingFormulas.isNotEmpty) ...[
+            _SectionHeading(Icons.functions_rounded, 'IMPORTANT FORMULAS', BioColors.chemistry),
+            ...matchingFormulas.map((f) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: BioColors.chemistry.withValues(alpha: 0.09),
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(
+                        color: BioColors.chemistry.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'FORMULA · ${f.title}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: BioColors.chemistry,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          f.formula,
+                          style: TextStyle(
+                            fontSize: 16 * ts,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Units: ${f.units} · ${f.example}',
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12.2 * ts),
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
+            const SizedBox(height: 14),
+          ],
+
+          if (matchingTricks.isNotEmpty) ...[
+            _SectionHeading(Icons.psychology_rounded, 'MEMORY TRICKS', BioColors.physics),
+            ...matchingTricks.map((m) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: BioColors.physics.withValues(alpha: 0.10),
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(
+                        color: BioColors.physics.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'MNEMONIC · ${m.title}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: BioColors.physics,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          m.mnemonic,
+                          style: TextStyle(
+                            fontSize: 16 * ts,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(m.explanation,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12.8 * ts)),
+                      ],
+                    ),
+                  ),
+                )),
+            const SizedBox(height: 14),
+          ],
+
           if (t.terminology.isNotEmpty) ...[
-            _SectionHeading(Icons.label_outline_rounded, 'Key Terminology', accent),
+            _SectionHeading(Icons.label_rounded, 'REMEMBER THIS (KEY TERMS)', BioColors.chemistry),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -360,10 +479,10 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ],
 
           if (t.dailyLifeExamples.isNotEmpty) ...[
-            _SectionHeading(Icons.nature_people_rounded, 'Real-World Examples', accent),
+            _SectionHeading(Icons.auto_awesome_rounded, 'REAL-WORLD EXAMPLES', accent),
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(15),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: t.dailyLifeExamples
@@ -377,7 +496,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(ex,
-                                      style: TextStyle(fontSize: 13.8 * ts)),
+                                      style: TextStyle(fontSize: 14.2 * ts, height: 1.5)),
                                 ),
                               ],
                             ),
@@ -389,26 +508,41 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 18),
           ],
 
-          _SectionHeading(Icons.star_rounded, 'Exam-Focused Key Points', accent),
-          _CalloutCard(
-            color: BioColors.success,
-            icon: Icons.verified_rounded,
+          _SectionHeading(Icons.star_rounded, '★ IMPORTANT POINTS & EXAM TIPS', BioColors.warning),
+          _HighlightBox(
+            badge: '★ EXAM TIP',
+            color: BioColors.warning,
+            icon: Icons.star_rounded,
             items: t.examPoints,
             textScale: ts,
           ),
           const SizedBox(height: 14),
-          _SectionHeading(Icons.warning_amber_rounded, 'Common Student Mistakes', BioColors.warning),
-          _CalloutCard(
-            color: BioColors.warning,
+
+          _SectionHeading(Icons.warning_amber_rounded, 'COMMON MISTAKES', BioColors.error),
+          _HighlightBox(
+            badge: 'COMMON MISTAKE',
+            color: BioColors.error,
             icon: Icons.error_outline_rounded,
             items: t.commonMistakes,
             textScale: ts,
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 18),
+
+          if (chapter != null && chapter.onePageSummary.isNotEmpty) ...[
+            _SectionHeading(Icons.summarize_rounded, 'CHAPTER SUMMARY', BioColors.primary),
+            _HighlightBox(
+              badge: 'QUICK REVISION',
+              color: BioColors.primary,
+              icon: Icons.arrow_right_alt_rounded,
+              items: chapter.onePageSummary,
+              textScale: ts,
+            ),
+            const SizedBox(height: 20),
+          ],
 
           _SectionHeading(
             Icons.quiz_rounded,
-            'Practice Questions (${t.questions.length})',
+            'PRACTICE QUESTIONS (${t.questions.length})',
             accent,
           ),
           TopicQuizWidget(questions: t.questions, appState: widget.appState),
@@ -430,7 +564,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                   label: Text(isDone ? 'Completed' : 'Mark Complete'),
                   style: FilledButton.styleFrom(
                     backgroundColor: isDone ? BioColors.primaryDark : accent,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                 ),
@@ -464,6 +598,32 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 }
 
+class _BadgePill extends StatelessWidget {
+  final String text;
+  final Color color;
+  const _BadgePill(this.text, this.color);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 11.2,
+          fontWeight: FontWeight.w800,
+          color: color,
+        ),
+      ),
+    );
+  }
+}
+
 class _SectionHeading extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -474,18 +634,20 @@ class _SectionHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 9),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: color),
-          const SizedBox(width: 8),
+          Icon(icon, size: 18, color: color),
+          const SizedBox(width: 7),
           Expanded(
             child: Text(
               title,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 16,
-                  ),
+              style: TextStyle(
+                fontWeight: FontWeight.w900,
+                fontSize: 12.5,
+                letterSpacing: 0.6,
+                color: color,
+              ),
             ),
           ),
         ],
@@ -494,13 +656,15 @@ class _SectionHeading extends StatelessWidget {
   }
 }
 
-class _CalloutCard extends StatelessWidget {
+class _HighlightBox extends StatelessWidget {
+  final String badge;
   final Color color;
   final IconData icon;
   final List<String> items;
   final double textScale;
 
-  const _CalloutCard({
+  const _HighlightBox({
+    required this.badge,
     required this.color,
     required this.icon,
     required this.items,
@@ -510,34 +674,52 @@ class _CalloutCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.09),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
+        border: Border.all(color: color.withValues(alpha: 0.32)),
       ),
       child: Column(
-        children: items
-            .map((item) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(icon, size: 17, color: color),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          item,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(fontSize: 13.8 * textScale),
-                        ),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            margin: const EdgeInsets.only(bottom: 10),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.20),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              badge,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w900,
+                color: color,
+                letterSpacing: 0.6,
+              ),
+            ),
+          ),
+          ...items.map((item) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(icon, size: 16, color: color),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        item,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontSize: 14.3 * textScale,
+                              height: 1.52,
+                            ),
                       ),
-                    ],
-                  ),
-                ))
-            .toList(),
+                    ),
+                  ],
+                ),
+              )),
+        ],
       ),
     );
   }
