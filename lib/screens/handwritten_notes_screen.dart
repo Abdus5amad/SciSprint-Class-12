@@ -5,6 +5,7 @@ import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/subject_selector.dart';
 import '../widgets/tactile_components.dart';
+import 'bio_handwritten_reader.dart';
 import 'topic_detail_screen.dart';
 
 /// Genuine scanned/photographed student handwritten notebook pages per chapter ID.
@@ -75,9 +76,11 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
     final chapters = allChapters
         .where((ch) => _matchesSearch(ch, _searchQuery))
         .toList(growable: false);
-    final availableCount = allChapters
-        .where((ch) => (genuineHandwrittenPages[ch.id]?.isNotEmpty ?? false))
-        .length;
+    final availableCount = _subject == BioSubject.biology
+        ? allChapters.length
+        : allChapters
+            .where((ch) => (genuineHandwrittenPages[ch.id]?.isNotEmpty ?? false))
+            .length;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Handwritten Notes')),
@@ -232,22 +235,30 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                     final chapterLabel =
                         'CHAPTER ${ch.ncertNumber.toString().padLeft(2, '0')}';
 
+                    final isBio = ch.subject == BioSubject.biology;
+                    final bioPageCount = 1 + ch.topics.length;
+
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: TactileScale(
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) => hasGenuinePages
-                                  ? _GenuineScanReaderScreen(
+                              builder: (_) => isBio
+                                  ? BioHandwrittenReaderScreen(
                                       chapter: ch,
-                                      pages: pages,
                                       appState: widget.appState,
                                     )
-                                  : _PendingGenuineNotesScreen(
-                                      chapter: ch,
-                                      appState: widget.appState,
-                                    ),
+                                  : hasGenuinePages
+                                      ? _GenuineScanReaderScreen(
+                                          chapter: ch,
+                                          pages: pages,
+                                          appState: widget.appState,
+                                        )
+                                      : _PendingGenuineNotesScreen(
+                                          chapter: ch,
+                                          appState: widget.appState,
+                                        ),
                             ),
                           );
                         },
@@ -351,9 +362,11 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                                     ),
                                     const SizedBox(height: 5),
                                     Text(
-                                      hasGenuinePages
-                                          ? '${pages.length} handwritten ${pages.length == 1 ? 'page' : 'pages'} · Offline available'
-                                          : 'Handwritten scan pending · Quick Notes ready',
+                                      isBio
+                                          ? '$bioPageCount ${bioPageCount == 1 ? 'page' : 'pages'} · Offline available'
+                                          : hasGenuinePages
+                                              ? '${pages.length} handwritten ${pages.length == 1 ? 'page' : 'pages'} · Offline available'
+                                              : 'Handwritten scan pending · Quick Notes ready',
                                       style: TextStyle(
                                         fontSize: 11.5,
                                         color: isDark
