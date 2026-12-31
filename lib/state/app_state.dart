@@ -411,14 +411,32 @@ class AppState extends ChangeNotifier {
 
   void saveOmrResult(TestResult result) {
     omrResults.insert(0, result);
-    if (omrResults.length > 50) {
-      omrResults.removeRange(50, omrResults.length);
+    if (omrResults.length > 100) {
+      omrResults.removeRange(100, omrResults.length);
     }
     final mins = (result.secondsTaken / 60).ceil().clamp(1, 60);
     addStudyMinutes(mins);
     final encoded = jsonEncode(omrResults.map((r) => r.toJson()).toList());
     _prefs?.setString(_kOmrResults, encoded);
     notifyListeners();
+  }
+
+  ({int attempts, int lastScore, int bestScore, int maxScore}) omrSetStats(
+      String setId) {
+    final matching = omrResults.where((r) => r.setId == setId).toList();
+    if (matching.isEmpty) {
+      return (attempts: 0, lastScore: 0, bestScore: 0, maxScore: 0);
+    }
+    int best = matching.first.score;
+    for (final r in matching) {
+      if (r.score > best) best = r.score;
+    }
+    return (
+      attempts: matching.length,
+      lastScore: matching.first.score,
+      bestScore: best,
+      maxScore: matching.first.maxScore,
+    );
   }
 
   Future<void> resetAllProgress() async {

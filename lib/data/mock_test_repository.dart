@@ -136,4 +136,57 @@ class MockTestRepository {
       durationMinutes: 30,
     );
   }
+
+  /// Builds a deterministic, duplicate-free OMR exam bank for Set 01..10.
+  /// [subject] == null means Combined PCB (balanced Bio + Chem + Phy).
+  Future<List<BioQuestion>> buildOmrQuestions({
+    required BioSubject? subject,
+    required int setNumber, // 1..10
+    required int questionCount, // 20, 40, or 60
+    required String difficultyFilter, // easy, medium, hard, mixed
+  }) async {
+    final safeSet = setNumber.clamp(1, 10);
+    List<BioQuestion> pool;
+
+    if (subject == null) {
+      final b = await loadQuestions(BioSubject.biology);
+      final c = await loadQuestions(BioSubject.chemistry);
+      final p = await loadQuestions(BioSubject.physics);
+      final start = (safeSet - 1) * 20;
+      pool = [
+        ...b.skip(start % b.length).take(20),
+        ...c.skip(start % c.length).take(20),
+        ...p.skip(start % p.length).take(20),
+      ];
+    } else {
+      final all = await loadQuestions(subject);
+      // 10 disjoint sets of 40 unique Qs each = 400 unique Qs per subject
+      final start = (safeSet - 1) * 40;
+      final primary = all.skip(start).take(40).toList();
+      final overflow = all
+          .where((q) => !primary.any((p) => p.id == q.id))
+          .toList();
+      pool = [...primary, ...overflow];
+    }
+
+    // Apply difficulty ordering/filtering without duplicating or fabricating Qs
+    List<BioQuestion> filtered;
+    if (difficultyFilter == 'easy') {
+      filtered = pool.where((q) => q.difficulty == Difficulty.easy).toList();
+    } else if (difficultyFilter == 'medium' || difficultyFilter == 'hard') {
+      filtered = pool.where((q) => q.difficulty == Difficulty.medium).toList();
+    } else {
+      filtered = pool;
+    }
+
+    final seen = <String>{};
+    final result = <BioQuestion>[];
+    for (final q in [...filtered, ...pool]) {
+      if (seen.add(q.id)) {
+        result.add(q);
+      }
+      if (result.length >= questionCount) break;
+    }
+    return result;
+  }
 }

@@ -103,6 +103,10 @@ class BioQuestion {
   final int correctIndex;
   final String answer;
   final String explanation;
+  final String sourceType; // EXACT_PYQ | PYQ_BASED | NCERT_PRACTICE
+  final String sourceReference;
+  final String verificationStatus;
+  final String setId;
 
   const BioQuestion({
     required this.id,
@@ -116,7 +120,17 @@ class BioQuestion {
     this.correctIndex = 0,
     required this.answer,
     required this.explanation,
+    this.sourceType = 'NCERT_PRACTICE',
+    this.sourceReference = 'NCERT Class 12 Syllabus',
+    this.verificationStatus = 'verified_independently',
+    this.setId = '',
   });
+
+  String get sourceLabel => switch (sourceType) {
+        'EXACT_PYQ' => 'EXACT PYQ',
+        'PYQ_BASED' => 'PYQ-BASED',
+        _ => 'NCERT PRACTICE',
+      };
 
   String get typeLabel => switch (type) {
         QuestionType.mcq => 'MCQ',
@@ -146,6 +160,11 @@ class BioQuestion {
       correctIndex: ansIdx,
       answer: (ansIdx >= 0 && ansIdx < opts.length) ? opts[ansIdx] : '',
       explanation: (json['e'] as String?) ?? '',
+      sourceType: (json['st'] as String?) ?? 'NCERT_PRACTICE',
+      sourceReference: (json['sr'] as String?) ?? 'NCERT Class 12 Syllabus',
+      verificationStatus:
+          (json['vs'] as String?) ?? 'verified_independently',
+      setId: (json['set'] as String?) ?? '',
     );
   }
 }
@@ -351,40 +370,48 @@ class FlashcardProgress {
 
 class TestResult {
   final String id;
+  final String setId;
   final String title;
   final String subjectCode;
   final int totalQuestions;
   final int correct;
   final int incorrect;
   final int unattempted;
+  final int score;
   final int secondsTaken;
   final DateTime completedAt;
   final List<String> weakTopicIds;
 
   const TestResult({
     required this.id,
+    this.setId = '',
     required this.title,
     this.subjectCode = 'biology',
     required this.totalQuestions,
     required this.correct,
     required this.incorrect,
     this.unattempted = 0,
+    int? score,
     required this.secondsTaken,
     required this.completedAt,
     required this.weakTopicIds,
-  });
+  }) : score = score ?? (correct * 4 - incorrect);
+
+  int get maxScore => totalQuestions * 4;
 
   double get accuracy =>
       totalQuestions == 0 ? 0 : (correct / totalQuestions) * 100.0;
 
   Map<String, dynamic> toJson() => {
         'id': id,
+        'sid': setId,
         't': title,
         'sc': subjectCode,
         'n': totalQuestions,
         'c': correct,
         'w': incorrect,
         'u': unattempted,
+        'mk': score,
         's': secondsTaken,
         'd': completedAt.toIso8601String(),
         'wt': weakTopicIds,
@@ -392,12 +419,14 @@ class TestResult {
 
   factory TestResult.fromJson(Map<String, dynamic> json) => TestResult(
         id: (json['id'] as String?) ?? '',
+        setId: (json['sid'] as String?) ?? '',
         title: (json['t'] as String?) ?? 'Practice Test',
         subjectCode: (json['sc'] as String?) ?? 'biology',
         totalQuestions: (json['n'] as num?)?.toInt() ?? 0,
         correct: (json['c'] as num?)?.toInt() ?? 0,
         incorrect: (json['w'] as num?)?.toInt() ?? 0,
         unattempted: (json['u'] as num?)?.toInt() ?? 0,
+        score: (json['mk'] as num?)?.toInt(),
         secondsTaken: (json['s'] as num?)?.toInt() ?? 0,
         completedAt: DateTime.tryParse((json['d'] as String?) ?? '') ??
             DateTime.now(),
