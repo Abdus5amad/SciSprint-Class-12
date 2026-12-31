@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../data/biology_chapters.dart';
 import '../models/bio_models.dart';
@@ -11,6 +12,17 @@ class ProfileScreen extends StatelessWidget {
   final AppState appState;
 
   const ProfileScreen({super.key, required this.appState});
+
+  int _chaptersMastered() {
+    int count = 0;
+    for (final ch in allPcbChapters) {
+      if (ch.topics.isNotEmpty &&
+          ch.topics.every((t) => appState.completedTopicIds.contains(t.id))) {
+        count++;
+      }
+    }
+    return count;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,17 +38,17 @@ class ProfileScreen extends StatelessWidget {
         .toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile & Progress')),
+      appBar: AppBar(title: const Text('Profile & Settings')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
         children: [
-          // Student card
+          // Student Profile Card
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  const BioLogo(size: 56),
+                  const BioLogo(size: 58),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
@@ -44,18 +56,23 @@ class ProfileScreen extends StatelessWidget {
                       children: [
                         Text(
                           appState.studentName,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w800),
+                          style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Class 10 · Biology · Daily Goal ${appState.studyGoalMinutes}m',
-                          style: Theme.of(context).textTheme.bodyMedium,
+                          'BioSprint 12 · PCB · Goal ${appState.studyGoalMinutes} min/day',
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(fontSize: 12.5),
                         ),
                       ],
                     ),
+                  ),
+                  IconButton(
+                    tooltip: 'Edit name',
+                    onPressed: () => _editName(context),
+                    icon: const Icon(Icons.edit_rounded, size: 20),
                   ),
                 ],
               ),
@@ -63,7 +80,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 14),
 
-          // Stats Grid
+          // Learning Statistics Grid
           Row(
             children: [
               Expanded(
@@ -71,16 +88,16 @@ class ProfileScreen extends StatelessWidget {
                   icon: Icons.check_circle_rounded,
                   label: 'Topics Done',
                   value: '$doneTopics/$totalTopics',
-                  color: BioColors.primary,
+                  color: BioColors.biology,
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: StatMiniCard(
-                  icon: Icons.style_rounded,
-                  label: 'Mastered Cards',
-                  value: '${appState.masteredFlashcardCount}',
-                  color: BioColors.accentPurple,
+                  icon: Icons.workspace_premium_rounded,
+                  label: 'Chapters Mastered',
+                  value: '${_chaptersMastered()}',
+                  color: BioColors.secondary,
                 ),
               ),
             ],
@@ -90,38 +107,34 @@ class ProfileScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: StatMiniCard(
-                  icon: Icons.track_changes_rounded,
-                  label: 'Accuracy',
-                  value: '${appState.overallAccuracy.round()}%',
-                  color: BioColors.accentBlue,
+                  icon: Icons.assignment_turned_in_rounded,
+                  label: 'Tests Attempted',
+                  value: '${appState.testResults.length}',
+                  color: BioColors.physics,
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: StatMiniCard(
                   icon: Icons.local_fire_department_rounded,
-                  label: 'Study Time',
-                  value: '${appState.totalStudyMinutes}m',
-                  color: BioColors.accentAmber,
+                  label: 'Study Streak',
+                  value: '${appState.streakDays}d',
+                  color: BioColors.warning,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 20),
 
-          // Mistake Notebook & Bookmarks
-          Text('Saved & Review',
-              style:
-                  Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 17)),
-          const SizedBox(height: 10),
+          _SectionLabel('Saved & Revision'),
           Card(
             child: Column(
               children: [
                 ListTile(
                   leading: const Icon(Icons.error_outline_rounded,
-                      color: BioColors.accentCoral),
+                      color: BioColors.error),
                   title: const Text('Mistake Notebook'),
-                  subtitle: Text('${mistakeQuestions.length} questions to review'),
+                  subtitle: Text('${mistakeQuestions.length} questions saved'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => _openMistakeNotebook(context, mistakeQuestions),
                 ),
@@ -130,7 +143,7 @@ class ProfileScreen extends StatelessWidget {
                   leading: const Icon(Icons.bookmark_rounded,
                       color: BioColors.primary),
                   title: const Text('Bookmarked Topics'),
-                  subtitle: Text('${bookmarkedTopics.length} saved topics'),
+                  subtitle: Text('${bookmarkedTopics.length} topics saved'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => _openBookmarks(context, bookmarkedTopics),
                 ),
@@ -139,62 +152,250 @@ class ProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
-          // Settings
-          Text('Preferences',
-              style:
-                  Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 17)),
-          const SizedBox(height: 10),
+          _SectionLabel('Study & Appearance'),
           Card(
             child: Column(
               children: [
-                SwitchListTile(
-                  secondary: Icon(appState.isDarkMode
-                      ? Icons.dark_mode_rounded
-                      : Icons.light_mode_rounded),
-                  title: const Text('Dark Theme'),
-                  value: appState.isDarkMode,
-                  onChanged: (v) => appState.setDarkMode(v),
+                ListTile(
+                  leading: const Icon(Icons.palette_outlined),
+                  title: const Text('Theme Mode'),
+                  subtitle: Text(appState.isDarkMode ? 'Dark Mode' : 'Light Mode'),
+                  trailing: SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(
+                          value: false, icon: Icon(Icons.light_mode_rounded, size: 16)),
+                      ButtonSegment(
+                          value: true, icon: Icon(Icons.dark_mode_rounded, size: 16)),
+                    ],
+                    selected: {appState.isDarkMode},
+                    onSelectionChanged: (s) => appState.setDarkMode(s.first),
+                    showSelectedIcon: false,
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.text_fields_rounded),
+                  title: const Text('Notes Text Size'),
+                  subtitle: Text('${(appState.textScale * 100).round()}%'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => _pickTextSize(context),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.timer_outlined),
                   title: const Text('Daily Study Goal'),
                   subtitle: Text('${appState.studyGoalMinutes} minutes / day'),
-                  trailing: const Icon(Icons.edit_rounded, size: 18),
+                  trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => _pickGoal(context),
                 ),
                 const Divider(height: 1),
+                SwitchListTile(
+                  secondary: const Icon(Icons.notifications_outlined),
+                  title: const Text('Study Reminders'),
+                  subtitle: const Text('Save daily reminder preference'),
+                  value: appState.notificationsEnabled,
+                  onChanged: (v) => appState.setNotificationsEnabled(v),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          _SectionLabel('About & Support'),
+          Card(
+            child: Column(
+              children: [
                 ListTile(
-                  leading: const Icon(Icons.person_outline_rounded),
-                  title: const Text('Edit Name'),
-                  subtitle: Text(appState.studentName),
-                  trailing: const Icon(Icons.edit_rounded, size: 18),
-                  onTap: () => _editName(context),
+                  leading: const Icon(Icons.info_outline_rounded),
+                  title: const Text('About BioSprint'),
+                  subtitle: const Text('Version 2.0.0 · BootScreen Labs'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => _showInfoDialog(
+                    context,
+                    'About BioSprint 12',
+                    'BioSprint 12 — "Understand Biology. Remember Faster."\n\nA 100% offline Class 12 PCB (Biology, Chemistry & Physics) learning app by BootScreen Labs featuring structured notes, 15 zoomable vector diagrams, 60 unique mock tests (1,200 questions), and smart SM-2 flashcards.',
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.delete_outline_rounded,
-                      color: BioColors.accentCoral),
-                  title: const Text('Reset All Progress',
-                      style: TextStyle(color: BioColors.accentCoral)),
-                  onTap: () => _confirmReset(context),
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: const Text('Privacy Policy'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => _showInfoDialog(
+                    context,
+                    'Privacy Policy',
+                    'BioSprint stores all your learning progress, bookmarks, test history, and preferences locally on your device using offline storage. No personal data is sold or transmitted to external servers.',
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.description_outlined),
+                  title: const Text('Terms & Conditions'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => _showInfoDialog(
+                    context,
+                    'Terms & Conditions',
+                    'Educational content in BioSprint 12 is provided for revision and exam preparation. Always verify official syllabus updates from NCERT / your examination board.',
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.support_agent_rounded),
+                  title: const Text('Contact Support'),
+                  subtitle: const Text('bootscreencircle@gmail.com'),
+                  trailing: const Icon(Icons.copy_rounded, size: 18),
+                  onTap: () {
+                    Clipboard.setData(
+                        const ClipboardData(text: 'bootscreencircle@gmail.com'));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Support email copied!')),
+                    );
+                  },
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.share_rounded),
+                  title: const Text('Share App'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () {
+                    Clipboard.setData(const ClipboardData(
+                      text:
+                          'Check out BioSprint 12 — Understand Biology. Remember Faster! https://github.com/Abdus5amad/SciSprint-Class-12',
+                    ));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                          content: Text('App share link copied to clipboard!')),
+                    );
+                  },
                 ),
               ],
             ),
           ),
           const SizedBox(height: 16),
-          Text(
-            'BioSprint v1.0.0 · Understand Biology. Remember Faster.\nBuilt by BootScreen Labs · Works 100% offline',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12),
-            textAlign: TextAlign.center,
+
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.delete_outline_rounded,
+                  color: BioColors.error),
+              title: const Text(
+                'Reset Learning Progress',
+                style: TextStyle(
+                    color: BioColors.error, fontWeight: FontWeight.w700),
+              ),
+              onTap: () => _confirmReset(context),
+            ),
           ),
         ],
       ),
     );
   }
 
-  void _openMistakeNotebook(
-      BuildContext context, List<BioQuestion> mistakes) {
+  void _showInfoDialog(BuildContext context, String title, String body) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _pickTextSize(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('Notes Text Size'),
+        children: [
+          ('Compact (90%)', 0.9),
+          ('Normal (100%)', 1.0),
+          ('Large (115%)', 1.15),
+          ('Extra Large (130%)', 1.3),
+        ]
+            .map((e) => SimpleDialogOption(
+                  onPressed: () {
+                    appState.setTextScale(e.$2);
+                    Navigator.of(ctx).pop();
+                  },
+                  child: Text(e.$1),
+                ))
+            .toList(),
+      ),
+    );
+  }
+
+  void _pickGoal(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('Daily Study Goal'),
+        children: [15, 20, 30, 45, 60, 90]
+            .map((m) => SimpleDialogOption(
+                  onPressed: () {
+                    appState.setStudyGoal(m);
+                    Navigator.of(ctx).pop();
+                  },
+                  child: Text('$m minutes / day'),
+                ))
+            .toList(),
+      ),
+    );
+  }
+
+  void _editName(BuildContext context) {
+    final c = TextEditingController(text: appState.studentName);
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Edit Student Name'),
+        content: TextField(controller: c, autofocus: true),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () {
+              appState.setStudentName(c.text);
+              Navigator.of(ctx).pop();
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmReset(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Reset All Progress?'),
+        content: const Text(
+          'This clears completed topics, mock test history, flashcards, bookmarks, and your Mistake Notebook from this device.',
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancel')),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: BioColors.error),
+            onPressed: () {
+              appState.resetAllProgress();
+              Navigator.of(ctx).pop();
+            },
+            child: const Text('Reset'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _openMistakeNotebook(BuildContext context, List<BioQuestion> mistakes) {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => Scaffold(
@@ -204,7 +405,7 @@ class ProfileScreen extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.all(24),
                     child: Text(
-                      'No mistakes yet! Questions you miss will appear here so you can revise them.',
+                      'No mistakes yet! Missed questions from quizzes and mock tests appear here.',
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -228,11 +429,10 @@ class ProfileScreen extends StatelessWidget {
                               const SizedBox(height: 6),
                               Text('Answer: ${q.answer}',
                                   style: const TextStyle(
-                                      color: BioColors.primary,
+                                      color: BioColors.success,
                                       fontWeight: FontWeight.w700)),
                               const SizedBox(height: 4),
                               Text(q.explanation),
-                              const SizedBox(height: 8),
                               Align(
                                 alignment: Alignment.centerRight,
                                 child: TextButton.icon(
@@ -262,12 +462,7 @@ class ProfileScreen extends StatelessWidget {
         builder: (_) => Scaffold(
           appBar: AppBar(title: const Text('Bookmarked Topics')),
           body: topics.isEmpty
-              ? const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Text('No bookmarked topics yet.'),
-                  ),
-                )
+              ? const Center(child: Text('No bookmarked topics yet.'))
               : ListView.builder(
                   padding: const EdgeInsets.all(16),
                   itemCount: topics.length,
@@ -277,13 +472,14 @@ class ProfileScreen extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Card(
                         child: ListTile(
-                          leading: const Icon(Icons.bookmark_rounded,
-                              color: BioColors.primary),
+                          leading: Icon(Icons.bookmark_rounded,
+                              color: t.subject.color),
                           title: Text(t.title,
                               style:
-                                  const TextStyle(fontWeight: FontWeight.w600)),
+                                  const TextStyle(fontWeight: FontWeight.w700)),
                           subtitle: Text(
-                              findChapterById(t.chapterId)?.title ?? 'Biology'),
+                              findChapterById(t.chapterId)?.title ??
+                                  t.subject.label),
                           trailing: const Icon(Icons.chevron_right_rounded),
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute(
@@ -302,70 +498,23 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
+}
 
-  void _pickGoal(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: const Text('Daily Study Goal'),
-        children: [10, 20, 30, 45, 60]
-            .map((m) => SimpleDialogOption(
-                  onPressed: () {
-                    appState.setStudyGoal(m);
-                    Navigator.of(ctx).pop();
-                  },
-                  child: Text('$m minutes / day'),
-                ))
-            .toList(),
-      ),
-    );
-  }
+class _SectionLabel extends StatelessWidget {
+  final String text;
+  const _SectionLabel(this.text);
 
-  void _editName(BuildContext context) {
-    final controller = TextEditingController(text: appState.studentName);
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Edit Name'),
-        content: TextField(controller: controller, autofocus: true),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Cancel')),
-          FilledButton(
-            onPressed: () {
-              appState.setStudentName(controller.text);
-              Navigator.of(ctx).pop();
-            },
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _confirmReset(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Reset All Progress?'),
-        content: const Text(
-          'This clears completed topics, flashcard progress, bookmarks, mistakes, and test history on this device.',
-        ),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Cancel')),
-          FilledButton(
-            style: FilledButton.styleFrom(
-                backgroundColor: BioColors.accentCoral),
-            onPressed: () {
-              appState.resetAllProgress();
-              Navigator.of(ctx).pop();
-            },
-            child: const Text('Reset'),
-          ),
-        ],
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      child: Text(
+        text.toUpperCase(),
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.7,
+            ),
       ),
     );
   }

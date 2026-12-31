@@ -4,16 +4,22 @@ import '../data/biology_chapters.dart';
 import '../models/bio_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/subject_selector.dart';
 
-class FlashcardsScreen extends StatelessWidget {
+class FlashcardsScreen extends StatefulWidget {
   final AppState appState;
 
   const FlashcardsScreen({super.key, required this.appState});
 
+  @override
+  State<FlashcardsScreen> createState() => _FlashcardsScreenState();
+}
+
+class _FlashcardsScreenState extends State<FlashcardsScreen> {
   void _openDeck(BuildContext context, String title, List<BioFlashcard> cards) {
     if (cards.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No flashcards available in this deck yet.')),
+        const SnackBar(content: Text('No flashcards in this deck yet.')),
       );
       return;
     }
@@ -22,7 +28,7 @@ class FlashcardsScreen extends StatelessWidget {
         builder: (_) => _FlashcardPlayerScreen(
           title: title,
           cards: cards,
-          appState: appState,
+          appState: widget.appState,
         ),
       ),
     );
@@ -30,53 +36,56 @@ class FlashcardsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final subject = widget.appState.activeSubject;
+    final subjectCards = flashcardsForSubject(subject);
     final allCards = allBiologyFlashcards;
-    final mastered = appState.masteredFlashcardCount;
+    final mastered = widget.appState.masteredFlashcardCount;
     final difficultCards = allCards
-        .where((c) => appState.flashcardProgress[c.id]?.needsRevision ?? false)
+        .where((c) => widget.appState.flashcardProgress[c.id]?.needsRevision ?? false)
         .toList();
     final savedCards = allCards
-        .where((c) => appState.savedFlashcardIds.contains(c.id))
+        .where((c) => widget.appState.savedFlashcardIds.contains(c.id))
         .toList();
-
-    final dailyTen = List<BioFlashcard>.from(allCards)
-      ..shuffle(math.Random(DateTime.now().day + DateTime.now().month * 31));
-    final randomMix = List<BioFlashcard>.from(allCards)..shuffle();
+    final chapters = chaptersForSubject(subject);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Flashcards')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
-          // Progress Summary
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Spaced Repetition Mastery',
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          '$mastered of ${allCards.length} cards mastered · ${difficultCards.length} need revision',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12.5),
-                        ),
-                        const SizedBox(height: 10),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: LinearProgressIndicator(
-                            value: allCards.isEmpty ? 0 : mastered / allCards.length,
-                            minHeight: 7,
-                            valueColor: const AlwaysStoppedAnimation<Color>(BioColors.primary),
-                          ),
-                        ),
-                      ],
+                  Row(
+                    children: [
+                      const Icon(Icons.auto_graph_rounded,
+                          color: BioColors.primary, size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Spaced Repetition Mastery',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '$mastered of ${allCards.length} total cards mastered · ${difficultCards.length} difficult',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontSize: 12.5),
+                  ),
+                  const SizedBox(height: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(
+                      value: allCards.isEmpty ? 0 : mastered / allCards.length,
+                      minHeight: 7,
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                          BioColors.primary),
                     ),
                   ),
                 ],
@@ -85,30 +94,40 @@ class FlashcardsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 14),
 
-          // Smart Decks
+          SubjectSelectorBar(
+            selected: subject,
+            onChanged: (s) {
+              widget.appState.setActiveSubject(s);
+              setState(() {});
+            },
+          ),
+          const SizedBox(height: 14),
+
           Row(
             children: [
               Expanded(
                 child: _SmartDeckCard(
                   icon: Icons.bolt_rounded,
-                  title: 'Daily 10',
-                  subtitle: 'Today’s mix',
-                  color: BioColors.primary,
-                  onTap: () => _openDeck(
-                    context,
-                    'Daily 10-Card Challenge',
-                    dailyTen.take(10).toList(),
-                  ),
+                  title: 'Revision Mix',
+                  subtitle: '${subjectCards.length} ${subject.shortLabel} cards',
+                  color: subject.color,
+                  onTap: () {
+                    final mix = List<BioFlashcard>.from(subjectCards)..shuffle();
+                    _openDeck(context, '${subject.label} Revision', mix);
+                  },
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: _SmartDeckCard(
                   icon: Icons.shuffle_rounded,
-                  title: 'Random Mix',
-                  subtitle: 'All ${allCards.length} cards',
-                  color: BioColors.accentBlue,
-                  onTap: () => _openDeck(context, 'Random Revision', randomMix),
+                  title: 'All PCB Mix',
+                  subtitle: '${allCards.length} cards',
+                  color: BioColors.secondary,
+                  onTap: () {
+                    final mix = List<BioFlashcard>.from(allCards)..shuffle();
+                    _openDeck(context, 'All PCB Revision', mix);
+                  },
                 ),
               ),
             ],
@@ -119,9 +138,9 @@ class FlashcardsScreen extends StatelessWidget {
               Expanded(
                 child: _SmartDeckCard(
                   icon: Icons.warning_amber_rounded,
-                  title: 'Need Revision',
-                  subtitle: '${difficultCards.length} difficult',
-                  color: BioColors.accentAmber,
+                  title: 'Difficult Cards',
+                  subtitle: '${difficultCards.length} need review',
+                  color: BioColors.warning,
                   onTap: () =>
                       _openDeck(context, 'Difficult Cards', difficultCards),
                 ),
@@ -132,7 +151,7 @@ class FlashcardsScreen extends StatelessWidget {
                   icon: Icons.bookmark_rounded,
                   title: 'Saved Cards',
                   subtitle: '${savedCards.length} bookmarked',
-                  color: BioColors.accentPurple,
+                  color: BioColors.chemistry,
                   onTap: () => _openDeck(context, 'Saved Cards', savedCards),
                 ),
               ),
@@ -141,34 +160,36 @@ class FlashcardsScreen extends StatelessWidget {
           const SizedBox(height: 20),
 
           Text(
-            'Chapter-Wise Decks',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 17),
+            '${subject.label} Chapter Decks',
+            style:
+                Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 17),
           ),
           const SizedBox(height: 10),
-          ...allBiologyChapters.map((ch) {
+          ...chapters.map((ch) {
             final cards = ch.allFlashcards;
             final chMastered = cards
-                .where((c) => appState.flashcardProgress[c.id]?.isMastered ?? false)
+                .where((c) =>
+                    widget.appState.flashcardProgress[c.id]?.isMastered ?? false)
                 .length;
-            final color = Color(ch.accentColorValue);
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
                 child: ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   leading: CircleAvatar(
-                    backgroundColor: color.withValues(alpha: 0.14),
+                    backgroundColor: subject.color.withValues(alpha: 0.14),
                     child: Text(
                       '${ch.ncertNumber}',
-                      style: TextStyle(color: color, fontWeight: FontWeight.w800),
+                      style: TextStyle(
+                        color: subject.color,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                   title: Text(ch.title,
                       style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text('${cards.length} cards · $chMastered mastered'),
-                  trailing: const Icon(Icons.play_circle_fill_rounded,
-                      color: BioColors.primary, size: 30),
+                  trailing: Icon(Icons.play_circle_fill_rounded,
+                      color: subject.color, size: 30),
                   onTap: () => _openDeck(context, ch.title, cards),
                 ),
               ),
@@ -199,7 +220,7 @@ class _SmartDeckCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(14),
@@ -217,12 +238,12 @@ class _SmartDeckCard extends StatelessWidget {
               const SizedBox(height: 10),
               Text(title,
                   style: const TextStyle(
-                      fontWeight: FontWeight.w700, fontSize: 14)),
+                      fontWeight: FontWeight.w800, fontSize: 13.5)),
               Text(subtitle,
                   style: Theme.of(context)
                       .textTheme
                       .bodyMedium
-                      ?.copyWith(fontSize: 12)),
+                      ?.copyWith(fontSize: 11.8)),
             ],
           ),
         ),
@@ -276,7 +297,7 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
             ? null
             : [
                 IconButton(
-                  tooltip: 'Bookmark flashcard',
+                  tooltip: 'Save flashcard',
                   onPressed: () {
                     widget.appState
                         .toggleFlashcardBookmark(widget.cards[_idx].id);
@@ -305,13 +326,11 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                     const Icon(Icons.celebration_rounded,
                         size: 64, color: BioColors.primary),
                     const SizedBox(height: 16),
-                    Text('Deck Complete!',
+                    Text('Session Complete!',
                         style: Theme.of(context).textTheme.headlineMedium),
-                    const SizedBox(height: 12),
-                    Text(
-                      'Know It: $_knownCount  ·  Need Revision: $_reviseCount',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
+                    const SizedBox(height: 10),
+                    Text('Know: $_knownCount  ·  Don’t Know: $_reviseCount',
+                        style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 24),
                     FilledButton(
                       onPressed: () => Navigator.of(context).pop(),
@@ -319,7 +338,7 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                         backgroundColor: BioColors.primary,
                         foregroundColor: Colors.white,
                       ),
-                      child: const Text('Back to Flashcards'),
+                      child: const Text('Back to Cards'),
                     ),
                   ],
                 ),
@@ -331,19 +350,19 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                 children: [
                   Row(
                     children: [
-                      Text(
-                        'Card ${_idx + 1} of ${widget.cards.length}',
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
+                      Text('Card ${_idx + 1} / ${widget.cards.length}',
+                          style: const TextStyle(fontWeight: FontWeight.w800)),
                       const Spacer(),
-                      Text(
-                        _showBack ? 'ANSWER' : 'QUESTION',
-                        style: const TextStyle(
-                          fontSize: 11,
+                      Chip(
+                        backgroundColor: widget.cards[_idx].subject.color
+                            .withValues(alpha: 0.14),
+                        labelStyle: TextStyle(
+                          color: widget.cards[_idx].subject.color,
                           fontWeight: FontWeight.w800,
-                          color: BioColors.primary,
-                          letterSpacing: 0.6,
+                          fontSize: 11,
                         ),
+                        label: Text(widget.cards[_idx].subject.label),
+                        visualDensity: VisualDensity.compact,
                       ),
                     ],
                   ),
@@ -353,8 +372,8 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                     child: LinearProgressIndicator(
                       value: (_idx + 1) / widget.cards.length,
                       minHeight: 6,
-                      valueColor: const AlwaysStoppedAnimation<Color>(
-                          BioColors.primary),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                          widget.cards[_idx].subject.color),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -367,6 +386,7 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                         tween: Tween<double>(end: _showBack ? math.pi : 0),
                         builder: (context, angle, _) {
                           final isBack = angle > math.pi / 2;
+                          final accent = widget.cards[_idx].subject.color;
                           return Transform(
                             alignment: Alignment.center,
                             transform: Matrix4.identity()
@@ -380,14 +400,14 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(28),
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(26),
+                                  borderRadius: BorderRadius.circular(28),
                                   gradient: isBack
-                                      ? const LinearGradient(
+                                      ? LinearGradient(
                                           begin: Alignment.topLeft,
                                           end: Alignment.bottomRight,
                                           colors: [
-                                            BioColors.primary,
-                                            BioColors.primaryDark,
+                                            accent,
+                                            BioColors.secondary,
                                           ],
                                         )
                                       : null,
@@ -397,14 +417,12 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                                   border: Border.all(
                                     color: isBack
                                         ? Colors.transparent
-                                        : BioColors.primary
-                                            .withValues(alpha: 0.35),
+                                        : accent.withValues(alpha: 0.4),
                                     width: 1.8,
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: BioColors.primary
-                                          .withValues(alpha: 0.12),
+                                      color: accent.withValues(alpha: 0.14),
                                       blurRadius: 18,
                                       offset: const Offset(0, 8),
                                     ),
@@ -413,14 +431,14 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(
-                                      isBack
-                                          ? Icons.lightbulb_rounded
-                                          : Icons.help_outline_rounded,
-                                      size: 32,
-                                      color: isBack
-                                          ? Colors.white70
-                                          : BioColors.primary,
+                                    Text(
+                                      isBack ? 'ANSWER' : 'QUESTION',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1.0,
+                                        color: isBack ? Colors.white70 : accent,
+                                      ),
                                     ),
                                     const SizedBox(height: 18),
                                     Text(
@@ -464,12 +482,12 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                         child: OutlinedButton.icon(
                           onPressed: () => _rate(false),
                           icon: const Icon(Icons.replay_rounded,
-                              color: BioColors.accentAmber),
-                          label: const Text('Need Revision'),
+                              color: BioColors.warning),
+                          label: const Text('Don’t Know'),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            side: const BorderSide(color: BioColors.accentAmber),
-                            foregroundColor: BioColors.accentAmber,
+                            side: const BorderSide(color: BioColors.warning),
+                            foregroundColor: BioColors.warning,
                           ),
                         ),
                       ),
@@ -478,9 +496,9 @@ class _FlashcardPlayerScreenState extends State<_FlashcardPlayerScreen> {
                         child: FilledButton.icon(
                           onPressed: () => _rate(true),
                           icon: const Icon(Icons.check_rounded),
-                          label: const Text('Know It'),
+                          label: const Text('Know'),
                           style: FilledButton.styleFrom(
-                            backgroundColor: BioColors.primary,
+                            backgroundColor: BioColors.success,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                           ),

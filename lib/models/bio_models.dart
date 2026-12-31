@@ -1,3 +1,43 @@
+import 'package:material_ui/material_ui.dart';
+
+enum BioSubject {
+  biology,
+  chemistry,
+  physics,
+}
+
+extension BioSubjectX on BioSubject {
+  String get label => switch (this) {
+        BioSubject.biology => 'Biology',
+        BioSubject.chemistry => 'Chemistry',
+        BioSubject.physics => 'Physics',
+      };
+
+  String get shortLabel => switch (this) {
+        BioSubject.biology => 'BIO',
+        BioSubject.chemistry => 'CHEM',
+        BioSubject.physics => 'PHY',
+      };
+
+  String get code => switch (this) {
+        BioSubject.biology => 'biology',
+        BioSubject.chemistry => 'chemistry',
+        BioSubject.physics => 'physics',
+      };
+
+  Color get color => switch (this) {
+        BioSubject.biology => const Color(0xFF16A36A),
+        BioSubject.chemistry => const Color(0xFF6D28D9),
+        BioSubject.physics => const Color(0xFF2563EB),
+      };
+
+  IconData get icon => switch (this) {
+        BioSubject.biology => Icons.biotech_rounded,
+        BioSubject.chemistry => Icons.science_rounded,
+        BioSubject.physics => Icons.bolt_rounded,
+      };
+}
+
 enum DiagramType {
   photosynthesis,
   nutritionAmoeba,
@@ -32,22 +72,43 @@ class BioDefinition {
   const BioDefinition(this.term, this.meaning);
 }
 
+class ComparisonRow {
+  final String left;
+  final String right;
+  const ComparisonRow(this.left, this.right);
+}
+
+class ComparisonTable {
+  final String title;
+  final String leftHeader;
+  final String rightHeader;
+  final List<ComparisonRow> rows;
+  const ComparisonTable({
+    required this.title,
+    required this.leftHeader,
+    required this.rightHeader,
+    required this.rows,
+  });
+}
+
 class BioQuestion {
   final String id;
   final String topicId;
   final String chapterId;
+  final BioSubject subject;
   final QuestionType type;
   final Difficulty difficulty;
   final String prompt;
-  final List<String> options; // Used for MCQ (empty for text/reveal types)
-  final int correctIndex; // Used for MCQ
-  final String answer; // Always holds canonical answer text
+  final List<String> options;
+  final int correctIndex;
+  final String answer;
   final String explanation;
 
   const BioQuestion({
     required this.id,
     required this.topicId,
     required this.chapterId,
+    this.subject = BioSubject.biology,
     required this.type,
     required this.difficulty,
     required this.prompt,
@@ -66,12 +127,34 @@ class BioQuestion {
       };
 
   String get difficultyLabel => difficulty == Difficulty.easy ? 'Easy' : 'Medium';
+
+  factory BioQuestion.fromJson(
+    Map<String, dynamic> json, {
+    required BioSubject subject,
+  }) {
+    final opts = ((json['o'] as List?) ?? const []).cast<String>();
+    final ansIdx = (json['a'] as num?)?.toInt() ?? 0;
+    return BioQuestion(
+      id: (json['id'] as String?) ?? '',
+      topicId: (json['t'] as String?) ?? '',
+      chapterId: (json['c'] as String?) ?? '',
+      subject: subject,
+      type: QuestionType.mcq,
+      difficulty: (json['d'] as String?) == 'm' ? Difficulty.medium : Difficulty.easy,
+      prompt: (json['q'] as String?) ?? '',
+      options: opts,
+      correctIndex: ansIdx,
+      answer: (ansIdx >= 0 && ansIdx < opts.length) ? opts[ansIdx] : '',
+      explanation: (json['e'] as String?) ?? '',
+    );
+  }
 }
 
 class BioFlashcard {
   final String id;
   final String topicId;
   final String chapterId;
+  final BioSubject subject;
   final String front;
   final String back;
   final String hint;
@@ -80,6 +163,7 @@ class BioFlashcard {
     required this.id,
     required this.topicId,
     required this.chapterId,
+    this.subject = BioSubject.biology,
     required this.front,
     required this.back,
     this.hint = '',
@@ -89,13 +173,16 @@ class BioFlashcard {
 class BioTopic {
   final String id;
   final String chapterId;
+  final BioSubject subject;
   final int number;
   final String title;
   final String intro;
+  final List<String> learningObjectives;
   final List<String> quickNotes;
   final String coreConcept;
   final DiagramType? diagram;
   final String diagramCaption;
+  final ComparisonTable? table;
   final List<BioDefinition> definitions;
   final List<String> terminology;
   final List<String> dailyLifeExamples;
@@ -108,13 +195,16 @@ class BioTopic {
   const BioTopic({
     required this.id,
     required this.chapterId,
+    this.subject = BioSubject.biology,
     required this.number,
     required this.title,
     required this.intro,
+    this.learningObjectives = const [],
     required this.quickNotes,
     required this.coreConcept,
     this.diagram,
     this.diagramCaption = '',
+    this.table,
     required this.definitions,
     required this.terminology,
     required this.dailyLifeExamples,
@@ -128,23 +218,29 @@ class BioTopic {
 
 class BioChapter {
   final String id;
+  final BioSubject subject;
   final int ncertNumber;
+  final String unitLabel;
   final String title;
   final String subtitle;
   final String iconName;
   final int accentColorValue;
   final List<String> onePageSummary;
   final List<BioTopic> topics;
+  final bool isFoundation; // true for preserved Class 10 Biology chapters
 
   const BioChapter({
     required this.id,
+    this.subject = BioSubject.biology,
     required this.ncertNumber,
+    this.unitLabel = 'NCERT',
     required this.title,
     required this.subtitle,
     required this.iconName,
     required this.accentColorValue,
     required this.onePageSummary,
     required this.topics,
+    this.isFoundation = false,
   });
 
   List<BioQuestion> get allQuestions =>
@@ -152,6 +248,26 @@ class BioChapter {
 
   List<BioFlashcard> get allFlashcards =>
       topics.expand((t) => t.flashcards).toList(growable: false);
+}
+
+class MockTestMeta {
+  final String id;
+  final BioSubject subject;
+  final int testNumber;
+  final String title;
+  final String focus;
+  final List<BioQuestion> questions;
+  final int durationMinutes;
+
+  const MockTestMeta({
+    required this.id,
+    required this.subject,
+    required this.testNumber,
+    required this.title,
+    required this.focus,
+    required this.questions,
+    this.durationMinutes = 20,
+  });
 }
 
 class DifferencePair {
@@ -175,7 +291,7 @@ class ExamQA {
   final String answer;
   final String chapterTitle;
   final bool isLongAnswer;
-  final String tag; // e.g., "Practice Question" (never fake PYQ!)
+  final String tag;
 
   const ExamQA({
     required this.question,
@@ -224,9 +340,11 @@ class FlashcardProgress {
 class TestResult {
   final String id;
   final String title;
+  final String subjectCode;
   final int totalQuestions;
   final int correct;
   final int incorrect;
+  final int unattempted;
   final int secondsTaken;
   final DateTime completedAt;
   final List<String> weakTopicIds;
@@ -234,9 +352,11 @@ class TestResult {
   const TestResult({
     required this.id,
     required this.title,
+    this.subjectCode = 'biology',
     required this.totalQuestions,
     required this.correct,
     required this.incorrect,
+    this.unattempted = 0,
     required this.secondsTaken,
     required this.completedAt,
     required this.weakTopicIds,
@@ -248,9 +368,11 @@ class TestResult {
   Map<String, dynamic> toJson() => {
         'id': id,
         't': title,
+        'sc': subjectCode,
         'n': totalQuestions,
         'c': correct,
         'w': incorrect,
+        'u': unattempted,
         's': secondsTaken,
         'd': completedAt.toIso8601String(),
         'wt': weakTopicIds,
@@ -259,9 +381,11 @@ class TestResult {
   factory TestResult.fromJson(Map<String, dynamic> json) => TestResult(
         id: (json['id'] as String?) ?? '',
         title: (json['t'] as String?) ?? 'Practice Test',
+        subjectCode: (json['sc'] as String?) ?? 'biology',
         totalQuestions: (json['n'] as num?)?.toInt() ?? 0,
         correct: (json['c'] as num?)?.toInt() ?? 0,
         incorrect: (json['w'] as num?)?.toInt() ?? 0,
+        unattempted: (json['u'] as num?)?.toInt() ?? 0,
         secondsTaken: (json['s'] as num?)?.toInt() ?? 0,
         completedAt: DateTime.tryParse((json['d'] as String?) ?? '') ??
             DateTime.now(),

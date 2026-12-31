@@ -8,6 +8,8 @@ class AppState extends ChangeNotifier {
   static const _kStudentName = 'student_name';
   static const _kStudyGoal = 'study_goal_minutes';
   static const _kDarkMode = 'dark_mode';
+  static const _kTextScale = 'text_scale';
+  static const _kNotifications = 'notifications_enabled';
   static const _kCompletedTopics = 'completed_topics';
   static const _kRecentTopics = 'recent_topics';
   static const _kBookmarkedTopics = 'bookmarked_topics';
@@ -22,14 +24,21 @@ class AppState extends ChangeNotifier {
   static const _kStudyMinutesToday = 'study_minutes_today';
   static const _kTotalStudyMinutes = 'total_study_minutes';
   static const _kTestResults = 'test_results';
+  static const _kCompletedMockIds = 'completed_mock_ids';
+  static const _kDailyQDate = 'daily_q_date';
+  static const _kDailyQChoice = 'daily_q_choice';
 
   SharedPreferences? _prefs;
   bool _loaded = false;
 
   bool onboardingDone = false;
   String studentName = 'Student';
-  int studyGoalMinutes = 20;
+  int studyGoalMinutes = 30;
   bool isDarkMode = false;
+  double textScale = 1.0; // 0.9, 1.0, 1.15, 1.3
+  bool notificationsEnabled = true;
+
+  BioSubject activeSubject = BioSubject.biology;
 
   final Set<String> completedTopicIds = {};
   final List<String> recentTopicIds = [];
@@ -37,6 +46,7 @@ class AppState extends ChangeNotifier {
   final Set<String> savedFlashcardIds = {};
   final Set<String> savedQuestionIds = {};
   final Set<String> mistakeQuestionIds = {};
+  final Set<String> completedMockTestIds = {};
   final Map<String, FlashcardProgress> flashcardProgress = {};
   final List<TestResult> testResults = [];
 
@@ -46,6 +56,9 @@ class AppState extends ChangeNotifier {
   String lastStudyDate = '';
   int studyMinutesToday = 0;
   int totalStudyMinutes = 0;
+
+  String dailyQDate = '';
+  int? dailyQChoice;
 
   bool get isLoaded => _loaded;
 
@@ -58,14 +71,19 @@ class AppState extends ChangeNotifier {
   int get difficultFlashcardCount =>
       flashcardProgress.values.where((p) => p.needsRevision).length;
 
+  bool get isDailyQuestionAnsweredToday =>
+      dailyQDate == _todayKey() && dailyQChoice != null;
+
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
     final p = _prefs!;
 
     onboardingDone = p.getBool(_kOnboardingDone) ?? false;
     studentName = p.getString(_kStudentName) ?? 'Student';
-    studyGoalMinutes = p.getInt(_kStudyGoal) ?? 20;
+    studyGoalMinutes = p.getInt(_kStudyGoal) ?? 30;
     isDarkMode = p.getBool(_kDarkMode) ?? false;
+    textScale = p.getDouble(_kTextScale) ?? 1.0;
+    notificationsEnabled = p.getBool(_kNotifications) ?? true;
 
     completedTopicIds
       ..clear()
@@ -85,6 +103,9 @@ class AppState extends ChangeNotifier {
     mistakeQuestionIds
       ..clear()
       ..addAll(p.getStringList(_kMistakeQuestions) ?? const []);
+    completedMockTestIds
+      ..clear()
+      ..addAll(p.getStringList(_kCompletedMockIds) ?? const []);
 
     totalAttempted = p.getInt(_kAttemptedCount) ?? 0;
     totalCorrect = p.getInt(_kCorrectCount) ?? 0;
@@ -92,6 +113,9 @@ class AppState extends ChangeNotifier {
     lastStudyDate = p.getString(_kLastStudyDate) ?? '';
     studyMinutesToday = p.getInt(_kStudyMinutesToday) ?? 0;
     totalStudyMinutes = p.getInt(_kTotalStudyMinutes) ?? 0;
+    dailyQDate = p.getString(_kDailyQDate) ?? '';
+    dailyQChoice =
+        p.containsKey(_kDailyQChoice) ? p.getInt(_kDailyQChoice) : null;
 
     flashcardProgress.clear();
     final rawCards = p.getString(_kFlashcardProgress);
@@ -153,8 +177,16 @@ class AppState extends ChangeNotifier {
       }
       studyMinutesToday = 0;
       lastStudyDate = today;
+      dailyQChoice = null;
+      _prefs?.remove(_kDailyQChoice);
       _saveMeta();
     }
+  }
+
+  void setActiveSubject(BioSubject subject) {
+    if (activeSubject == subject) return;
+    activeSubject = subject;
+    notifyListeners();
   }
 
   Future<void> completeOnboarding({
@@ -176,6 +208,18 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setTextScale(double scale) async {
+    textScale = scale.clamp(0.85, 1.35);
+    await _prefs?.setDouble(_kTextScale, textScale);
+    notifyListeners();
+  }
+
+  Future<void> setNotificationsEnabled(bool enabled) async {
+    notificationsEnabled = enabled;
+    await _prefs?.setBool(_kNotifications, enabled);
+    notifyListeners();
+  }
+
   Future<void> setStudyGoal(int minutes) async {
     studyGoalMinutes = minutes;
     await _prefs?.setInt(_kStudyGoal, minutes);
@@ -186,6 +230,19 @@ class AppState extends ChangeNotifier {
     studentName = name.trim().isEmpty ? 'Student' : name.trim();
     await _prefs?.setString(_kStudentName, studentName);
     notifyListeners();
+  }
+
+  void answerDailyQuestion({
+    required String questionId,
+    required int selectedIndex,
+    required bool isCorrect,
+  }) {
+    dailyQDate = _todayKey();
+    dailyQChoice = selectedIndex;
+    _prefs?.setString(_kDailyQDate, dailyQDate);
+    _prefs?.setInt(_kDailyQChoice, selectedIndex);
+    recordQuestionAttempt(questionId: questionId, isCorrect: isCorrect);
+    addStudyMinutes(2);
   }
 
   void addStudyMinutes(int minutes) {
@@ -200,8 +257,8 @@ class AppState extends ChangeNotifier {
   void markTopicOpened(String topicId) {
     recentTopicIds.remove(topicId);
     recentTopicIds.insert(0, topicId);
-    if (recentTopicIds.length > 12) {
-      recentTopicIds.removeRange(12, recentTopicIds.length);
+    if (recentTopicIds.length > 15) {
+      recentTopicIds.removeRange(15, recentTopicIds.length);
     }
     _prefs?.setStringList(_kRecentTopics, recentTopicIds);
     notifyListeners();
@@ -212,7 +269,7 @@ class AppState extends ChangeNotifier {
       completedTopicIds.remove(topicId);
     } else {
       completedTopicIds.add(topicId);
-      addStudyMinutes(5);
+      addStudyMinutes(6);
     }
     _prefs?.setStringList(_kCompletedTopics, completedTopicIds.toList());
     notifyListeners();
@@ -265,7 +322,6 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// SM-2 inspired spaced repetition review.
   void reviewFlashcard({
     required String cardId,
     required bool knowIt,
@@ -307,10 +363,15 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void saveTestResult(TestResult result) {
+  void saveTestResult(TestResult result, {String? mockTestId}) {
     testResults.insert(0, result);
-    if (testResults.length > 30) {
-      testResults.removeRange(30, testResults.length);
+    if (testResults.length > 50) {
+      testResults.removeRange(50, testResults.length);
+    }
+    if (mockTestId != null && mockTestId.isNotEmpty) {
+      completedMockTestIds.add(mockTestId);
+      _prefs?.setStringList(
+          _kCompletedMockIds, completedMockTestIds.toList());
     }
     final mins = (result.secondsTaken / 60).ceil().clamp(1, 60);
     addStudyMinutes(mins);
@@ -326,6 +387,7 @@ class AppState extends ChangeNotifier {
     savedFlashcardIds.clear();
     savedQuestionIds.clear();
     mistakeQuestionIds.clear();
+    completedMockTestIds.clear();
     flashcardProgress.clear();
     testResults.clear();
     totalAttempted = 0;
@@ -333,18 +395,25 @@ class AppState extends ChangeNotifier {
     streakDays = 1;
     studyMinutesToday = 0;
     totalStudyMinutes = 0;
+    dailyQChoice = null;
     lastStudyDate = _todayKey();
 
-    await _prefs?.remove(_kCompletedTopics);
-    await _prefs?.remove(_kRecentTopics);
-    await _prefs?.remove(_kBookmarkedTopics);
-    await _prefs?.remove(_kSavedCards);
-    await _prefs?.remove(_kSavedQuestions);
-    await _prefs?.remove(_kMistakeQuestions);
-    await _prefs?.remove(_kFlashcardProgress);
-    await _prefs?.remove(_kTestResults);
-    await _prefs?.remove(_kAttemptedCount);
-    await _prefs?.remove(_kCorrectCount);
+    for (final key in [
+      _kCompletedTopics,
+      _kRecentTopics,
+      _kBookmarkedTopics,
+      _kSavedCards,
+      _kSavedQuestions,
+      _kMistakeQuestions,
+      _kCompletedMockIds,
+      _kFlashcardProgress,
+      _kTestResults,
+      _kAttemptedCount,
+      _kCorrectCount,
+      _kDailyQChoice,
+    ]) {
+      await _prefs?.remove(key);
+    }
     await _saveMeta();
     notifyListeners();
   }

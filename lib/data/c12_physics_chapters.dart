@@ -1,0 +1,282 @@
+import '../models/bio_models.dart';
+
+const List<BioChapter> class12PhysicsChapters = [
+  BioChapter(
+    id: 'phy12_ch01',
+    subject: BioSubject.physics,
+    ncertNumber: 1,
+    unitLabel: 'Unit I · Electrostatics',
+    title: 'Electric Charges & Fields',
+    subtitle: 'Coulomb’s Law, Electric Dipole, Flux & Gauss’s Law',
+    iconName: 'bolt',
+    accentColorValue: 0xFF2563EB,
+    onePageSummary: [
+      'Quantisation of charge: q = ±n e (e = 1.6 × 10⁻¹⁹ C).',
+      'Coulomb’s Law: F = (1 / 4πε₀) · |q₁q₂| / r².',
+      'Electric dipole moment: p = q · 2a (directed from −q to +q).',
+      'Axial field of short dipole = 2kp/r³; Equatorial field = kp/r³ (ratio 2:1).',
+      'Gauss’s Law: Φ_E = ∮ E · dA = q_enclosed / ε₀.',
+    ],
+    topics: [
+      BioTopic(
+        id: 'phy12_ch01_t01',
+        chapterId: 'phy12_ch01',
+        subject: BioSubject.physics,
+        number: 1,
+        title: 'Coulomb’s Law, Dipole & Gauss’s Theorem',
+        intro:
+            'Electrostatics explains how stationary electric charges exert inverse-square forces and shape invisible vector fields.',
+        learningObjectives: [
+          'Compare electrostatic field on axial vs equatorial lines of a dipole.',
+          'Apply Gauss’s Law to compute electric flux cleanly.',
+        ],
+        quickNotes: [
+          'Electric field lines start on positive charges, end on negative charges, and NEVER intersect.',
+          'Torque on a dipole in uniform electric field: τ = pE sin θ (vector: τ = p × E).',
+          'Total electric flux through a closed surface depends only on enclosed charge, not shape or size.',
+          'Inside a charged hollow conducting shell, E = 0 everywhere (electrostatic shielding).',
+        ],
+        coreConcept:
+            'If two electric field lines crossed, there would be two different field directions at a single point — physically impossible. Gauss’s law simplifies symmetric problems (sphere, infinite line, infinite plane sheet).',
+        definitions: [
+          BioDefinition('Electric Flux', 'Measure of total electric field lines passing normally through a surface (Φ = E·A = EA cos θ).'),
+          BioDefinition('Electric Dipole', 'Pair of equal and opposite point charges separated by a small fixed distance 2a.'),
+        ],
+        terminology: ['Coulomb’s Law', 'Dipole moment', 'Gauss’s Law', 'Flux', 'Electrostatic shielding'],
+        dailyLifeExamples: [
+          'During lightning, sitting inside a closed metal car protects you via electrostatic shielding (Faraday cage).',
+        ],
+        examPoints: [
+          'Ratio E_axial / E_equatorial for a short dipole is always 2 : 1.',
+          'SI unit of electric flux: N·m²/C (or V·m).',
+        ],
+        commonMistakes: [
+          'Writing dipole moment vector from +q to −q — by convention it points from −q to +q.',
+        ],
+        questions: [
+          BioQuestion(
+            id: 'q_p12_1_1',
+            topicId: 'phy12_ch01_t01',
+            chapterId: 'phy12_ch01',
+            subject: BioSubject.physics,
+            type: QuestionType.mcq,
+            difficulty: Difficulty.easy,
+            prompt: 'The ratio of axial to equatorial electric field of a short dipole at the same distance is:',
+            options: ['1 : 1', '1 : 2', '2 : 1', '4 : 1'],
+            correctIndex: 2,
+            answer: '2 : 1',
+            explanation: 'E_axial = 2kp/r³ while E_equatorial = kp/r³.',
+          ),
+          BioQuestion(
+            id: 'q_p12_1_2',
+            topicId: 'phy12_ch01_t01',
+            chapterId: 'phy12_ch01',
+            subject: BioSubject.physics,
+            type: QuestionType.mcq,
+            difficulty: Difficulty.medium,
+            prompt: 'What is the electric field inside a uniformly charged hollow metallic sphere?',
+            options: ['Constant non-zero', 'Proportional to r', 'Zero', 'Infinite'],
+            correctIndex: 2,
+            answer: 'Zero',
+            explanation: 'Enclosed charge inside the cavity is zero, so by Gauss’s law E = 0.',
+          ),
+        ],
+        flashcards: [
+          BioFlashcard(
+            id: 'fc_p12_1_1',
+            topicId: 'phy12_ch01_t01',
+            chapterId: 'phy12_ch01',
+            subject: BioSubject.physics,
+            front: 'State Gauss’s Law mathematically.',
+            back: 'Φ_E = ∮ E · dA = q_enclosed / ε₀',
+          ),
+        ],
+        estimatedMinutes: 8,
+      ),
+    ],
+  ),
+  BioChapter(
+    id: 'phy12_ch03',
+    subject: BioSubject.physics,
+    ncertNumber: 3,
+    unitLabel: 'Unit II · Current Electricity',
+    title: 'Current Electricity',
+    subtitle: 'Drift Velocity, Ohm’s Law, Kirchhoff’s Rules & Wheatstone Bridge',
+    iconName: 'psychology',
+    accentColorValue: 0xFF2563EB,
+    onePageSummary: [
+      'Current I = n e A v_d (v_d = drift velocity, typically ~mm/s).',
+      'Resistivity ρ = m / (n e² τ); increases with temperature for metals, decreases for semiconductors.',
+      'Kirchhoff’s Junction Rule (KCL): Charge conservation. Loop Rule (KVL): Energy conservation.',
+      'Balanced Wheatstone Bridge condition: P/Q = R/S (zero current through galvanometer).',
+    ],
+    topics: [
+      BioTopic(
+        id: 'phy12_ch03_t01',
+        chapterId: 'phy12_ch03',
+        subject: BioSubject.physics,
+        number: 1,
+        title: 'Drift Velocity, Resistivity & Kirchhoff’s Rules',
+        intro:
+            'Understanding microscopic electron drift lets you master real-world circuits, bridges, and household power.',
+        learningObjectives: [
+          'Relate current to drift velocity.',
+          'Identify conservation laws behind KCL and KVL.',
+        ],
+        quickNotes: [
+          'Ohm’s Law vector form: J = σ E (current density proportional to electric field).',
+          'For metals, rising T increases collisions → relaxation time τ drops → ρ increases.',
+          'Internal resistance (r): Terminal voltage V = E − I r during discharging.',
+          'In a balanced Wheatstone bridge, R₁/R₂ = R₃/R₄.',
+        ],
+        coreConcept:
+            'Although individual electrons drift slowly (~1 mm/s), the electric field travels at nearly the speed of light, so lights turn on instantly when flipped.',
+        definitions: [
+          BioDefinition('Drift Velocity (v_d)', 'Average constant velocity acquired by free electrons under an applied electric field.'),
+          BioDefinition('Kirchhoff’s Loop Rule', 'Algebraic sum of potential changes around any closed circuit loop is zero.'),
+        ],
+        terminology: ['Drift velocity', 'Relaxation time', 'KCL', 'KVL', 'Wheatstone bridge'],
+        dailyLifeExamples: [
+          'Heating elements like Nichrome have high resistivity and negligible oxidation at red heat.',
+        ],
+        examPoints: [
+          'KCL = conservation of charge; KVL = conservation of energy (frequent 1-mark MCQ!).',
+        ],
+        commonMistakes: [
+          'Thinking resistivity changes when a wire is cut in half — resistivity depends only on material & temperature.',
+        ],
+        questions: [
+          BioQuestion(
+            id: 'q_p12_3_1',
+            topicId: 'phy12_ch03_t01',
+            chapterId: 'phy12_ch03',
+            subject: BioSubject.physics,
+            type: QuestionType.mcq,
+            difficulty: Difficulty.easy,
+            prompt: 'Kirchhoff’s Loop Rule (KVL) is based on the conservation of:',
+            options: ['Charge', 'Momentum', 'Energy', 'Mass'],
+            correctIndex: 2,
+            answer: 'Energy',
+            explanation: 'Potential energy per unit charge returns to zero around a closed loop.',
+          ),
+          BioQuestion(
+            id: 'q_p12_3_2',
+            topicId: 'phy12_ch03_t01',
+            chapterId: 'phy12_ch03',
+            subject: BioSubject.physics,
+            type: QuestionType.mcq,
+            difficulty: Difficulty.medium,
+            prompt: 'When temperature rises, the resistivity of a semiconductor:',
+            options: ['Increases', 'Decreases', 'Remains constant', 'Becomes zero'],
+            correctIndex: 1,
+            answer: 'Decreases',
+            explanation: 'More charge carriers (n) are released thermally, dominating over reduced τ.',
+          ),
+        ],
+        flashcards: [
+          BioFlashcard(
+            id: 'fc_p12_3_1',
+            topicId: 'phy12_ch03_t01',
+            chapterId: 'phy12_ch03',
+            subject: BioSubject.physics,
+            front: 'KCL vs KVL conservation laws?',
+            back: 'KCL (Junction): Conservation of Charge.\nKVL (Loop): Conservation of Energy.',
+          ),
+        ],
+        estimatedMinutes: 8,
+      ),
+    ],
+  ),
+  BioChapter(
+    id: 'phy12_ch09',
+    subject: BioSubject.physics,
+    ncertNumber: 9,
+    unitLabel: 'Unit VI · Optics',
+    title: 'Ray Optics & Optical Instruments',
+    subtitle: 'Reflection, Refraction, TIR, Lenses, Prisms & Microscopes',
+    iconName: 'visibility',
+    accentColorValue: 0xFF2563EB,
+    onePageSummary: [
+      'Mirror formula: 1/f = 1/v + 1/u. Lens formula: 1/f = 1/v − 1/u.',
+      'Total Internal Reflection (TIR) needs: denser → rarer medium AND angle of incidence i > critical angle i_c (sin i_c = 1/μ).',
+      'Power of lens: P = 1/f (in metres); unit is Dioptre (D).',
+      'Lens maker’s formula: 1/f = (μ − 1)(1/R₁ − 1/R₂).',
+    ],
+    topics: [
+      BioTopic(
+        id: 'phy12_ch09_t01',
+        chapterId: 'phy12_ch09',
+        subject: BioSubject.physics,
+        number: 1,
+        title: 'Total Internal Reflection & Lens Formula',
+        intro:
+            'From sparkling diamonds to high-speed fibre-optic internet, light obeys elegant geometric laws.',
+        learningObjectives: [
+          'State the two essential conditions for TIR.',
+          'Differentiate mirror and lens sign conventions.',
+        ],
+        quickNotes: [
+          'Refractive index n = c / v (speed in vacuum divided by speed in medium).',
+          'Condition 1 for TIR: Light travels from optically denser to rarer medium.',
+          'Condition 2 for TIR: Angle of incidence exceeds critical angle (i > i_c).',
+          'Convex lens has positive power; concave lens has negative power.',
+        ],
+        coreConcept:
+            'When two thin lenses touch in contact, their powers add algebraically: P_eq = P₁ + P₂. Optical fibres trap laser pulses via repeated TIR with virtually zero signal loss.',
+        definitions: [
+          BioDefinition('Critical Angle (i_c)', 'Angle of incidence in denser medium for which angle of refraction in rarer medium is 90°.'),
+          BioDefinition('Dioptre (D)', 'SI unit of lens power equal to the reciprocal of focal length in metres.'),
+        ],
+        terminology: ['Snell’s law', 'TIR', 'Critical angle', 'Dioptre', 'Optical fibre'],
+        dailyLifeExamples: [
+          'Mirages on hot highways and fibre-optic broadband cables work on Total Internal Reflection.',
+        ],
+        examPoints: [
+          'Remember: Mirror uses (+), Lens uses (−): 1/f = 1/v − 1/u.',
+        ],
+        commonMistakes: [
+          'Forgetting to convert focal length from cm to metres before using P = 1/f.',
+        ],
+        questions: [
+          BioQuestion(
+            id: 'q_p12_9_1',
+            topicId: 'phy12_ch09_t01',
+            chapterId: 'phy12_ch09',
+            subject: BioSubject.physics,
+            type: QuestionType.mcq,
+            difficulty: Difficulty.easy,
+            prompt: 'Optical fibres transmit data signals using the principle of:',
+            options: ['Diffraction', 'Total Internal Reflection', 'Polarisation', 'Scattering'],
+            correctIndex: 1,
+            answer: 'Total Internal Reflection',
+            explanation: 'Light bounces repeatedly inside the higher-index glass core via TIR.',
+          ),
+          BioQuestion(
+            id: 'q_p12_9_2',
+            topicId: 'phy12_ch09_t01',
+            chapterId: 'phy12_ch09',
+            subject: BioSubject.physics,
+            type: QuestionType.mcq,
+            difficulty: Difficulty.easy,
+            prompt: 'What is the power of a convex lens of focal length +25 cm?',
+            options: ['+2 D', '+4 D', '−4 D', '+0.25 D'],
+            correctIndex: 1,
+            answer: '+4 D',
+            explanation: 'f = +0.25 m → P = 1 / 0.25 = +4 D.',
+          ),
+        ],
+        flashcards: [
+          BioFlashcard(
+            id: 'fc_p12_9_1',
+            topicId: 'phy12_ch09_t01',
+            chapterId: 'phy12_ch09',
+            subject: BioSubject.physics,
+            front: 'State the two conditions for Total Internal Reflection.',
+            back: '1. Light travels from denser to rarer medium.\n2. Angle of incidence > critical angle (i > i_c).',
+          ),
+        ],
+        estimatedMinutes: 8,
+      ),
+    ],
+  ),
+];

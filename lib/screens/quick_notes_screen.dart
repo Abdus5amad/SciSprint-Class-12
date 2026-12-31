@@ -3,6 +3,7 @@ import '../data/biology_chapters.dart';
 import '../models/bio_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/subject_selector.dart';
 import 'topic_detail_screen.dart';
 
 class QuickNotesScreen extends StatefulWidget {
@@ -15,8 +16,15 @@ class QuickNotesScreen extends StatefulWidget {
 }
 
 class _QuickNotesScreenState extends State<QuickNotesScreen> {
+  final TextEditingController _searchController = TextEditingController();
   String _query = '';
-  String? _expandedChapterId = 'ch05';
+  String? _expandedChapterId;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   IconData _chapterIcon(String name) => switch (name) {
         'favorite' => Icons.favorite_rounded,
@@ -24,19 +32,27 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
         'spa' => Icons.spa_rounded,
         'biotech' => Icons.biotech_rounded,
         'eco' => Icons.eco_rounded,
+        'science' => Icons.science_rounded,
+        'bolt' => Icons.bolt_rounded,
+        'visibility' => Icons.visibility_rounded,
         _ => Icons.menu_book_rounded,
       };
 
   @override
   Widget build(BuildContext context) {
+    final activeSubject = widget.appState.activeSubject;
+    final chapters = chaptersForSubject(activeSubject);
     final q = _query.trim().toLowerCase();
-    final filteredTopics = q.isEmpty
+
+    final searchResults = q.isEmpty
         ? <BioTopic>[]
         : allBiologyTopics
             .where((t) =>
                 t.title.toLowerCase().contains(q) ||
                 t.intro.toLowerCase().contains(q) ||
-                t.terminology.any((term) => term.toLowerCase().contains(q)))
+                t.terminology.any((term) => term.toLowerCase().contains(q)) ||
+                t.definitions
+                    .any((d) => d.term.toLowerCase().contains(q)))
             .toList();
 
     return Scaffold(
@@ -44,80 +60,93 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
         title: const Text('Quick Notes'),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsets.only(right: 14),
             child: Chip(
-              label: const Text('Class 10 NCERT'),
+              label: Text(
+                '${allPcbChapters.length} Chapters',
+                style: const TextStyle(fontSize: 11.5),
+              ),
               visualDensity: VisualDensity.compact,
             ),
           ),
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
+          SubjectSelectorBar(
+            selected: activeSubject,
+            onChanged: (s) {
+              widget.appState.setActiveSubject(s);
+              setState(() => _expandedChapterId = null);
+            },
+          ),
+          const SizedBox(height: 12),
           TextField(
+            controller: _searchController,
             onChanged: (v) => setState(() => _query = v),
             decoration: InputDecoration(
-              hintText: 'Search topics, terms (e.g., nephron, auxin)...',
+              hintText: 'Search any PCB topic, term, or definition...',
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: _query.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear_rounded),
-                      onPressed: () => setState(() => _query = ''),
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _query = '');
+                      },
                     )
                   : null,
-              filled: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide.none,
-              ),
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           if (q.isNotEmpty) ...[
             Text(
-              '${filteredTopics.length} matching topic${filteredTopics.length == 1 ? '' : 's'}',
+              '${searchResults.length} result${searchResults.length == 1 ? '' : 's'} across Biology, Chemistry & Physics',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
-            if (filteredTopics.isEmpty)
+            if (searchResults.isEmpty)
               const Card(
                 child: Padding(
                   padding: EdgeInsets.all(24),
                   child: Center(
-                    child: Text('No topics matched your search.'),
+                    child: Text('No matching topics found. Try another keyword.'),
                   ),
                 ),
               )
             else
-              ...filteredTopics.map((t) => _buildTopicTile(context, t)),
+              ...searchResults.map((t) {
+                final ch = findChapterById(t.chapterId);
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Card(
+                    child: _buildTopicRow(
+                      context,
+                      t,
+                      t.subject.color,
+                      subtitlePrefix: '${t.subject.shortLabel} · ${ch?.title ?? ''} · ',
+                    ),
+                  ),
+                );
+              }),
           ] else ...[
-            ...allBiologyChapters.map((ch) => _buildChapterCard(context, ch)),
+            ...chapters.map((ch) => _buildChapterCard(context, ch)),
           ],
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(
-              'Follows the rationalised NCERT Class 10 Science Biology chapters: Ch 5, 6, 7, 8 & 13.',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontSize: 12),
-              textAlign: TextAlign.center,
-            ),
-          ),
         ],
       ),
     );
   }
 
   Widget _buildChapterCard(BuildContext context, BioChapter ch) {
-    final isExpanded = _expandedChapterId == ch.id;
+    final isExpanded = _expandedChapterId == ch.id ||
+        (_expandedChapterId == null && ch == chaptersForSubject(widget.appState.activeSubject).first);
     final doneCount = ch.topics
         .where((t) => widget.appState.completedTopicIds.contains(t.id))
         .length;
-    final color = Color(ch.accentColorValue);
+    final progress = ch.topics.isEmpty ? 0.0 : doneCount / ch.topics.length;
+    final color = ch.subject.color;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -128,12 +157,13 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
             InkWell(
               onTap: () {
                 setState(() {
-                  _expandedChapterId = isExpanded ? null : ch.id;
+                  _expandedChapterId = isExpanded ? '__none__' : ch.id;
                 });
               },
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
                       padding: const EdgeInsets.all(11),
@@ -149,14 +179,56 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 7, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: color.withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  ch.unitLabel,
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                    color: color,
+                                  ),
+                                ),
+                              ),
+                              if (ch.isFoundation)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 7, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: BioColors.warning
+                                        .withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: const Text(
+                                    'Saved Foundation',
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      color: BioColors.warning,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
                           Text(
-                            'Chapter ${ch.ncertNumber} · ${ch.title}',
+                            'Ch ${ch.ncertNumber} · ${ch.title}',
                             style: Theme.of(context)
                                 .textTheme
                                 .titleMedium
-                                ?.copyWith(fontWeight: FontWeight.w700),
+                                ?.copyWith(fontSize: 15.5),
                           ),
-                          const SizedBox(height: 3),
+                          const SizedBox(height: 2),
                           Text(
                             ch.subtitle,
                             style: Theme.of(context)
@@ -164,17 +236,17 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
                                 .bodyMedium
                                 ?.copyWith(fontSize: 12.5),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 10),
                           Row(
                             children: [
                               Expanded(
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(6),
                                   child: LinearProgressIndicator(
-                                    value: ch.topics.isEmpty
-                                        ? 0
-                                        : doneCount / ch.topics.length,
-                                    minHeight: 5,
+                                    value: progress,
+                                    minHeight: 5.5,
+                                    backgroundColor:
+                                        color.withValues(alpha: 0.14),
                                     valueColor:
                                         AlwaysStoppedAnimation<Color>(color),
                                   ),
@@ -185,7 +257,7 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
                                 '$doneCount/${ch.topics.length}',
                                 style: TextStyle(
                                   fontSize: 11.5,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w800,
                                   color: color,
                                 ),
                               ),
@@ -194,7 +266,7 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 4),
                     Icon(
                       isExpanded
                           ? Icons.expand_less_rounded
@@ -214,10 +286,14 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
     );
   }
 
-  Widget _buildTopicRow(BuildContext context, BioTopic t, Color color) {
+  Widget _buildTopicRow(
+    BuildContext context,
+    BioTopic t,
+    Color color, {
+    String subtitlePrefix = '',
+  }) {
     final done = widget.appState.completedTopicIds.contains(t.id);
     final saved = widget.appState.bookmarkedTopicIds.contains(t.id);
-
     return ListTile(
       onTap: () {
         Navigator.of(context).push(
@@ -229,9 +305,7 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
       },
       leading: CircleAvatar(
         radius: 15,
-        backgroundColor: done
-            ? BioColors.primary
-            : color.withValues(alpha: 0.14),
+        backgroundColor: done ? color : color.withValues(alpha: 0.14),
         child: done
             ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
             : Text(
@@ -245,34 +319,19 @@ class _QuickNotesScreenState extends State<QuickNotesScreen> {
       ),
       title: Text(
         t.title,
-        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
       ),
       subtitle: Text(
-        '${t.estimatedMinutes} min · ${t.questions.length} Qs${t.diagram != null ? ' · Diagram' : ''}',
-        style: const TextStyle(fontSize: 12),
+        '$subtitlePrefix${t.estimatedMinutes} min · ${t.questions.length} Qs${t.diagram != null ? ' · Diagram' : ''}',
+        style: const TextStyle(fontSize: 11.8),
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (saved)
-            const Icon(Icons.bookmark_rounded,
-                size: 18, color: BioColors.primary),
+            Icon(Icons.bookmark_rounded, size: 18, color: color),
           const Icon(Icons.chevron_right_rounded, size: 20),
         ],
-      ),
-    );
-  }
-
-  Widget _buildTopicTile(BuildContext context, BioTopic t) {
-    final ch = findChapterById(t.chapterId);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Card(
-        child: _buildTopicRow(
-          context,
-          t,
-          ch != null ? Color(ch.accentColorValue) : BioColors.primary,
-        ),
       ),
     );
   }

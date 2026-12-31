@@ -21,12 +21,77 @@ class TopicDetailScreen extends StatefulWidget {
 }
 
 class _TopicDetailScreenState extends State<TopicDetailScreen> {
+  final ScrollController _scrollController = ScrollController();
+  double _readProgress = 0.0;
+
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.appState.markTopicOpened(widget.topic.id);
     });
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final max = _scrollController.position.maxScrollExtent;
+    final next = max <= 0 ? 1.0 : (_scrollController.offset / max).clamp(0.0, 1.0);
+    if ((next - _readProgress).abs() > 0.02) {
+      setState(() => _readProgress = next);
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _showTextSizeSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Reading Text Size',
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                ('Compact', 0.9),
+                ('Normal', 1.0),
+                ('Large', 1.15),
+                ('XL', 1.3),
+              ].map((opt) {
+                final selected =
+                    (widget.appState.textScale - opt.$2).abs() < 0.05;
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: ChoiceChip(
+                      label: Text(opt.$1),
+                      selected: selected,
+                      showCheckmark: false,
+                      onSelected: (_) {
+                        widget.appState.setTextScale(opt.$2);
+                        setState(() {});
+                        Navigator.of(ctx).pop();
+                      },
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -35,8 +100,10 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     final chapter = findChapterById(t.chapterId);
     final isDone = widget.appState.completedTopicIds.contains(t.id);
     final isSaved = widget.appState.bookmarkedTopicIds.contains(t.id);
+    final accent = t.subject.color;
+    final ts = widget.appState.textScale;
 
-    final allTopics = allBiologyTopics;
+    final allTopics = topicsForSubject(t.subject);
     final idx = allTopics.indexWhere((x) => x.id == t.id);
     final nextTopic =
         (idx >= 0 && idx + 1 < allTopics.length) ? allTopics[idx + 1] : null;
@@ -44,10 +111,24 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          chapter != null ? 'Ch ${chapter.ncertNumber} · ${chapter.title}' : 'Quick Notes',
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          chapter != null ? 'Ch ${chapter.ncertNumber} · ${chapter.title}' : t.subject.label,
+          style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(3),
+          child: LinearProgressIndicator(
+            value: _readProgress,
+            minHeight: 3,
+            backgroundColor: accent.withValues(alpha: 0.14),
+            valueColor: AlwaysStoppedAnimation<Color>(accent),
+          ),
         ),
         actions: [
+          IconButton(
+            tooltip: 'Adjust text size',
+            onPressed: _showTextSizeSheet,
+            icon: const Icon(Icons.text_fields_rounded),
+          ),
           IconButton(
             tooltip: 'Bookmark topic',
             onPressed: () {
@@ -58,36 +139,42 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               isSaved
                   ? Icons.bookmark_rounded
                   : Icons.bookmark_border_rounded,
-              color: isSaved ? BioColors.primary : null,
+              color: isSaved ? accent : null,
             ),
           ),
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 36),
+        controller: _scrollController,
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
         children: [
-          // Topic Header
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
             children: [
               Chip(
-                label: Text('Topic ${t.number} · ${t.estimatedMinutes} min'),
+                backgroundColor: accent.withValues(alpha: 0.14),
+                labelStyle: TextStyle(color: accent, fontWeight: FontWeight.w700),
+                label: Text('${t.subject.label} · Topic ${t.number}'),
                 visualDensity: VisualDensity.compact,
               ),
-              const SizedBox(width: 8),
+              Chip(
+                label: Text('${t.estimatedMinutes} min read'),
+                visualDensity: VisualDensity.compact,
+              ),
               if (t.diagram != null)
                 const Chip(
-                  avatar: Icon(Icons.image_outlined,
-                      size: 14, color: BioColors.primaryDark),
+                  avatar: Icon(Icons.biotech_rounded, size: 14),
                   label: Text('Diagram'),
                   visualDensity: VisualDensity.compact,
                 ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Text(
             t.title,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontSize: 24,
+                  fontSize: 23 * ts,
                 ),
           ),
           const SizedBox(height: 10),
@@ -97,15 +184,25 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               child: Text(
                 t.intro,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: 15,
+                      fontSize: 15 * ts,
                     ),
               ),
             ),
           ),
           const SizedBox(height: 18),
 
-          // Concise Line-by-Line Notes
-          _SectionHeading(Icons.format_list_bulleted_rounded, 'Quick Notes'),
+          if (t.learningObjectives.isNotEmpty) ...[
+            _SectionHeading(Icons.flag_rounded, 'Learning Objectives', accent),
+            _CalloutCard(
+              color: accent,
+              icon: Icons.check_circle_outline_rounded,
+              items: t.learningObjectives,
+              textScale: ts,
+            ),
+            const SizedBox(height: 18),
+          ],
+
+          _SectionHeading(Icons.format_list_bulleted_rounded, 'Detailed Quick Notes', accent),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -113,16 +210,16 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: t.quickNotes
                     .map((line) => Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.only(bottom: 11),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                margin: const EdgeInsets.only(top: 6),
+                                margin: const EdgeInsets.only(top: 7),
                                 width: 7,
                                 height: 7,
-                                decoration: const BoxDecoration(
-                                  color: BioColors.primary,
+                                decoration: BoxDecoration(
+                                  color: accent,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -133,7 +230,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyLarge
-                                      ?.copyWith(fontSize: 14.5),
+                                      ?.copyWith(fontSize: 14.5 * ts),
                                 ),
                               ),
                             ],
@@ -145,31 +242,83 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ),
           const SizedBox(height: 18),
 
-          // Scientific Diagram (if present)
           if (t.diagram != null) ...[
-            _SectionHeading(Icons.biotech_rounded, 'Labelled Diagram'),
+            _SectionHeading(Icons.biotech_rounded, 'Labelled Diagram', accent),
             BioDiagramCard(type: t.diagram!, caption: t.diagramCaption),
             const SizedBox(height: 18),
           ],
 
-          // Core Concept Explanation
-          _SectionHeading(Icons.lightbulb_outline_rounded, 'Understand the Concept'),
+          if (t.table != null) ...[
+            _SectionHeading(Icons.table_chart_rounded, t.table!.title, accent),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: Table(
+                border: TableBorder.symmetric(
+                  inside: BorderSide(
+                    color: Theme.of(context).dividerColor,
+                    width: 0.7,
+                  ),
+                ),
+                children: [
+                  TableRow(
+                    decoration: BoxDecoration(
+                      color: accent.withValues(alpha: 0.14),
+                    ),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(t.table!.leftHeader,
+                            style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: accent,
+                                fontSize: 13 * ts)),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(t.table!.rightHeader,
+                            style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: accent,
+                                fontSize: 13 * ts)),
+                      ),
+                    ],
+                  ),
+                  ...t.table!.rows.map((r) => TableRow(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: Text(r.left,
+                                style: TextStyle(fontSize: 12.8 * ts)),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: Text(r.right,
+                                style: TextStyle(fontSize: 12.8 * ts)),
+                          ),
+                        ],
+                      )),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+          ],
+
+          _SectionHeading(Icons.lightbulb_outline_rounded, 'Scientific Explanation', accent),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
                 t.coreConcept,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: 14.5,
+                      fontSize: 14.5 * ts,
                     ),
               ),
             ),
           ),
           const SizedBox(height: 18),
 
-          // Important Definitions
           if (t.definitions.isNotEmpty) ...[
-            _SectionHeading(Icons.menu_book_rounded, 'Important Definitions'),
+            _SectionHeading(Icons.menu_book_rounded, 'Important Definitions', accent),
             ...t.definitions.map((d) => Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Card(
@@ -178,14 +327,14 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                       child: RichText(
                         text: TextSpan(
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                fontSize: 14,
+                                fontSize: 14 * ts,
                               ),
                           children: [
                             TextSpan(
                               text: '${d.term}: ',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w800,
-                                color: BioColors.primary,
+                                color: accent,
                               ),
                             ),
                             TextSpan(text: d.meaning),
@@ -198,9 +347,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 14),
           ],
 
-          // Key Terminology
           if (t.terminology.isNotEmpty) ...[
-            _SectionHeading(Icons.label_outline_rounded, 'Key Terminology'),
+            _SectionHeading(Icons.label_outline_rounded, 'Key Terminology', accent),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -211,9 +359,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 18),
           ],
 
-          // Daily Life Examples
           if (t.dailyLifeExamples.isNotEmpty) ...[
-            _SectionHeading(Icons.nature_people_rounded, 'Daily Life Examples'),
+            _SectionHeading(Icons.nature_people_rounded, 'Real-World Examples', accent),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(14),
@@ -225,10 +372,13 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Icon(Icons.auto_awesome_rounded,
-                                    size: 16, color: BioColors.accentTeal),
+                                Icon(Icons.auto_awesome_rounded,
+                                    size: 16, color: accent),
                                 const SizedBox(width: 8),
-                                Expanded(child: Text(ex)),
+                                Expanded(
+                                  child: Text(ex,
+                                      style: TextStyle(fontSize: 13.8 * ts)),
+                                ),
                               ],
                             ),
                           ))
@@ -239,34 +389,31 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 18),
           ],
 
-          // Exam Points & Common Mistakes
-          _SectionHeading(Icons.star_rounded, 'Exam-Focused Key Points'),
+          _SectionHeading(Icons.star_rounded, 'Exam-Focused Key Points', accent),
           _CalloutCard(
-            color: BioColors.primary,
+            color: BioColors.success,
             icon: Icons.verified_rounded,
             items: t.examPoints,
+            textScale: ts,
           ),
           const SizedBox(height: 14),
-          _SectionHeading(Icons.warning_amber_rounded, 'Common Student Mistakes'),
+          _SectionHeading(Icons.warning_amber_rounded, 'Common Student Mistakes', BioColors.warning),
           _CalloutCard(
-            color: BioColors.accentAmber,
+            color: BioColors.warning,
             icon: Icons.error_outline_rounded,
             items: t.commonMistakes,
+            textScale: ts,
           ),
           const SizedBox(height: 22),
 
-          // Topic-wise Questions (Mandatory 4–5 per topic)
           _SectionHeading(
             Icons.quiz_rounded,
             'Practice Questions (${t.questions.length})',
+            accent,
           ),
-          TopicQuizWidget(
-            questions: t.questions,
-            appState: widget.appState,
-          ),
-          const SizedBox(height: 14),
+          TopicQuizWidget(questions: t.questions, appState: widget.appState),
+          const SizedBox(height: 16),
 
-          // Mark Complete & Next Topic
           Row(
             children: [
               Expanded(
@@ -282,8 +429,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                   ),
                   label: Text(isDone ? 'Completed' : 'Mark Complete'),
                   style: FilledButton.styleFrom(
-                    backgroundColor:
-                        isDone ? BioColors.primaryDark : BioColors.primary,
+                    backgroundColor: isDone ? BioColors.primaryDark : accent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
@@ -321,8 +467,9 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
 class _SectionHeading extends StatelessWidget {
   final IconData icon;
   final String title;
+  final Color color;
 
-  const _SectionHeading(this.icon, this.title);
+  const _SectionHeading(this.icon, this.title, this.color);
 
   @override
   Widget build(BuildContext context) {
@@ -330,14 +477,16 @@ class _SectionHeading extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: BioColors.primary),
+          Icon(icon, size: 20, color: color),
           const SizedBox(width: 8),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 16,
-                ),
+          Expanded(
+            child: Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
+            ),
           ),
         ],
       ),
@@ -349,11 +498,13 @@ class _CalloutCard extends StatelessWidget {
   final Color color;
   final IconData icon;
   final List<String> items;
+  final double textScale;
 
   const _CalloutCard({
     required this.color,
     required this.icon,
     required this.items,
+    required this.textScale,
   });
 
   @override
@@ -363,7 +514,7 @@ class _CalloutCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.09),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.28)),
       ),
       child: Column(
         children: items
@@ -380,7 +531,7 @@ class _CalloutCard extends StatelessWidget {
                           style: Theme.of(context)
                               .textTheme
                               .bodyLarge
-                              ?.copyWith(fontSize: 13.8),
+                              ?.copyWith(fontSize: 13.8 * textScale),
                         ),
                       ),
                     ],
