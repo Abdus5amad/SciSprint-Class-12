@@ -2,6 +2,7 @@ import '../models/bio_models.dart';
 import '../widgets/bio_chem_diagrams.dart';
 import 'c12_bio_handwritten_expansion.dart';
 import 'c12_chem_handwritten_expansion.dart';
+import 'c12_physics_handwritten_expansion.dart';
 import 'exam_tools_data.dart';
 
 enum NotebookPageKind {
@@ -35,7 +36,7 @@ class NotebookPageSpec {
 }
 
 /// Builds the complete ordered list of genuinely distinct handwritten notebook
-/// pages for a Class 12 Biology (13 chapters) or Chemistry (10 chapters) chapter.
+/// pages for ALL 37 Class 12 PCB chapters (13 Bio + 10 Chem + 14 Phy).
 /// Used by both the reader AND chapter cards so page counts are always exact.
 List<NotebookPageSpec> buildChapterNotebookPages(BioChapter ch) {
   final pages = <NotebookPageSpec>[];
@@ -52,10 +53,12 @@ List<NotebookPageSpec> buildChapterNotebookPages(BioChapter ch) {
     ));
   }
 
-  // 3. Detailed NCERT Expansion Pages (named reactions, numericals, comparisons)
-  final extras = ch.subject == BioSubject.chemistry
-      ? (chemistryExtraNotebookPages[ch.id] ?? const [])
-      : (biologyExtraNotebookPages[ch.id] ?? const []);
+  // 3. Detailed NCERT Expansion Pages (derivations, named reactions, numericals)
+  final extras = switch (ch.subject) {
+    BioSubject.chemistry => chemistryExtraNotebookPages[ch.id] ?? const [],
+    BioSubject.physics => physicsExtraNotebookPages[ch.id] ?? const [],
+    BioSubject.biology => biologyExtraNotebookPages[ch.id] ?? const [],
+  };
   for (final ex in extras) {
     pages.add(NotebookPageSpec(
       kind: NotebookPageKind.extra,

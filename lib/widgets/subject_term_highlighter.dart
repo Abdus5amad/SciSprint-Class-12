@@ -49,6 +49,9 @@ class SubjectTermHighlighter {
   static final Map<String, TextStyle> _chemStyles = _buildChemMap();
   static final RegExp _chemRegex = _buildRegex(_chemStyles);
 
+  static final Map<String, TextStyle> _phyStyles = _buildPhyMap();
+  static final RegExp _phyRegex = _buildRegex(_phyStyles);
+
   static Map<String, TextStyle> _buildBioMap() {
     final m = <String, TextStyle>{};
     void put(List<String> terms, TextStyle s) {
@@ -193,6 +196,75 @@ class SubjectTermHighlighter {
     return m;
   }
 
+  static Map<String, TextStyle> _buildPhyMap() {
+    final m = <String, TextStyle>{};
+    void put(List<String> terms, TextStyle s) {
+      for (final t in terms) {
+        m.putIfAbsent(t.toLowerCase(), () => s);
+      }
+    }
+
+    // Blue: Laws, equations & principles
+    put([
+      "Coulomb's law", "Gauss's law", "Ohm's law", "Kirchhoff's law",
+      'Biot-Savart law', "Ampere's law", "Ampere's circuital law",
+      "Faraday's law", "Lenz's law", "Curie's law", "Snell's law",
+      "Malus's law", "Malus' law", "Brewster's law", "Huygens' principle",
+      'de Broglie', "Einstein's photoelectric equation", 'Rydberg formula',
+      'mass-action law', 'superposition principle',
+    ], _blue);
+
+    // Pink: Key concepts & phenomena
+    put([
+      'electric dipole', 'electric flux', 'equipotential surface',
+      'dielectric', 'drift velocity', 'internal resistance',
+      'Wheatstone bridge', 'Lorentz force', 'magnetic flux',
+      'motional EMF', 'self-inductance',
+      'mutual inductance', 'resonance', 'impedance', 'power factor',
+      'wattless current', 'displacement current', 'total internal reflection',
+      'critical angle', 'dispersion', 'interference', 'diffraction',
+      'polarisation', 'photoelectric effect', 'threshold frequency',
+      'stopping potential', 'mass defect', 'binding energy',
+      'nuclear fission', 'nuclear fusion', 'depletion region', 'rectification',
+    ], _pink);
+
+    // Yellow: Core definitions & physical quantities
+    put([
+      'quantisation', 'capacitance', 'potential gradient', 'mobility',
+      'resistivity', 'conductivity', 'magnetic susceptibility',
+      'permeability', 'reactance', 'quality factor', 'RMS', 'wavefront',
+      'coherent sources', 'fringe width', 'refractive index', 'focal length',
+      'work function', 'Bohr radius', 'ionisation energy', 'nuclear density',
+      'doping', 'band gap', 'barrier potential',
+    ], _yellow);
+
+    // Green: Devices, instruments & components
+    put([
+      'capacitor', 'ammeter', 'voltmeter', 'galvanometer', 'solenoid',
+      'toroid', 'AC generator', 'transformer', 'microscope', 'telescope',
+      'prism', 'concave mirror', 'convex lens', 'p-n junction', 'LED',
+      'photodiode', 'solar cell', 'half-wave rectifier', 'full-wave rectifier',
+    ], _green);
+
+    // Orange: Warnings, losses & common mistakes
+    put([
+      'eddy current', 'hysteresis', 'flux leakage', 'copper loss',
+      'forward bias', 'reverse bias', 'short-range', 'monopoles',
+      'parallel currents attract', 'antiparallel', 'incoherent',
+      'zero average power', 'electrically neutral',
+    ], _orange);
+
+    // Purple: Spectral series, particles, materials & constants
+    put([
+      'diamagnetic', 'paramagnetic', 'ferromagnetic', 'gamma rays', 'X-rays',
+      'microwaves', 'infrared', 'Lyman', 'Balmer', 'Paschen', 'Brackett',
+      'Pfund', 'n-type', 'p-type', 'intrinsic', 'extrinsic', 'silicon',
+      'germanium', 'photon', 'nucleon', 'Farad', 'Henry', 'Weber', 'Tesla',
+    ], _purple);
+
+    return m;
+  }
+
   static RegExp _buildRegex(Map<String, TextStyle> styles) {
     final sorted = styles.keys.toList()
       ..sort((a, b) => b.length.compareTo(a.length));
@@ -211,9 +283,11 @@ class SubjectTermHighlighter {
     if (text.trim().isEmpty) {
       return TextSpan(text: text, style: baseStyle);
     }
-    final isChem = subject == BioSubject.chemistry;
-    final styles = isChem ? _chemStyles : _bioStyles;
-    final regex = isChem ? _chemRegex : _bioRegex;
+    final (styles, regex) = switch (subject) {
+      BioSubject.chemistry => (_chemStyles, _chemRegex),
+      BioSubject.physics => (_phyStyles, _phyRegex),
+      BioSubject.biology => (_bioStyles, _bioRegex),
+    };
 
     final spans = <InlineSpan>[];
     var cursor = 0;

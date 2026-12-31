@@ -50,9 +50,11 @@ class _BioHandwrittenReaderScreenState
   bool _fullscreen = false;
   bool _showSearch = false;
 
-  Color get _accent => widget.chapter.subject == BioSubject.chemistry
-      ? const Color(0xFF06B6D4)
-      : const Color(0xFF34D37B);
+  Color get _accent => switch (widget.chapter.subject) {
+        BioSubject.chemistry => const Color(0xFF06B6D4),
+        BioSubject.physics => const Color(0xFFA855F7),
+        BioSubject.biology => const Color(0xFF34D37B),
+      };
 
   String _pageBookmarkKey(int idx) => '${widget.chapter.id}_hw_p${idx + 1}';
 
@@ -416,13 +418,20 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
     final padH = widget.fullscreen ? 4.0 : 10.0;
     final padV = widget.fullscreen ? 6.0 : 8.0;
     final ch = widget.chapter;
-    final isChem = ch.subject == BioSubject.chemistry;
-    final headerLabel = isChem
-        ? 'CHEMISTRY · CH ${ch.ncertNumber.toString().padLeft(2, '0')} · NCERT'
-        : 'BIOLOGY · CH ${ch.ncertNumber.toString().padLeft(2, '0')} · NCERT';
-    final headerColor = isChem
-        ? const Color(0xFF0C4A6E)
-        : const Color(0xFF14532D);
+    final (headerLabel, headerColor) = switch (ch.subject) {
+      BioSubject.chemistry => (
+          'CHEMISTRY · CH ${ch.ncertNumber.toString().padLeft(2, '0')} · NCERT',
+          const Color(0xFF0C4A6E),
+        ),
+      BioSubject.physics => (
+          'PHYSICS · CH ${ch.ncertNumber.toString().padLeft(2, '0')} · NCERT',
+          const Color(0xFF4C1D95),
+        ),
+      BioSubject.biology => (
+          'BIOLOGY · CH ${ch.ncertNumber.toString().padLeft(2, '0')} · NCERT',
+          const Color(0xFF14532D),
+        ),
+    };
 
     return Stack(
       children: [
@@ -529,9 +538,16 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
   }
 
   List<Widget> _buildPageBody(BioChapter ch, NotebookPageSpec spec) {
-    final isChem = ch.subject == BioSubject.chemistry;
-    final badgeBg = isChem ? _kHighlightBlue : _kHighlightPeach;
-    final badgeFg = isChem ? const Color(0xFF0C4A6E) : const Color(0xFF14532D);
+    final (badgeBg, badgeFg) = switch (ch.subject) {
+      BioSubject.chemistry => (_kHighlightBlue, const Color(0xFF0C4A6E)),
+      BioSubject.physics => (_kHighlightPurple, const Color(0xFF4C1D95)),
+      BioSubject.biology => (_kHighlightPeach, const Color(0xFF14532D)),
+    };
+    final summaryBg = switch (ch.subject) {
+      BioSubject.chemistry => _kHighlightBlue,
+      BioSubject.physics => _kHighlightPurple,
+      BioSubject.biology => _kHighlightGreen,
+    };
 
     switch (spec.kind) {
       case NotebookPageKind.summary:
@@ -542,7 +558,7 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
           const SizedBox(height: 14),
           _SectionBadge(
             label: '★ Chapter Overview & Quick Summary',
-            bg: isChem ? _kHighlightBlue : _kHighlightGreen,
+            bg: summaryBg,
             fg: badgeFg,
           ),
           const SizedBox(height: 10),

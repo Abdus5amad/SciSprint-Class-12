@@ -87,6 +87,56 @@ final Map<String, _SchematicSpec> _specs = {
     accent: const Color(0xFF0369A1),
     painter: _Sn2Painter(),
   ),
+
+  // === PHYSICS ===
+  'phy12_ch01': _SchematicSpec(
+    title: 'Electric Dipole & Field Lines',
+    caption: 'Field lines run +q → −q and NEVER intersect. Dipole moment p points −q → +q.',
+    accent: const Color(0xFF6D28D9),
+    painter: _DipolePainter(),
+  ),
+  'phy12_ch02': _SchematicSpec(
+    title: 'Parallel Plate Capacitor with Dielectric (K)',
+    caption: 'Dielectric reduces net field (E = E₀ / K) and increases capacitance (C′ = K C).',
+    accent: const Color(0xFF6D28D9),
+    painter: _CapacitorPainter(),
+  ),
+  'phy12_ch03': _SchematicSpec(
+    title: 'Balanced Wheatstone Bridge',
+    caption: 'Null deflection in galvanometer G (Ig = 0) gives the balance condition: P / Q = R / S.',
+    accent: const Color(0xFF6D28D9),
+    painter: _WheatstonePainter(),
+  ),
+  'phy12_ch07': _SchematicSpec(
+    title: 'Series LCR Resonance Curve (I vs ω)',
+    caption: 'At resonance ω₀ = 1/√(LC), XL = XC, impedance Z = R (min), and current I is max.',
+    accent: const Color(0xFF6D28D9),
+    painter: _LcrResonancePainter(),
+  ),
+  'phy12_ch10': _SchematicSpec(
+    title: 'Young’s Double Slit Experiment (YDSE)',
+    caption: 'Fringe width β = λD / d. Immersing in liquid of index n reduces β to β / n.',
+    accent: const Color(0xFF6D28D9),
+    painter: _YdsePainter(),
+  ),
+  'phy12_ch11': _SchematicSpec(
+    title: 'Photoelectric Stopping Potential (V₀ vs ν)',
+    caption: 'Straight line with universal slope h / e, x-intercept ν₀ (threshold), y-intercept −Φ₀ / e.',
+    accent: const Color(0xFF6D28D9),
+    painter: _PhotoelectricPainter(),
+  ),
+  'phy12_ch12': _SchematicSpec(
+    title: 'Hydrogen Atom Energy Levels & Spectral Series',
+    caption: 'Lyman (UV, n=1), Balmer (Visible, n=2), Paschen (IR, n=3). En = −13.6 / n² eV.',
+    accent: const Color(0xFF6D28D9),
+    painter: _BohrPainter(),
+  ),
+  'phy12_ch14': _SchematicSpec(
+    title: 'p-n Junction: Forward vs Reverse Bias',
+    caption: 'Forward bias shrinks the depletion region (conducts); reverse bias widens it (blocks).',
+    accent: const Color(0xFF6D28D9),
+    painter: _PnJunctionPainter(),
+  ),
 };
 
 class _SchematicCard extends StatelessWidget {
@@ -547,3 +597,272 @@ class _Sn2Painter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
+
+class _DipolePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = 72.0;
+    final lx = cx - 64;
+    final rx = cx + 64;
+
+    // Field arcs from +q (right) to -q (left)
+    final field = Paint()
+      ..color = const Color(0xFF475569)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+    for (final h in [26.0, 52.0]) {
+      final topArc = Path()
+        ..moveTo(rx, cy - 10)
+        ..quadraticBezierTo(cx, cy - h - 14, lx, cy - 10);
+      final botArc = Path()
+        ..moveTo(rx, cy + 10)
+        ..quadraticBezierTo(cx, cy + h + 14, lx, cy + 10);
+      canvas.drawPath(topArc, field);
+      canvas.drawPath(botArc, field);
+      _drawArrow(canvas, Offset(cx + 6, cy - h * 0.55 - 8), Offset(cx - 6, cy - h * 0.55 - 8), field);
+      _drawArrow(canvas, Offset(cx + 6, cy + h * 0.55 + 8), Offset(cx - 6, cy + h * 0.55 + 8), field);
+    }
+
+    // Dipole moment arrow (-q -> +q)
+    _drawArrow(canvas, Offset(lx + 18, cy), Offset(rx - 18, cy), Paint()..color = const Color(0xFF6D28D9)..strokeWidth = 2.4);
+    _drawText(canvas, 'p = q · 2a', Offset(0, cy - 18), color: const Color(0xFF6D28D9), size: 10.5, bold: true, centerX: cx);
+
+    // Charges
+    canvas.drawCircle(Offset(lx, cy), 14, Paint()..color = const Color(0xFFBAE6FD));
+    canvas.drawCircle(Offset(lx, cy), 14, Paint()..color = const Color(0xFF0369A1)..style = PaintingStyle.stroke..strokeWidth = 1.5);
+    _drawText(canvas, '−q', Offset(0, cy - 7), color: const Color(0xFF0C4A6E), size: 11, bold: true, centerX: lx);
+
+    canvas.drawCircle(Offset(rx, cy), 14, Paint()..color = const Color(0xFFFECACA));
+    canvas.drawCircle(Offset(rx, cy), 14, Paint()..color = const Color(0xFFB91C1C)..style = PaintingStyle.stroke..strokeWidth = 1.5);
+    _drawText(canvas, '+q', Offset(0, cy - 7), color: const Color(0xFF7F1D1D), size: 11, bold: true, centerX: rx);
+
+    _drawText(canvas, '2a', Offset(0, cy + 4), color: const Color(0xFF334155), size: 10, bold: true, centerX: cx);
+    _drawText(canvas, 'E_axial : E_eq = 2 : 1  (short dipole)', Offset(0, 134), color: const Color(0xFF15803D), size: 10.5, bold: true, centerX: cx);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _CapacitorPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final p1 = Rect.fromLTWH(cx - 56, 22, 10, 96);
+    final p2 = Rect.fromLTWH(cx + 46, 22, 10, 96);
+    final dielectric = Rect.fromLTWH(cx - 34, 26, 68, 88);
+
+    canvas.drawRect(dielectric, Paint()..color = const Color(0xFFEDE9FE));
+    canvas.drawRect(dielectric, Paint()..color = const Color(0xFF7C3AED)..style = PaintingStyle.stroke..strokeWidth = 1.3);
+    canvas.drawRect(p1, Paint()..color = const Color(0xFFDC2626));
+    canvas.drawRect(p2, Paint()..color = const Color(0xFF0369A1));
+
+    _drawText(canvas, '+Q', Offset(cx - 82, 62), color: const Color(0xFFB91C1C), size: 11, bold: true);
+    _drawText(canvas, '−Q', Offset(cx + 62, 62), color: const Color(0xFF0369A1), size: 11, bold: true);
+    _drawText(canvas, 'Dielectric\nK\nE = E₀ / K', Offset(0, 48), color: const Color(0xFF4C1D95), size: 10, bold: true, align: TextAlign.center, centerX: cx);
+    _drawArrow(canvas, Offset(cx - 44, 130), Offset(cx + 44, 130), Paint()..color = const Color(0xFF334155)..strokeWidth = 1.5);
+    _drawText(canvas, 'd', Offset(0, 134), size: 10.5, bold: true, centerX: cx);
+    _drawText(canvas, 'C′ = K ε₀ A / d', Offset(0, 4), color: const Color(0xFF6D28D9), size: 10.5, bold: true, centerX: cx);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _WheatstonePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    const top = 16.0;
+    const mid = 72.0;
+    const bot = 128.0;
+    final left = cx - 80;
+    final right = cx + 80;
+    final wire = Paint()..color = const Color(0xFF334155)..strokeWidth = 1.8;
+
+    final a = Offset(left, mid);
+    final b = Offset(cx, top);
+    final c = Offset(right, mid);
+    final d = Offset(cx, bot);
+    canvas.drawLine(a, b, wire);
+    canvas.drawLine(b, c, wire);
+    canvas.drawLine(a, d, wire);
+    canvas.drawLine(d, c, wire);
+    canvas.drawLine(b, d, Paint()..color = const Color(0xFF6D28D9)..strokeWidth = 1.5);
+
+    canvas.drawCircle(Offset(cx, mid), 14, Paint()..color = const Color(0xFFEDE9FE));
+    canvas.drawCircle(Offset(cx, mid), 14, Paint()..color = const Color(0xFF6D28D9)..style = PaintingStyle.stroke..strokeWidth = 1.5);
+    _drawText(canvas, 'G', Offset(0, mid - 7), color: const Color(0xFF4C1D95), size: 12, bold: true, centerX: cx);
+
+    _drawText(canvas, 'P', Offset(cx - 52, 26), bold: true, size: 12, color: const Color(0xFF0369A1));
+    _drawText(canvas, 'Q', Offset(cx + 42, 26), bold: true, size: 12, color: const Color(0xFF0369A1));
+    _drawText(canvas, 'R', Offset(cx - 52, 102), bold: true, size: 12, color: const Color(0xFF15803D));
+    _drawText(canvas, 'S', Offset(cx + 42, 102), bold: true, size: 12, color: const Color(0xFF15803D));
+    _drawText(canvas, 'Balanced (Ig = 0):  P / Q = R / S', Offset(0, 138), color: const Color(0xFFBE185D), size: 10.5, bold: true, centerX: cx);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _LcrResonancePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    const left = 36.0;
+    final right = size.width - 24;
+    const bottom = 128.0;
+    final peakX = (left + right) / 2;
+    final axis = Paint()..color = const Color(0xFF334155)..strokeWidth = 1.5;
+    canvas.drawLine(const Offset(left, 16), const Offset(left, bottom), axis);
+    canvas.drawLine(const Offset(left, bottom), Offset(right, bottom), axis);
+
+    // Sharp resonance curve (low R)
+    final c1 = Path()
+      ..moveTo(left + 6, bottom - 6)
+      ..cubicTo(peakX - 42, bottom - 8, peakX - 24, 24, peakX, 24)
+      ..cubicTo(peakX + 24, 24, peakX + 42, bottom - 8, right - 6, bottom - 6);
+    canvas.drawPath(c1, Paint()..color = const Color(0xFF6D28D9)..style = PaintingStyle.stroke..strokeWidth = 2.2);
+
+    // Broad curve (high R)
+    final c2 = Path()
+      ..moveTo(left + 6, bottom - 4)
+      ..cubicTo(peakX - 50, bottom - 18, peakX - 30, 74, peakX, 74)
+      ..cubicTo(peakX + 30, 74, peakX + 50, bottom - 18, right - 6, bottom - 4);
+    canvas.drawPath(c2, Paint()..color = const Color(0xFF0369A1)..style = PaintingStyle.stroke..strokeWidth = 1.6);
+
+    // Peak dashed line
+    canvas.drawLine(Offset(peakX, 24), Offset(peakX, bottom), Paint()..color = const Color(0xFFDC2626)..strokeWidth = 1.2);
+    _drawText(canvas, 'I_max', Offset(peakX + 6, 22), color: const Color(0xFF6D28D9), size: 9.5, bold: true);
+    _drawText(canvas, 'Low R (sharp)', Offset(peakX + 28, 44), color: const Color(0xFF6D28D9), size: 9, bold: true);
+    _drawText(canvas, 'High R', Offset(peakX + 34, 84), color: const Color(0xFF0369A1), size: 9, bold: true);
+    _drawText(canvas, 'I', const Offset(16, 18), bold: true, size: 11);
+    _drawText(canvas, 'ω₀ = 1/√(LC)', Offset(0, 134), color: const Color(0xFFDC2626), size: 10, bold: true, centerX: peakX);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _YdsePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    const slitX = 48.0;
+    final screenX = w - 42;
+    const s1y = 48.0;
+    const s2y = 96.0;
+    const py = 36.0;
+
+    // Barrier with two slits
+    final wall = Paint()..color = const Color(0xFF334155)..strokeWidth = 4;
+    canvas.drawLine(const Offset(slitX, 16), const Offset(slitX, s1y - 6), wall);
+    canvas.drawLine(const Offset(slitX, s1y + 6), const Offset(slitX, s2y - 6), wall);
+    canvas.drawLine(const Offset(slitX, s2y + 6), const Offset(slitX, 128), wall);
+
+    // Screen
+    canvas.drawLine(Offset(screenX, 16), Offset(screenX, 128), Paint()..color = const Color(0xFF0369A1)..strokeWidth = 3);
+
+    // Rays
+    final ray = Paint()..color = const Color(0xFFDC2626)..strokeWidth = 1.4;
+    canvas.drawLine(const Offset(slitX, s1y), Offset(screenX, py), ray);
+    canvas.drawLine(const Offset(slitX, s2y), Offset(screenX, py), ray);
+
+    _drawText(canvas, 'S₁', const Offset(22, s1y - 7), bold: true, size: 11);
+    _drawText(canvas, 'S₂', const Offset(22, s2y - 7), bold: true, size: 11);
+    _drawText(canvas, 'd', const Offset(30, 66), color: const Color(0xFF6D28D9), bold: true, size: 11);
+    _drawText(canvas, 'P (Bright)', Offset(screenX - 58, py - 18), color: const Color(0xFF15803D), size: 9.5, bold: true);
+    _drawText(canvas, 'D (screen distance)', Offset(0, 134), color: const Color(0xFF0369A1), size: 10, bold: true, centerX: (slitX + screenX) / 2);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _PhotoelectricPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    const left = 48.0;
+    final right = size.width - 24;
+    const zeroY = 86.0;
+    final axis = Paint()..color = const Color(0xFF334155)..strokeWidth = 1.5;
+    canvas.drawLine(const Offset(left, 14), const Offset(left, 136), axis);
+    canvas.drawLine(const Offset(left - 8, zeroY), Offset(right, zeroY), axis);
+
+    // Stopping potential straight line
+    final line = Paint()..color = const Color(0xFF6D28D9)..strokeWidth = 2.4;
+    canvas.drawLine(const Offset(left, 122), Offset(right - 20, 22), line);
+
+    _drawText(canvas, 'V₀', const Offset(24, 14), bold: true, size: 11);
+    _drawText(canvas, 'ν (freq)', Offset(right - 46, zeroY + 6), bold: true, size: 10);
+    _drawText(canvas, 'ν₀', const Offset(left + 58, zeroY + 6), color: const Color(0xFFDC2626), bold: true, size: 10.5);
+    _drawText(canvas, '−Φ₀/e', const Offset(6, 116), color: const Color(0xFFBE185D), bold: true, size: 9.5);
+    _drawText(canvas, 'Slope = h / e', Offset(left + 96, 30), color: const Color(0xFF6D28D9), bold: true, size: 10.5);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _BohrPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    const left = 44.0;
+    final right = size.width - 20;
+    final levels = [
+      (22.0, 'n=4  −0.85 eV'),
+      (46.0, 'n=3  −1.51 eV'),
+      (78.0, 'n=2  −3.40 eV'),
+      (124.0, 'n=1  −13.6 eV'),
+    ];
+    for (final (y, label) in levels) {
+      canvas.drawLine(Offset(left, y), Offset(right, y), Paint()..color = const Color(0xFF334155)..strokeWidth = 1.6);
+      _drawText(canvas, label, Offset(left, y - 14), size: 9.2, bold: true);
+    }
+
+    // Arrows: Lyman, Balmer, Paschen
+    _drawArrow(canvas, Offset(right - 108, 46), Offset(right - 108, 122), Paint()..color = const Color(0xFF7C3AED)..strokeWidth = 2);
+    _drawText(canvas, 'Lyman\n(UV)', Offset(right - 126, 128), color: const Color(0xFF7C3AED), size: 9, bold: true);
+
+    _drawArrow(canvas, Offset(right - 64, 22), Offset(right - 64, 76), Paint()..color = const Color(0xFF15803D)..strokeWidth = 2);
+    _drawText(canvas, 'Balmer\n(Visible)', Offset(right - 84, 82), color: const Color(0xFF15803D), size: 9, bold: true);
+
+    _drawArrow(canvas, Offset(right - 22, 22), Offset(right - 22, 44), Paint()..color = const Color(0xFFDC2626)..strokeWidth = 2);
+    _drawText(canvas, 'Paschen\n(IR)', Offset(right - 40, 48), color: const Color(0xFFDC2626), size: 9, bold: true);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _PnJunctionPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    // Top: Forward bias (narrow depletion)
+    final fLeft = Rect.fromLTWH(28, 22, cx - 40, 42);
+    final fDep = Rect.fromLTWH(cx - 12, 22, 24, 42);
+    final fRight = Rect.fromLTWH(cx + 12, 22, cx - 40, 42);
+    canvas.drawRect(fLeft, Paint()..color = const Color(0xFFBBF7D0));
+    canvas.drawRect(fDep, Paint()..color = const Color(0xFFFEF08A));
+    canvas.drawRect(fRight, Paint()..color = const Color(0xFFBAE6FD));
+    _drawText(canvas, 'p (+)', Offset(0, 36), size: 10, bold: true, centerX: fLeft.center.dx);
+    _drawText(canvas, 'n (−)', Offset(0, 36), size: 10, bold: true, centerX: fRight.center.dx);
+    _drawText(canvas, 'Forward Bias → narrow depletion (CONDUCTS)', Offset(0, 6), color: const Color(0xFF15803D), size: 9.8, bold: true, centerX: cx);
+
+    // Bottom: Reverse bias (wide depletion)
+    final rLeft = Rect.fromLTWH(28, 92, cx - 64, 42);
+    final rDep = Rect.fromLTWH(cx - 36, 92, 72, 42);
+    final rRight = Rect.fromLTWH(cx + 36, 92, cx - 64, 42);
+    canvas.drawRect(rLeft, Paint()..color = const Color(0xFFFECACA));
+    canvas.drawRect(rDep, Paint()..color = const Color(0xFFFED7AA));
+    canvas.drawRect(rRight, Paint()..color = const Color(0xFFDDD6FE));
+    _drawText(canvas, 'p (−)', Offset(0, 106), size: 10, bold: true, centerX: rLeft.center.dx);
+    _drawText(canvas, 'n (+)', Offset(0, 106), size: 10, bold: true, centerX: rRight.center.dx);
+    _drawText(canvas, 'Reverse Bias → wide depletion (BLOCKS)', Offset(0, 76), color: const Color(0xFFB91C1C), size: 9.8, bold: true, centerX: cx);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+

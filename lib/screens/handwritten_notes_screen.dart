@@ -7,7 +7,6 @@ import '../theme/app_theme.dart';
 import '../widgets/subject_selector.dart';
 import '../widgets/tactile_components.dart';
 import 'bio_handwritten_reader.dart';
-import 'topic_detail_screen.dart';
 
 /// Genuine scanned/photographed student handwritten notebook pages per chapter ID.
 ///
@@ -77,13 +76,7 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
     final chapters = allChapters
         .where((ch) => _matchesSearch(ch, _searchQuery))
         .toList(growable: false);
-    final isRuledReadySubject =
-        _subject == BioSubject.biology || _subject == BioSubject.chemistry;
-    final availableCount = isRuledReadySubject
-        ? allChapters.length
-        : allChapters
-            .where((ch) => (genuineHandwrittenPages[ch.id]?.isNotEmpty ?? false))
-            .length;
+    final availableCount = allChapters.length;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Handwritten Notes')),
@@ -181,11 +174,7 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        isRuledReadySubject
-                            ? 'All ${allChapters.length} Class 12 NCERT ${_subject.label} chapters are available offline on warm-white ruled pages with pastel highlights & diagrams.'
-                            : availableCount == 0
-                                ? 'Genuine scanned notebook pages for ${_subject.label} are pending. Tap any chapter to open its verified Quick Notes.'
-                                : 'Open any chapter with offline handwritten pages available.',
+                        'All ${allChapters.length} Class 12 NCERT ${_subject.label} chapters are available offline on warm-white ruled pages with pastel highlights & diagrams.',
                         style: TextStyle(
                           fontSize: 12,
                           height: 1.4,
@@ -240,11 +229,7 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                     final chapterLabel =
                         'CHAPTER ${ch.ncertNumber.toString().padLeft(2, '0')}';
 
-                    final isBio = ch.subject == BioSubject.biology ||
-                        ch.subject == BioSubject.chemistry;
-                    final bioPageCount = isBio
-                        ? buildChapterNotebookPages(ch).length
-                        : 0;
+                    final bioPageCount = buildChapterNotebookPages(ch).length;
 
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -252,21 +237,10 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) => isBio
-                                  ? BioHandwrittenReaderScreen(
-                                      chapter: ch,
-                                      appState: widget.appState,
-                                    )
-                                  : hasGenuinePages
-                                      ? _GenuineScanReaderScreen(
-                                          chapter: ch,
-                                          pages: pages,
-                                          appState: widget.appState,
-                                        )
-                                      : _PendingGenuineNotesScreen(
-                                          chapter: ch,
-                                          appState: widget.appState,
-                                        ),
+                              builder: (_) => BioHandwrittenReaderScreen(
+                                chapter: ch,
+                                appState: widget.appState,
+                              ),
                             ),
                           );
                         },
@@ -370,11 +344,7 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                                     ),
                                     const SizedBox(height: 5),
                                     Text(
-                                      isBio
-                                          ? '$bioPageCount ${bioPageCount == 1 ? 'page' : 'pages'} · Offline available'
-                                          : hasGenuinePages
-                                              ? '${pages.length} handwritten ${pages.length == 1 ? 'page' : 'pages'} · Offline available'
-                                              : 'Handwritten scan pending · Quick Notes ready',
+                                      '$bioPageCount ${bioPageCount == 1 ? 'page' : 'pages'} · Offline available',
                                       style: TextStyle(
                                         fontSize: 11.5,
                                         color: isDark
@@ -703,175 +673,3 @@ class _ZoomableScanPageState extends State<_ZoomableScanPage> {
   }
 }
 
-/// Honest empty-state screen shown when genuine handwritten scans for a chapter
-/// have not yet been supplied. Never fabricates handwriting; links directly to
-/// the chapter's verified Quick Notes topics.
-class _PendingGenuineNotesScreen extends StatelessWidget {
-  final BioChapter chapter;
-  final AppState appState;
-
-  const _PendingGenuineNotesScreen({
-    required this.chapter,
-    required this.appState,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = chapter.subject.color;
-
-    return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 0,
-        title: Text(
-          'Ch ${chapter.ncertNumber} · ${chapter.subject.shortLabel}',
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-        ),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: isDark ? BioColors.borderDark : BioColors.borderLight,
-              ),
-            ),
-            child: Column(
-              children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: accent.withValues(alpha: 0.14),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(Icons.photo_library_outlined,
-                      color: accent, size: 28),
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  chapter.title,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Genuine handwritten scans for this chapter have not been added yet.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                    color: isDark
-                        ? BioColors.textPrimaryDark
-                        : BioColors.textPrimaryLight,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Old digitally generated handwritten pages were removed. Add authentic scanned notebook pages to assets/handwritten/ to display them here with clean white full-screen zoom reading.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    height: 1.45,
-                    color: isDark
-                        ? BioColors.textSecondaryDark
-                        : BioColors.textSecondaryLight,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            'VERIFIED QUICK NOTES AVAILABLE',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 0.7,
-              color: accent,
-            ),
-          ),
-          const SizedBox(height: 8),
-          ...chapter.topics.map(
-            (topic) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: TactileScale(
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => TopicDetailScreen(
-                        topic: topic,
-                        appState: appState,
-                      ),
-                    ),
-                  );
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color:
-                        isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color:
-                          isDark ? BioColors.borderDark : BioColors.borderLight,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 16,
-                        backgroundColor: accent.withValues(alpha: 0.16),
-                        child: Text(
-                          '${topic.number}',
-                          style: TextStyle(
-                            color: accent,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 12.5,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              topic.title,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              '${topic.estimatedMinutes} min read · Verified NCERT notes',
-                              style: TextStyle(
-                                fontSize: 11.5,
-                                color: isDark
-                                    ? BioColors.textSecondaryDark
-                                    : BioColors.textSecondaryLight,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.chevron_right_rounded, size: 20),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
