@@ -11,7 +11,7 @@ A complete, offline **Class 12 PCB (Biology, Chemistry & Physics)** learning app
   - **Biology:** Ch 1 *Sexual Reproduction in Flowering Plants*, Ch 2 *Human Reproduction*, Ch 5 *Molecular Basis of Inheritance*, Ch 9 *Biotechnology: Principles & Processes*.
   - **Chemistry:** Ch 1 *Solutions*, Ch 2 *Electrochemistry*, Ch 5 *Coordination Compounds*.
   - **Physics:** Ch 1 *Electric Charges & Fields*, Ch 3 *Current Electricity*, Ch 9 *Ray Optics & Optical Instruments*.
-- **Border-Free Warm-White Handwritten Notes:** Clean full-width `#FFFCF5` reading surface (no spiral binding or punched holes), 6-colour highlighter system (Pink, Yellow, Green, Blue, Orange, Red), verified illustrated diagram sheets (`bio12_ch04_dna.jpg`, `chem12_ch02_cell.jpg`, `phy12_ch01_dipole.jpg`), double-tap/pinch zoom, fullscreen reading, and page-level bookmarks.
+- **Genuine Handwritten Notes Viewer:** Clean border-free white reader with pinch/double-tap zoom, fullscreen mode, and bookmarks — strictly reserved for genuine scanned student notebook pages (digitally generated imitations removed). Chapters pending scans link directly to verified NCERT Quick Notes.
 - **60 Unique Mock Tests (1,200 Unique Questions):** 20 tests × 20 questions per subject + Full PCB Grand Mock Exam with countdown timer, Question Palette, Mark for Review, submit confirmation, and detailed explanations.
 - **Digital OMR Examination:** Competitive A/B/C/D bubble sheet with +4 / −1 scoring, Clear Answer, Mark for Review, timer, scorecard, and saved OMR history.
 - **Exam Prep Tools:** *Exam Booster*, *Formula Bank*, *Diagram Lab*, *Memory Tricks*, *Definitions A–Z*, and *PYQ & Exam Bank* (honestly tagged NCERT-based practice questions).

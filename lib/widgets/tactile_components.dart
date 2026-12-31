@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
-import 'scientific_term_highlighter.dart';
 
 /// Tactile press scale micro-interaction (scale 0.97, 140ms ease-out).
 class TactileScale extends StatefulWidget {
@@ -39,99 +38,6 @@ class _TactileScaleState extends State<TactileScale> {
         child: widget.child,
       ),
     );
-  }
-}
-
-/// Renders natural handwritten print-style notebook text using the **Kalam**
-/// font where EVERY wrapped line sits precisely on its own ruled horizontal
-/// blue line computed from real [TextPainter.computeLineMetrics] baselines.
-class NotebookRuledText extends StatelessWidget {
-  final String text;
-  final double fontSize;
-  final double lineHeight;
-  final Color color;
-  final FontWeight fontWeight;
-  final bool highlightTerms;
-
-  const NotebookRuledText({
-    super.key,
-    required this.text,
-    this.fontSize = 16.0,
-    this.lineHeight = 1.75,
-    this.color = NotebookPaperTokens.inkCharcoal,
-    this.fontWeight = FontWeight.w400,
-    this.highlightTerms = true,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final baseStyle = TextStyle(
-      fontFamily: NotebookPaperTokens.handwritingFamily,
-      fontSize: fontSize,
-      height: lineHeight,
-      fontWeight: fontWeight,
-      color: color,
-    );
-
-    final span = highlightTerms
-        ? ScientificTermHighlighter.annotate(text, baseStyle: baseStyle)
-        : TextSpan(text: text, style: baseStyle);
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final maxWidth = constraints.maxWidth.isFinite
-            ? constraints.maxWidth
-            : MediaQuery.of(context).size.width - 48;
-
-        return CustomPaint(
-          painter: _BaselineRuledPainter(
-            span: span,
-            maxWidth: maxWidth,
-            textScaler: MediaQuery.textScalerOf(context),
-          ),
-          child: Text.rich(span),
-        );
-      },
-    );
-  }
-}
-
-class _BaselineRuledPainter extends CustomPainter {
-  final TextSpan span;
-  final double maxWidth;
-  final TextScaler textScaler;
-
-  _BaselineRuledPainter({
-    required this.span,
-    required this.maxWidth,
-    required this.textScaler,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final tp = TextPainter(
-      text: span,
-      textDirection: TextDirection.ltr,
-      textScaler: textScaler,
-    )..layout(maxWidth: size.width > 0 ? size.width : maxWidth);
-
-    final paint = Paint()
-      ..color = NotebookPaperTokens.ruledLine
-      ..strokeWidth = 1.1;
-
-    for (final metric in tp.computeLineMetrics()) {
-      final y = metric.baseline + 4.0;
-      if (y <= size.height + 2) {
-        canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _BaselineRuledPainter oldDelegate) {
-    return oldDelegate.span != span ||
-        oldDelegate.maxWidth != maxWidth ||
-        oldDelegate.textScaler != textScaler;
   }
 }
 

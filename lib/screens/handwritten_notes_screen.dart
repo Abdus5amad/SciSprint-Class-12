@@ -1,47 +1,18 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../data/biology_chapters.dart';
-import '../data/exam_tools_data.dart';
 import '../models/bio_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/subject_selector.dart';
 import '../widgets/tactile_components.dart';
+import 'topic_detail_screen.dart';
 
-/// Verified high-resolution handwritten Class 12 PCB diagram sheets bundled offline.
-const Map<String, String> _verifiedIllustratedSheets = {
-  'bio12_ch04': 'assets/handwritten/bio12_ch04_dna.jpg',
-  'chem12_ch02': 'assets/handwritten/chem12_ch02_cell.jpg',
-  'phy12_ch01': 'assets/handwritten/phy12_ch01_dipole.jpg',
-};
-
-/// Subject-specific 6-colour highlighting legend entries.
-List<(String, Color)> _legendForSubject(BioSubject subject) => switch (subject) {
-      BioSubject.biology => const [
-          ('Pink: Key Concepts', NotebookPaperTokens.highlightPink),
-          ('Yellow: Definitions', NotebookPaperTokens.highlightYellow),
-          ('Green: Structures & Processes', NotebookPaperTokens.highlightGreen),
-          ('Blue: Important Facts', NotebookPaperTokens.highlightBlue),
-          ('Orange: Common Mistakes', NotebookPaperTokens.highlightOrange),
-          ('Purple: Molecules & Genetics', NotebookPaperTokens.highlightPurple),
-        ],
-      BioSubject.chemistry => const [
-          ('Pink: Key Concepts', NotebookPaperTokens.highlightPink),
-          ('Yellow: Definitions', NotebookPaperTokens.highlightYellow),
-          ('Green: Reactions & Processes', NotebookPaperTokens.highlightGreen),
-          ('Blue: Formulas & Equations', NotebookPaperTokens.highlightBlue),
-          ('Orange: Conditions & Mistakes', NotebookPaperTokens.highlightOrange),
-          ('Purple: Important Reagents', NotebookPaperTokens.highlightPurple),
-        ],
-      BioSubject.physics => const [
-          ('Pink: Key Concepts', NotebookPaperTokens.highlightPink),
-          ('Yellow: Definitions', NotebookPaperTokens.highlightYellow),
-          ('Green: Physical Principles', NotebookPaperTokens.highlightGreen),
-          ('Blue: Laws & Formulas', NotebookPaperTokens.highlightBlue),
-          ('Orange: Common Mistakes', NotebookPaperTokens.highlightOrange),
-          ('Purple: Derivations & Results', NotebookPaperTokens.highlightPurple),
-        ],
-    };
+/// Genuine scanned/photographed student handwritten notebook pages per chapter ID.
+///
+/// Intentionally empty until authentic handwritten source pages are added under
+/// `assets/handwritten/`. No digitally generated or typeset pages are disguised
+/// as handwriting.
+const Map<String, List<String>> genuineHandwrittenPages = {};
 
 class HandwrittenNotesScreen extends StatefulWidget {
   final AppState appState;
@@ -84,16 +55,17 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
     final paddedNum = numStr.padLeft(2, '0');
     if (ch.title.toLowerCase().contains(q)) return true;
     if (ch.subtitle.toLowerCase().contains(q)) return true;
-    if (numStr == q || paddedNum == q || 'ch $numStr' == q || 'chapter $paddedNum' == q || 'ch$numStr' == q) {
+    if (numStr == q ||
+        paddedNum == q ||
+        'ch $numStr' == q ||
+        'chapter $paddedNum' == q ||
+        'ch$numStr' == q) {
       return true;
     }
     return ch.topics.any((t) =>
         t.title.toLowerCase().contains(q) ||
         t.intro.toLowerCase().contains(q) ||
-        t.quickNotes.any((n) => n.toLowerCase().contains(q)) ||
-        t.definitions.any((d) =>
-            d.term.toLowerCase().contains(q) ||
-            d.meaning.toLowerCase().contains(q)));
+        t.quickNotes.any((n) => n.toLowerCase().contains(q)));
   }
 
   @override
@@ -103,7 +75,9 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
     final chapters = allChapters
         .where((ch) => _matchesSearch(ch, _searchQuery))
         .toList(growable: false);
-    final legend = _legendForSubject(_subject);
+    final availableCount = allChapters
+        .where((ch) => (genuineHandwrittenPages[ch.id]?.isNotEmpty ?? false))
+        .length;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Handwritten Notes')),
@@ -166,14 +140,14 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.edit_note_rounded,
+                          Icon(Icons.menu_book_rounded,
                               color: _subject.color, size: 20),
                           const SizedBox(width: 8),
                           const Expanded(
                             child: Text(
-                              'Class 12 PCB Handwritten Study Notes',
+                              'Class 12 PCB Handwritten Notes',
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13.5,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -186,33 +160,31 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
-                              '${allChapters.length} chapters',
+                              '$availableCount / ${allChapters.length} ready',
                               style: TextStyle(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w800,
                                 color: _subject.color,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures()
+                                ],
                               ),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 6),
                       Text(
-                        '${_subject.label} highlighting key · Offline available',
+                        availableCount == 0
+                            ? 'Digitally generated handwriting pages have been removed. Only genuine scanned notebook pages will appear here — tap any chapter to open its verified Quick Notes in the meantime.'
+                            : 'Only genuine scanned handwritten notebook pages are shown here. Open any chapter with offline pages available.',
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
+                          height: 1.4,
                           color: isDark
                               ? BioColors.textSecondaryDark
                               : BioColors.textSecondaryLight,
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: legend
-                            .map((item) => _KeyChip(item.$1, item.$2))
-                            .toList(),
                       ),
                     ],
                   ),
@@ -253,9 +225,8 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                   )
                 else
                   ...chapters.map((ch) {
-                    final sheetAsset = _verifiedIllustratedSheets[ch.id];
-                    final pageCount =
-                        ch.topics.length + 1 + (sheetAsset != null ? 1 : 0);
+                    final pages = genuineHandwrittenPages[ch.id] ?? const [];
+                    final hasGenuinePages = pages.isNotEmpty;
                     final bookmarked =
                         widget.appState.handwrittenBookmarks.contains(ch.id);
                     final chapterLabel =
@@ -267,11 +238,16 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) => _NotebookReaderScreen(
-                                chapter: ch,
-                                sheetAsset: sheetAsset,
-                                appState: widget.appState,
-                              ),
+                              builder: (_) => hasGenuinePages
+                                  ? _GenuineScanReaderScreen(
+                                      chapter: ch,
+                                      pages: pages,
+                                      appState: widget.appState,
+                                    )
+                                  : _PendingGenuineNotesScreen(
+                                      chapter: ch,
+                                      appState: widget.appState,
+                                    ),
                             ),
                           );
                         },
@@ -290,11 +266,11 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                           ),
                           child: Row(
                             children: [
-                              if (sheetAsset != null)
+                              if (hasGenuinePages)
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(10),
                                   child: Image.asset(
-                                    sheetAsset,
+                                    pages.first,
                                     width: 54,
                                     height: 70,
                                     fit: BoxFit.cover,
@@ -312,8 +288,8 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
                                       color: _subject.color
-                                          .withValues(alpha: 0.65),
-                                      width: 1.3,
+                                          .withValues(alpha: 0.55),
+                                      width: 1.2,
                                     ),
                                   ),
                                   child: Column(
@@ -375,7 +351,9 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                                     ),
                                     const SizedBox(height: 5),
                                     Text(
-                                      '$pageCount handwritten ${pageCount == 1 ? 'page' : 'pages'} · Offline available',
+                                      hasGenuinePages
+                                          ? '${pages.length} handwritten ${pages.length == 1 ? 'page' : 'pages'} · Offline available'
+                                          : 'Handwritten scan pending · Quick Notes ready',
                                       style: TextStyle(
                                         fontSize: 11.5,
                                         color: isDark
@@ -383,27 +361,6 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                                             : BioColors.textSecondaryLight,
                                       ),
                                     ),
-                                    if (sheetAsset != null) ...[
-                                      const SizedBox(height: 5),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8, vertical: 2.5),
-                                        decoration: BoxDecoration(
-                                          color: BioColors.primary
-                                              .withValues(alpha: 0.16),
-                                          borderRadius:
-                                              BorderRadius.circular(999),
-                                        ),
-                                        child: const Text(
-                                          'Diagram included · Illustrated revision notes',
-                                          style: TextStyle(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w800,
-                                            color: BioColors.primary,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
                                   ],
                                 ),
                               ),
@@ -437,119 +394,34 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
   }
 }
 
-class _KeyChip extends StatelessWidget {
-  final String text;
-  final Color bg;
-  const _KeyChip(this.text, this.bg);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: Color(0xFF111827),
-          fontSize: 10,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-    );
-  }
-}
-
-class _NotebookReaderScreen extends StatefulWidget {
+/// Clean white, border-free reader strictly for genuine scanned handwritten pages.
+class _GenuineScanReaderScreen extends StatefulWidget {
   final BioChapter chapter;
-  final String? sheetAsset;
+  final List<String> pages;
   final AppState appState;
 
-  const _NotebookReaderScreen({
+  const _GenuineScanReaderScreen({
     required this.chapter,
-    required this.sheetAsset,
+    required this.pages,
     required this.appState,
   });
 
   @override
-  State<_NotebookReaderScreen> createState() => _NotebookReaderScreenState();
+  State<_GenuineScanReaderScreen> createState() =>
+      _GenuineScanReaderScreenState();
 }
 
-class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
+class _GenuineScanReaderScreenState extends State<_GenuineScanReaderScreen> {
   final PageController _pc = PageController();
-  final TextEditingController _searchCtrl = TextEditingController();
   int _page = 0;
   bool _fullscreen = false;
-  bool _showSearch = false;
-
-  int get _hasSheet => widget.sheetAsset != null ? 1 : 0;
-  int get _totalPages => _hasSheet + 1 + widget.chapter.topics.length;
 
   String _pageBookmarkKey(int idx) => '${widget.chapter.id}_p${idx + 1}';
 
   @override
   void dispose() {
     _pc.dispose();
-    _searchCtrl.dispose();
     super.dispose();
-  }
-
-  void _jumpToSearch(String query) {
-    final q = query.trim().toLowerCase();
-    if (q.length < 2) return;
-    final ch = widget.chapter;
-    final topicMatch = ch.topics.indexWhere((t) {
-      return t.title.toLowerCase().contains(q) ||
-          t.quickNotes.any((n) => n.toLowerCase().contains(q)) ||
-          t.definitions.any((d) =>
-              d.term.toLowerCase().contains(q) ||
-              d.meaning.toLowerCase().contains(q));
-    });
-    if (topicMatch >= 0) {
-      final targetPage = _hasSheet + 1 + topicMatch;
-      _pc.animateToPage(
-        targetPage,
-        duration: const Duration(milliseconds: 240),
-        curve: Curves.easeOut,
-      );
-    }
-  }
-
-  Future<void> _copyCurrentPage() async {
-    final ch = widget.chapter;
-    final buf = StringBuffer()
-      ..writeln(
-          '${ch.subject.label} · Chapter ${ch.ncertNumber.toString().padLeft(2, '0')}: ${ch.title}')
-      ..writeln('Page ${_page + 1} / $_totalPages')
-      ..writeln('—');
-
-    final logicalIdx = _page - _hasSheet;
-    if (widget.sheetAsset != null && _page == 0) {
-      buf.writeln('Illustrated Handwritten Diagram Sheet (offline available)');
-    } else if (logicalIdx == 0) {
-      buf.writeln('Quick Revision Summary:');
-      for (final line in ch.onePageSummary) {
-        buf.writeln('→ $line');
-      }
-    } else {
-      final t = ch.topics[logicalIdx - 1];
-      buf.writeln('Topic ${t.number}: ${t.title}');
-      for (final n in t.quickNotes) {
-        buf.writeln('→ $n');
-      }
-    }
-    buf.writeln('\n— BioSprint 12 (Class 12 PCB)');
-    await Clipboard.setData(ClipboardData(text: buf.toString()));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Note page copied — ready to share!'),
-        behavior: SnackBarBehavior.floating,
-        duration: Duration(seconds: 2),
-      ),
-    );
   }
 
   @override
@@ -567,37 +439,18 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
               titleSpacing: 0,
               title: Text(
                 'Ch ${ch.ncertNumber} · ${ch.subject.shortLabel}',
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                ),
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                 overflow: TextOverflow.ellipsis,
               ),
               actions: [
                 IconButton(
-                  tooltip: 'Search in chapter',
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => setState(() => _showSearch = !_showSearch),
-                  icon: Icon(
-                    _showSearch ? Icons.close_rounded : Icons.search_rounded,
-                    size: 21,
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Copy / share page',
-                  visualDensity: VisualDensity.compact,
-                  onPressed: _copyCurrentPage,
-                  icon: const Icon(Icons.share_outlined, size: 19),
-                ),
-                IconButton(
                   tooltip: 'Fullscreen',
-                  visualDensity: VisualDensity.compact,
                   onPressed: () => setState(() => _fullscreen = true),
-                  icon: const Icon(Icons.fullscreen_rounded, size: 21),
+                  icon: const Icon(Icons.fullscreen_rounded),
                 ),
                 IconButton(
                   tooltip: 'Bookmark this page',
-                  visualDensity: VisualDensity.compact,
                   onPressed: () {
                     widget.appState.toggleHandwrittenBookmark(pageKey);
                     setState(() {});
@@ -607,7 +460,6 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                         ? Icons.bookmark_rounded
                         : Icons.bookmark_border_rounded,
                     color: isPageSaved ? ch.subject.color : null,
-                    size: 21,
                   ),
                 ),
               ],
@@ -617,128 +469,15 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
           children: [
             Column(
               children: [
-                if (!_fullscreen)
-                  AnimatedSize(
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.easeOut,
-                    child: _showSearch
-                        ? Padding(
-                            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-                            child: TextField(
-                              controller: _searchCtrl,
-                              autofocus: true,
-                              onChanged: _jumpToSearch,
-                              decoration: InputDecoration(
-                                hintText: 'Jump to topic or term...',
-                                prefixIcon:
-                                    const Icon(Icons.search_rounded, size: 19),
-                                suffixIcon: _searchCtrl.text.isNotEmpty
-                                    ? IconButton(
-                                        icon: const Icon(Icons.clear_rounded,
-                                            size: 18),
-                                        onPressed: () {
-                                          _searchCtrl.clear();
-                                          setState(() {});
-                                        },
-                                      )
-                                    : null,
-                                isDense: true,
-                                contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 9),
-                              ),
-                            ),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
                 Expanded(
                   child: PageView.builder(
                     controller: _pc,
                     onPageChanged: (i) => setState(() => _page = i),
-                    itemCount: _totalPages,
-                    itemBuilder: (_, idx) {
-                      if (widget.sheetAsset != null && idx == 0) {
-                        return _ZoomablePage(
-                          key: ValueKey('sheet_${ch.id}'),
-                          maxScale: 4.5,
-                          child: Container(
-                            color: NotebookPaperTokens.paperWarm,
-                            alignment: Alignment.topCenter,
-                            child: SingleChildScrollView(
-                              child: Image.asset(
-                                widget.sheetAsset!,
-                                width: double.infinity,
-                                fit: BoxFit.fitWidth,
-                              ),
-                            ),
-                          ),
-                        );
-                      }
-
-                      final logicalIdx = idx - _hasSheet;
-                      final isSummary = logicalIdx == 0;
-                      return _ZoomablePage(
-                        key: ValueKey('page_${ch.id}_$idx'),
-                        maxScale: 4.0,
-                        child: Container(
-                          width: double.infinity,
-                          color: NotebookPaperTokens.paperWarm,
-                          child: ListView(
-                            padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
-                            children: [
-                              Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        '${ch.subject.label.toUpperCase()} · CHAPTER ${ch.ncertNumber.toString().padLeft(2, '0')}',
-                                        style: const TextStyle(
-                                          fontFamily: NotebookPaperTokens
-                                              .handwritingFamily,
-                                          color: Color(0xFFBE185D),
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 0.4,
-                                        ),
-                                      ),
-                                      const Spacer(),
-                                      Text(
-                                        'Page ${idx + 1} / $_totalPages',
-                                        style: const TextStyle(
-                                          color: Color(0xFF475569),
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w700,
-                                          fontFeatures: [
-                                            FontFeature.tabularFigures()
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Container(
-                                    height: 1.4,
-                                    color: NotebookPaperTokens.headerCoral
-                                        .withValues(alpha: 0.8),
-                                  ),
-                                  const SizedBox(height: 2.5),
-                                  Container(
-                                    height: 0.9,
-                                    color: NotebookPaperTokens.headerCoral
-                                        .withValues(alpha: 0.45),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 14),
-                              if (isSummary)
-                                ..._buildSummaryPage(ch)
-                              else
-                                ..._buildTopicPage(
-                                    ch, ch.topics[logicalIdx - 1]),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
+                    itemCount: widget.pages.length,
+                    itemBuilder: (_, idx) => _ZoomableScanPage(
+                      key: ValueKey('scan_${ch.id}_$idx'),
+                      assetPath: widget.pages[idx],
+                    ),
                   ),
                 ),
                 if (!_fullscreen)
@@ -777,33 +516,20 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                                       : const Color(0xFFF0F1F4)),
                               borderRadius: BorderRadius.circular(999),
                             ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.arrow_back_rounded,
-                                  size: 16,
-                                  color: _page == 0
-                                      ? BioColors.textMutedDark
-                                      : null,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  'Prev',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: _page == 0
-                                        ? BioColors.textMutedDark
-                                        : null,
-                                  ),
-                                ),
-                              ],
+                            child: Text(
+                              '← Prev',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: _page == 0
+                                    ? BioColors.textMutedDark
+                                    : null,
+                              ),
                             ),
                           ),
                         ),
                         Text(
-                          '${_page + 1} / $_totalPages',
+                          '${_page + 1} / ${widget.pages.length}',
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
@@ -811,7 +537,7 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                           ),
                         ),
                         TactileScale(
-                          onTap: _page + 1 >= _totalPages
+                          onTap: _page + 1 >= widget.pages.length
                               ? null
                               : () => _pc.nextPage(
                                     duration: const Duration(milliseconds: 220),
@@ -821,35 +547,22 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 9),
                             decoration: BoxDecoration(
-                              color: _page + 1 >= _totalPages
+                              color: _page + 1 >= widget.pages.length
                                   ? (isDark
                                       ? BioColors.surfaceElevatedDark
                                       : const Color(0xFFE6E8EC))
                                   : ch.subject.color,
                               borderRadius: BorderRadius.circular(999),
                             ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  'Next',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w800,
-                                    color: _page + 1 >= _totalPages
-                                        ? BioColors.textMutedDark
-                                        : Colors.black,
-                                  ),
-                                ),
-                                const SizedBox(width: 4),
-                                Icon(
-                                  Icons.arrow_forward_rounded,
-                                  size: 16,
-                                  color: _page + 1 >= _totalPages
-                                      ? BioColors.textMutedDark
-                                      : Colors.black,
-                                ),
-                              ],
+                            child: Text(
+                              'Next →',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                                color: _page + 1 >= widget.pages.length
+                                    ? BioColors.textMutedDark
+                                    : Colors.black,
+                              ),
                             ),
                           ),
                         ),
@@ -877,304 +590,18 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
       ),
     );
   }
-
-  List<Widget> _buildSummaryPage(BioChapter ch) {
-    final formulas = formulaBankItems
-        .where((f) =>
-            f.subject == ch.subject &&
-            f.chapter.startsWith('Ch ${ch.ncertNumber}'))
-        .toList();
-    final tricks = memoryTricksItems
-        .where((m) =>
-            m.subject == ch.subject &&
-            m.chapter.startsWith('Ch ${ch.ncertNumber}'))
-        .toList();
-
-    return [
-      _MarkerHeading(ch.title, NotebookPaperTokens.highlightYellow),
-      const SizedBox(height: 14),
-      const _SectionMarker(
-        label: '★ Quick Revision Summary',
-        bg: NotebookPaperTokens.highlightGreen,
-        fg: Color(0xFF14532D),
-      ),
-      const SizedBox(height: 8),
-      ...ch.onePageSummary.map((line) => _RuledBullet(line)),
-      if (formulas.isNotEmpty) ...[
-        const SizedBox(height: 14),
-        _NotebookBox(
-          title: 'FORMULAS & EQUATIONS',
-          bg: NotebookPaperTokens.formulaBoxBg,
-          borderColor: const Color(0xFF1D4ED8),
-          children: formulas
-              .map((f) => _HandwrittenBoxLine('${f.title}: ${f.formula}',
-                  color: const Color(0xFF0F2942), bold: true))
-              .toList(),
-        ),
-      ],
-      if (tricks.isNotEmpty) ...[
-        const SizedBox(height: 12),
-        _NotebookBox(
-          title: '💡 REMEMBER — MEMORY TRICKS',
-          bg: NotebookPaperTokens.highlightYellow.withValues(alpha: 0.72),
-          borderColor: const Color(0xFFB45309),
-          children: tricks
-              .map((m) => _HandwrittenBoxLine(
-                  '${m.title}: ${m.mnemonic} — ${m.explanation}',
-                  color: const Color(0xFF713F12)))
-              .toList(),
-        ),
-      ],
-    ];
-  }
-
-  List<Widget> _buildTopicPage(BioChapter ch, BioTopic t) {
-    final sectionBg = switch (ch.subject) {
-      BioSubject.chemistry => NotebookPaperTokens.highlightBlue,
-      BioSubject.physics => NotebookPaperTokens.highlightPurple,
-      BioSubject.biology => NotebookPaperTokens.highlightGreen,
-    };
-    final sectionFg = switch (ch.subject) {
-      BioSubject.chemistry => const Color(0xFF0C4A6E),
-      BioSubject.physics => const Color(0xFF4C1D95),
-      BioSubject.biology => const Color(0xFF14532D),
-    };
-
-    return [
-      _MarkerHeading(
-        'Topic ${t.number}: ${t.title}',
-        NotebookPaperTokens.highlightYellow,
-      ),
-      const SizedBox(height: 12),
-      _SectionMarker(label: '★ Key Points', bg: sectionBg, fg: sectionFg),
-      const SizedBox(height: 8),
-      ...t.quickNotes.map((line) => _RuledBullet(line)),
-      if (t.definitions.isNotEmpty) ...[
-        const SizedBox(height: 12),
-        _NotebookBox(
-          title: 'DEFINITIONS TO REMEMBER',
-          bg: NotebookPaperTokens.formulaBoxBg,
-          borderColor: const Color(0xFF1E3A8A),
-          children: t.definitions
-              .map((d) => _HandwrittenBoxLine(
-                    '• ${d.term}: ${d.meaning}',
-                    color: NotebookPaperTokens.inkBlack,
-                  ))
-              .toList(),
-        ),
-      ],
-      if (t.examPoints.isNotEmpty) ...[
-        const SizedBox(height: 12),
-        _NotebookBox(
-          title: '★ EXAM TIP — NCERT IMPORTANT',
-          bg: NotebookPaperTokens.highlightPink.withValues(alpha: 0.72),
-          borderColor: const Color(0xFF831843),
-          children: t.examPoints
-              .map((e) =>
-                  _HandwrittenBoxLine('★ $e', color: const Color(0xFF831843)))
-              .toList(),
-        ),
-      ],
-      if (t.commonMistakes.isNotEmpty) ...[
-        const SizedBox(height: 12),
-        _NotebookBox(
-          title: '⚠ COMMON MISTAKE / WARNING',
-          bg: NotebookPaperTokens.highlightOrange.withValues(alpha: 0.75),
-          borderColor: const Color(0xFFC2410C),
-          children: t.commonMistakes
-              .map((m) =>
-                  _HandwrittenBoxLine('⚠ $m', color: const Color(0xFF7C2D12)))
-              .toList(),
-        ),
-      ],
-    ];
-  }
 }
 
-class _MarkerHeading extends StatelessWidget {
-  final String text;
-  final Color bg;
-  const _MarkerHeading(this.text, this.bg);
+class _ZoomableScanPage extends StatefulWidget {
+  final String assetPath;
+
+  const _ZoomableScanPage({super.key, required this.assetPath});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(5),
-      ),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontFamily: NotebookPaperTokens.handwritingFamily,
-          color: NotebookPaperTokens.inkBlack,
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          height: 1.25,
-          decoration: TextDecoration.underline,
-          decorationColor: NotebookPaperTokens.inkTermUnderline,
-          decorationThickness: 1.6,
-        ),
-      ),
-    );
-  }
+  State<_ZoomableScanPage> createState() => _ZoomableScanPageState();
 }
 
-class _SectionMarker extends StatelessWidget {
-  final String label;
-  final Color bg;
-  final Color fg;
-
-  const _SectionMarker({
-    required this.label,
-    required this.bg,
-    required this.fg,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3.5),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(5),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontFamily: NotebookPaperTokens.handwritingFamily,
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-            color: fg,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _RuledBullet extends StatelessWidget {
-  final String text;
-  const _RuledBullet(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 7),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 1),
-            child: Text(
-              '→ ',
-              style: TextStyle(
-                color: Color(0xFFDC2626),
-                fontWeight: FontWeight.w800,
-                fontSize: 16,
-                height: 1.75,
-              ),
-            ),
-          ),
-          Expanded(
-            child: NotebookRuledText(
-              text: text,
-              fontSize: 16,
-              lineHeight: 1.75,
-              color: NotebookPaperTokens.inkCharcoal,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _NotebookBox extends StatelessWidget {
-  final String title;
-  final Color bg;
-  final Color borderColor;
-  final List<Widget> children;
-
-  const _NotebookBox({
-    required this.title,
-    required this.bg,
-    required this.borderColor,
-    required this.children,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: borderColor, width: 1.35),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              color: borderColor,
-              fontSize: 11.5,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 0.45,
-            ),
-          ),
-          const SizedBox(height: 6),
-          ...children,
-        ],
-      ),
-    );
-  }
-}
-
-class _HandwrittenBoxLine extends StatelessWidget {
-  final String text;
-  final Color color;
-  final bool bold;
-  const _HandwrittenBoxLine(this.text, {required this.color, this.bold = false});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 5),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontFamily: NotebookPaperTokens.handwritingFamily,
-          color: color,
-          fontSize: 15.5,
-          height: 1.45,
-          fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-        ),
-      ),
-    );
-  }
-}
-
-class _ZoomablePage extends StatefulWidget {
-  final Widget child;
-  final double maxScale;
-
-  const _ZoomablePage({
-    super.key,
-    required this.child,
-    this.maxScale = 4.0,
-  });
-
-  @override
-  State<_ZoomablePage> createState() => _ZoomablePageState();
-}
-
-class _ZoomablePageState extends State<_ZoomablePage> {
+class _ZoomableScanPageState extends State<_ZoomableScanPage> {
   final TransformationController _ctrl = TransformationController();
   bool _isZoomed = false;
 
@@ -1186,9 +613,7 @@ class _ZoomablePageState extends State<_ZoomablePage> {
 
   void _onTransform() {
     final zoomed = _ctrl.value.getMaxScaleOnAxis() > 1.05;
-    if (zoomed != _isZoomed && mounted) {
-      setState(() => _isZoomed = zoomed);
-    }
+    if (zoomed != _isZoomed && mounted) setState(() => _isZoomed = zoomed);
   }
 
   @override
@@ -1198,27 +623,34 @@ class _ZoomablePageState extends State<_ZoomablePage> {
     super.dispose();
   }
 
-  void _toggleZoom() {
-    if (_ctrl.value.getMaxScaleOnAxis() > 1.05) {
-      _ctrl.value = Matrix4.identity();
-    } else {
-      _ctrl.value = Matrix4.identity()..scaleByDouble(1.9, 1.9, 1.0, 1.0);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         GestureDetector(
-          onDoubleTap: _toggleZoom,
+          onDoubleTap: () {
+            if (_ctrl.value.getMaxScaleOnAxis() > 1.05) {
+              _ctrl.value = Matrix4.identity();
+            } else {
+              _ctrl.value = Matrix4.identity()..scaleByDouble(2.0, 2.0, 1.0, 1.0);
+            }
+          },
           child: InteractiveViewer(
             transformationController: _ctrl,
             minScale: 1.0,
-            maxScale: widget.maxScale,
-            panEnabled: true,
-            scaleEnabled: true,
-            child: widget.child,
+            maxScale: 4.5,
+            child: Container(
+              color: Colors.white,
+              width: double.infinity,
+              alignment: Alignment.topCenter,
+              child: SingleChildScrollView(
+                child: Image.asset(
+                  widget.assetPath,
+                  width: double.infinity,
+                  fit: BoxFit.fitWidth,
+                ),
+              ),
+            ),
           ),
         ),
         if (_isZoomed)
@@ -1234,26 +666,191 @@ class _ZoomablePageState extends State<_ZoomablePage> {
                   color: Colors.black.withValues(alpha: 0.72),
                   borderRadius: BorderRadius.circular(999),
                 ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.zoom_out_map_rounded,
-                        size: 15, color: Colors.white),
-                    SizedBox(width: 4),
-                    Text(
-                      'Reset zoom',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
+                child: const Text(
+                  'Reset zoom',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Honest empty-state screen shown when genuine handwritten scans for a chapter
+/// have not yet been supplied. Never fabricates handwriting; links directly to
+/// the chapter's verified Quick Notes topics.
+class _PendingGenuineNotesScreen extends StatelessWidget {
+  final BioChapter chapter;
+  final AppState appState;
+
+  const _PendingGenuineNotesScreen({
+    required this.chapter,
+    required this.appState,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accent = chapter.subject.color;
+
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: 0,
+        title: Text(
+          'Ch ${chapter.ncertNumber} · ${chapter.subject.shortLabel}',
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: isDark ? BioColors.borderDark : BioColors.borderLight,
+              ),
+            ),
+            child: Column(
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.14),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.photo_library_outlined,
+                      color: accent, size: 28),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  chapter.title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Genuine handwritten scans for this chapter have not been added yet.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: isDark
+                        ? BioColors.textPrimaryDark
+                        : BioColors.textPrimaryLight,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Old digitally generated handwritten pages were removed. Add authentic scanned notebook pages to assets/handwritten/ to display them here with clean white full-screen zoom reading.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    height: 1.45,
+                    color: isDark
+                        ? BioColors.textSecondaryDark
+                        : BioColors.textSecondaryLight,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'VERIFIED QUICK NOTES AVAILABLE',
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 0.7,
+              color: accent,
+            ),
+          ),
+          const SizedBox(height: 8),
+          ...chapter.topics.map(
+            (topic) => Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: TactileScale(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => TopicDetailScreen(
+                        topic: topic,
+                        appState: appState,
+                      ),
+                    ),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color:
+                        isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color:
+                          isDark ? BioColors.borderDark : BioColors.borderLight,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 16,
+                        backgroundColor: accent.withValues(alpha: 0.16),
+                        child: Text(
+                          '${topic.number}',
+                          style: TextStyle(
+                            color: accent,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              topic.title,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '${topic.estimatedMinutes} min read · Verified NCERT notes',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: isDark
+                                    ? BioColors.textSecondaryDark
+                                    : BioColors.textSecondaryLight,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded, size: 20),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
