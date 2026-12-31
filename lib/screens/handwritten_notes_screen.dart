@@ -76,7 +76,9 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
     final chapters = allChapters
         .where((ch) => _matchesSearch(ch, _searchQuery))
         .toList(growable: false);
-    final availableCount = _subject == BioSubject.biology
+    final isRuledReadySubject =
+        _subject == BioSubject.biology || _subject == BioSubject.chemistry;
+    final availableCount = isRuledReadySubject
         ? allChapters.length
         : allChapters
             .where((ch) => (genuineHandwrittenPages[ch.id]?.isNotEmpty ?? false))
@@ -178,9 +180,11 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        availableCount == 0
-                            ? 'Digitally generated handwriting pages have been removed. Only genuine scanned notebook pages will appear here — tap any chapter to open its verified Quick Notes in the meantime.'
-                            : 'Only genuine scanned handwritten notebook pages are shown here. Open any chapter with offline pages available.',
+                        isRuledReadySubject
+                            ? 'All ${allChapters.length} Class 12 NCERT ${_subject.label} chapters are available offline on warm-white ruled pages with pastel highlights & diagrams.'
+                            : availableCount == 0
+                                ? 'Genuine scanned notebook pages for ${_subject.label} are pending. Tap any chapter to open its verified Quick Notes.'
+                                : 'Open any chapter with offline handwritten pages available.',
                         style: TextStyle(
                           fontSize: 12,
                           height: 1.4,
@@ -235,7 +239,8 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
                     final chapterLabel =
                         'CHAPTER ${ch.ncertNumber.toString().padLeft(2, '0')}';
 
-                    final isBio = ch.subject == BioSubject.biology;
+                    final isBio = ch.subject == BioSubject.biology ||
+                        ch.subject == BioSubject.chemistry;
                     final bioPageCount = 1 + ch.topics.length;
 
                     return Padding(

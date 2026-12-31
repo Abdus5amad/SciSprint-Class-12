@@ -2,8 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../models/bio_models.dart';
 import '../state/app_state.dart';
+import '../widgets/bio_chem_diagrams.dart';
 import '../widgets/bio_diagram.dart';
-import '../widgets/bio_term_highlighter.dart';
+import '../widgets/subject_term_highlighter.dart';
 import '../widgets/tactile_components.dart';
 
 const String _kHandFont = 'Kalam';
@@ -16,13 +17,15 @@ const Color _kHighlightYellow = Color(0xFFFEF08A);
 const Color _kHighlightPeach = Color(0xFFFED7AA);
 const Color _kHighlightPink = Color(0xFFFBCFE8);
 const Color _kHighlightGreen = Color(0xFFBBF7D0);
+const Color _kHighlightBlue = Color(0xFFBAE6FD);
 const Color _kFormulaBoxBg = Color(0xFFEFF6FF);
-const Color _kEmerald = Color(0xFF34D37B);
 
-/// Biology-only reference-style handwritten notebook reader.
-/// Renders every Class 12 Biology chapter (Ch 01–13) on a warm-white floating
-/// ruled sheet with Kalam handwriting, yellow underlined heading block, peach
-/// `★ Key Points` badge, red `→` arrows, and pastel inline term highlights.
+/// Reference-style handwritten notebook reader for **Class 12 Biology (Ch 01–13)**
+/// and **Class 12 Chemistry (Ch 01–10)**.
+///
+/// Scroll physics fix: `SingleChildScrollView` wraps the entire rounded warm-white
+/// paper sheet so the paper, margin rules, headings, handwriting, and diagrams
+/// all move up and down smoothly together.
 class BioHandwrittenReaderScreen extends StatefulWidget {
   final BioChapter chapter;
   final AppState appState;
@@ -49,6 +52,10 @@ class _BioHandwrittenReaderScreenState
   int get _totalPages => 1 + widget.chapter.topics.length;
 
   String _pageBookmarkKey(int idx) => '${widget.chapter.id}_hw_p${idx + 1}';
+
+  Color get _accent => widget.chapter.subject == BioSubject.chemistry
+      ? const Color(0xFF06B6D4)
+      : const Color(0xFF34D37B);
 
   @override
   void dispose() {
@@ -79,7 +86,7 @@ class _BioHandwrittenReaderScreenState
   Future<void> _copyPage() async {
     final ch = widget.chapter;
     final buf = StringBuffer()
-      ..writeln('${ch.title} (Class 12 Biology · NCERT)')
+      ..writeln('${ch.title} (Class 12 ${ch.subject.label} · NCERT)')
       ..writeln('Page ${_page + 1} / $_totalPages')
       ..writeln('—');
 
@@ -169,7 +176,7 @@ class _BioHandwrittenReaderScreenState
                     isSaved
                         ? Icons.bookmark_rounded
                         : Icons.bookmark_border_rounded,
-                    color: isSaved ? _kEmerald : Colors.white,
+                    color: isSaved ? _accent : Colors.white,
                     size: 21,
                   ),
                 ),
@@ -205,7 +212,8 @@ class _BioHandwrittenReaderScreenState
                               onChanged: _jumpToSearch,
                               style: const TextStyle(color: Colors.white),
                               decoration: InputDecoration(
-                                hintText: 'Jump to topic or Biology term...',
+                                hintText:
+                                    'Jump to topic or ${ch.subject.label} term...',
                                 hintStyle:
                                     const TextStyle(color: Color(0xFF9CA3AF)),
                                 filled: true,
@@ -240,7 +248,7 @@ class _BioHandwrittenReaderScreenState
                     onPageChanged: (i) => setState(() => _page = i),
                     itemCount: _totalPages,
                     itemBuilder: (_, idx) => _ZoomableNotebookSheet(
-                      key: ValueKey('bio_hw_${ch.id}_$idx'),
+                      key: ValueKey('hw_sheet_${ch.id}_$idx'),
                       fullscreen: _fullscreen,
                       pageNumber: idx + 1,
                       totalPages: _totalPages,
@@ -306,7 +314,7 @@ class _BioHandwrittenReaderScreenState
                             decoration: BoxDecoration(
                               color: _page + 1 >= _totalPages
                                   ? const Color(0xFF1E212B)
-                                  : _kEmerald,
+                                  : _accent,
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
@@ -393,70 +401,88 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
   Widget build(BuildContext context) {
     final padH = widget.fullscreen ? 4.0 : 10.0;
     final padV = widget.fullscreen ? 6.0 : 8.0;
+    final isChem = widget.chapter.subject == BioSubject.chemistry;
+    final headerLabel = isChem
+        ? 'CHEMISTRY · NCERT / CBSE'
+        : 'BIOLOGY · NCERT / CBSE';
+    final headerColor = isChem
+        ? const Color(0xFF0C4A6E)
+        : const Color(0xFF14532D);
 
     return Stack(
       children: [
-        GestureDetector(
-          onDoubleTap: () {
-            if (_ctrl.value.getMaxScaleOnAxis() > 1.05) {
-              _ctrl.value = Matrix4.identity();
-            } else {
-              _ctrl.value = Matrix4.identity()..scaleByDouble(1.85, 1.85, 1.0, 1.0);
-            }
-          },
-          child: InteractiveViewer(
-            transformationController: _ctrl,
-            minScale: 1.0,
-            maxScale: 3.5,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: padH, vertical: padV),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Container(
-                  width: double.infinity,
-                  color: _kPaperWarm,
-                  child: SingleChildScrollView(
-                    child: CustomPaint(
-                      painter: _NotebookMarginPainter(),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(34, 14, 18, 28),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Header strip above thin coral rule
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Text(
-                                  'BIOLOGY · NCERT / CBSE',
-                                  style: TextStyle(
-                                    fontFamily: 'serif',
-                                    fontStyle: FontStyle.italic,
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w800,
-                                    color: Color(0xFF14532D),
-                                    letterSpacing: 0.4,
+        LayoutBuilder(
+          builder: (context, viewport) => GestureDetector(
+            onDoubleTap: () {
+              if (_ctrl.value.getMaxScaleOnAxis() > 1.05) {
+                _ctrl.value = Matrix4.identity();
+              } else {
+                _ctrl.value = Matrix4.identity()
+                  ..scaleByDouble(1.85, 1.85, 1.0, 1.0);
+              }
+            },
+            child: InteractiveViewer(
+              transformationController: _ctrl,
+              minScale: 1.0,
+              maxScale: 3.5,
+              // Outer scroll moves the ENTIRE rounded warm-white paper sheet
+              // (borders, margin lines, handwriting & diagrams) smoothly together!
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: padH, vertical: padV),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: (viewport.maxHeight - padV * 2).clamp(240.0, 2000.0),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      width: double.infinity,
+                      color: _kPaperWarm,
+                      child: CustomPaint(
+                        painter: _NotebookMarginPainter(),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(34, 14, 18, 32),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    headerLabel,
+                                    style: TextStyle(
+                                      fontFamily: 'serif',
+                                      fontStyle: FontStyle.italic,
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: headerColor,
+                                      letterSpacing: 0.4,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  'Page ${widget.pageNumber} / ${widget.totalPages}',
-                                  style: const TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: Color(0xFF475569),
-                                    fontFeatures: [
-                                      FontFeature.tabularFigures()
-                                    ],
+                                  Text(
+                                    'Page ${widget.pageNumber} / ${widget.totalPages}',
+                                    style: const TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF475569),
+                                      fontFeatures: [
+                                        FontFeature.tabularFigures()
+                                      ],
+                                    ),
                                   ),
+                                ],
+                              ),
+                              const SizedBox(height: 22),
+                              if (widget.topic == null)
+                                ..._buildSummaryContent(widget.chapter)
+                              else
+                                ..._buildTopicContent(
+                                  widget.chapter.subject,
+                                  widget.topic!,
                                 ),
-                              ],
-                            ),
-                            const SizedBox(height: 22),
-                            if (widget.topic == null)
-                              ..._buildSummaryContent(widget.chapter)
-                            else
-                              ..._buildTopicContent(widget.topic!),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -495,34 +521,60 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
   }
 
   List<Widget> _buildSummaryContent(BioChapter ch) {
+    final schematic = chapterSchematicDiagram(ch.id);
+    final isChem = ch.subject == BioSubject.chemistry;
+
     return [
       _YellowHeading(ch.title),
       const SizedBox(height: 14),
       _RuledHandText(
         ch.subtitle,
+        subject: ch.subject,
         fontSize: 16.5,
         color: _kInkBlack,
       ),
       const SizedBox(height: 14),
-      const _SectionBadge(label: '★ Quick Summary', bg: _kHighlightGreen),
+      _SectionBadge(
+        label: '★ Quick Summary',
+        bg: isChem ? _kHighlightBlue : _kHighlightGreen,
+        fg: isChem ? const Color(0xFF0C4A6E) : const Color(0xFF14532D),
+      ),
       const SizedBox(height: 10),
-      ...ch.onePageSummary.map((line) => _ArrowBullet(line)),
+      ...ch.onePageSummary.map(
+        (line) => _ArrowBullet(line, subject: ch.subject),
+      ),
+      if (schematic != null) ...[
+        const SizedBox(height: 14),
+        schematic,
+      ],
     ];
   }
 
-  List<Widget> _buildTopicContent(BioTopic t) {
+  List<Widget> _buildTopicContent(BioSubject subject, BioTopic t) {
+    final isChem = subject == BioSubject.chemistry;
+    final schematic = t.number == 1
+        ? chapterSchematicDiagram(t.chapterId)
+        : null;
+
     return [
       _YellowHeading(t.title),
       const SizedBox(height: 14),
       _RuledHandText(
         t.intro,
+        subject: subject,
         fontSize: 16.5,
         color: _kInkBlack,
       ),
       const SizedBox(height: 14),
-      const _SectionBadge(label: '★ Key Points', bg: _kHighlightPeach),
+      _SectionBadge(
+        label: '★ Key Points',
+        bg: isChem ? _kHighlightBlue : _kHighlightPeach,
+        fg: isChem ? const Color(0xFF0C4A6E) : const Color(0xFF14532D),
+      ),
       const SizedBox(height: 10),
-      ...t.quickNotes.map((line) => _ArrowBullet(line)),
+      ...t.quickNotes.map(
+        (line) => _ArrowBullet(line, subject: subject),
+      ),
       if (t.coreConcept.trim().isNotEmpty) ...[
         const SizedBox(height: 12),
         _PaperBox(
@@ -541,7 +593,10 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
           lines: t.definitions.map((d) => '• ${d.term}: ${d.meaning}').toList(),
         ),
       ],
-      if (t.diagram != null) ...[
+      if (schematic != null) ...[
+        const SizedBox(height: 14),
+        schematic,
+      ] else if (t.diagram != null) ...[
         const SizedBox(height: 14),
         Container(
           decoration: BoxDecoration(
@@ -578,17 +633,14 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
   }
 }
 
-/// Subtle coral notebook margin line + top header rule matching the reference screenshot.
 class _NotebookMarginPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final marginPaint = Paint()
       ..color = _kMarginCoral.withValues(alpha: 0.65)
       ..strokeWidth = 0.9;
-    // Left vertical margin line inside the white sheet
     canvas.drawLine(const Offset(24, 0), Offset(24, size.height), marginPaint);
 
-    // Top horizontal header rule
     final headerPaint = Paint()
       ..color = _kMarginCoral.withValues(alpha: 0.6)
       ..strokeWidth = 1.0;
@@ -631,7 +683,12 @@ class _YellowHeading extends StatelessWidget {
 class _SectionBadge extends StatelessWidget {
   final String label;
   final Color bg;
-  const _SectionBadge({required this.label, required this.bg});
+  final Color fg;
+  const _SectionBadge({
+    required this.label,
+    required this.bg,
+    required this.fg,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -643,11 +700,11 @@ class _SectionBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'serif',
           fontSize: 13.5,
           fontWeight: FontWeight.w800,
-          color: Color(0xFF14532D),
+          color: fg,
         ),
       ),
     );
@@ -656,7 +713,8 @@ class _SectionBadge extends StatelessWidget {
 
 class _ArrowBullet extends StatelessWidget {
   final String text;
-  const _ArrowBullet(this.text);
+  final BioSubject subject;
+  const _ArrowBullet(this.text, {required this.subject});
 
   @override
   Widget build(BuildContext context) {
@@ -680,6 +738,7 @@ class _ArrowBullet extends StatelessWidget {
           Expanded(
             child: _RuledHandText(
               text,
+              subject: subject,
               fontSize: 15.5,
               color: _kInkCharcoal,
             ),
@@ -690,15 +749,15 @@ class _ArrowBullet extends StatelessWidget {
   }
 }
 
-/// Renders natural Kalam handwriting where EVERY wrapped line sits on its own
-/// light-blue horizontal ruled line computed via [TextPainter.computeLineMetrics].
 class _RuledHandText extends StatelessWidget {
   final String text;
+  final BioSubject subject;
   final double fontSize;
   final Color color;
 
   const _RuledHandText(
     this.text, {
+    required this.subject,
     this.fontSize = 15.5,
     this.color = _kInkCharcoal,
   });
@@ -712,7 +771,11 @@ class _RuledHandText extends StatelessWidget {
       fontWeight: FontWeight.w400,
       color: color,
     );
-    final span = BioTermHighlighter.annotate(text, baseStyle: baseStyle);
+    final span = SubjectTermHighlighter.annotate(
+      text,
+      subject: subject,
+      baseStyle: baseStyle,
+    );
 
     return LayoutBuilder(
       builder: (context, constraints) {
