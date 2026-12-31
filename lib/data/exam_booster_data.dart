@@ -1,8 +1,7 @@
 import '../models/bio_models.dart';
 
 /// 100% Class 12 CBSE / NCERT PCB comparisons, summaries, and practice Q&As.
-/// Zero Class 10 items. Clearly tagged as NCERT-based practice questions
-/// (never fabricated PYQ exam years).
+/// Clearly tagged as NCERT-based practice questions (never fabricated PYQ exam years).
 const List<DifferencePair> importantDifferences = [
   // BIOLOGY
   DifferencePair(
@@ -223,7 +222,7 @@ const List<ExamQA> examBoosterQAs = [
 const List<String> frequentlyTestedConcepts = [
   'Biology: Anther wall layers, sporopollenin & double fertilisation (Ch 1)',
   'Biology: LH surge, corpus luteum & progesterone in menstrual cycle (Ch 2)',
-  'Biology: Chargaff’s rule, antiparallel polarity & lac operon (Ch 4)',
+  'Biology: Chargaff’s rule, antiparallel polarity & lac operon (Ch 5)',
   'Biology: EcoRI palindrome, gel electrophoresis & PCR steps (Ch 9)',
   'Chemistry: Molality vs molarity & van ’t Hoff factor i in colligative properties (Ch 1)',
   'Chemistry: Nernst equation, ΔG° = −nFE° & Kohlrausch’s Law (Ch 2)',

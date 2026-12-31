@@ -1,39 +1,23 @@
-# BioSprint
+# BioSprint 12
 
 > **"Understand Biology. Remember Faster."**
 
-A production-ready offline Android learning app built with **Flutter** for **NCERT Class 10 Science Biology** (by **BootScreen Labs**).
+A complete, offline **Class 12 PCB (Biology, Chemistry & Physics)** learning app built with **Flutter** by **BootScreen Labs**.
 
-## Features
+## Key Features
 
-- **Custom Branding & Material 3 Design**: Minimal DNA-leaf emerald logo, emerald green (`#16A36A`) & soft ivory (`#F8FAF7`) palette, rounded cards, smooth transitions, and full **Light & Dark themes**.
-- **Animated Splash & Onboarding**: Personalised student name, daily study goal, Class 10 Biology setup, and Skip option.
-- **Home Dashboard**: Time-of-day greeting, Continue Learning hero card, learning streak, daily goal tracker, overall & chapter progress rings, quick actions, and recently studied topics.
-- **Quick Notes (Core Feature)**: Covers all 5 rationalised NCERT Class 10 Science Biology chapters:
-  - **Chapter 5:** Life Processes
-  - **Chapter 6:** Control and Coordination
-  - **Chapter 7:** How do Organisms Reproduce?
-  - **Chapter 8:** Heredity
-  - **Chapter 13:** Our Environment
-  - Every topic includes: intro, concise line-by-line notes, core concept explanation, definitions, terminology, daily-life examples, exam-focused points, common student mistakes, and **4–5 topic-specific practice questions** with instant feedback and explanations.
-- **15 Zoomable Vector Scientific Diagrams**: Pinch-to-zoom & fullscreen `CustomPainter` diagrams (100% offline): Photosynthesis, Amoeba Nutrition, Human Digestive System, Human Respiratory System, Heart & Double Circulation, Nephron, Neuron, Reflex Arc, Human Brain, Flower Structure, Male & Female Reproductive Systems, Monohybrid Cross, Sex Determination, and Energy Pyramid (10% Law).
-- **Smart Flashcards**: 3D flip animation, chapter decks, **Daily 10-Card Challenge**, **Random Mix**, **Need Revision (Difficult)**, **Saved Cards**, and **SM-2 spaced repetition**.
-- **Practice & Timed Mock Tests**: Chapter-wise tests and Full Syllabus Grand Mock Test with live timer, accuracy, time taken, weak topics, and full answer explanations.
-- **Exam Booster**: 1-Page Chapter Revision, Frequently Tested Concepts, Important Differences tables, Diagrams Gallery, Key Definitions, and clearly labeled NCERT-based Short & Long Answer Q&As.
-- **Profile, Bookmarks & Mistake Notebook**: Offline persistence via `SharedPreferences`, saved topics/cards/questions, mistake review notebook, dark mode toggle, daily goal editor, and progress reset.
+- **Pure-Black & Emerald Dark Design System:** `#000000` background, `#17191F` / `#20232B` charcoal cards, `#19C77A` emerald (**Biology**), `#06B6D4` cyan (**Chemistry**), and `#A855F7` purple (**Physics**). Optional Light theme included.
+- **Class 12 PCB Curriculum (NCERT / CBSE):**
+  - **Biology:** Ch 1 *Sexual Reproduction in Flowering Plants*, Ch 2 *Human Reproduction*, Ch 5 *Molecular Basis of Inheritance*, Ch 9 *Biotechnology: Principles & Processes*.
+  - **Chemistry:** Ch 1 *Solutions*, Ch 2 *Electrochemistry*, Ch 5 *Coordination Compounds*.
+  - **Physics:** Ch 1 *Electric Charges & Fields*, Ch 3 *Current Electricity*, Ch 9 *Ray Optics & Optical Instruments*.
+- **Border-Free Warm-White Handwritten Notes:** Clean full-width `#FFFCF5` reading surface (no spiral binding or punched holes), 6-colour highlighter system (Pink, Yellow, Green, Blue, Orange, Red), verified illustrated diagram sheets (`bio12_ch04_dna.jpg`, `chem12_ch02_cell.jpg`, `phy12_ch01_dipole.jpg`), double-tap/pinch zoom, fullscreen reading, and page-level bookmarks.
+- **60 Unique Mock Tests (1,200 Unique Questions):** 20 tests × 20 questions per subject + Full PCB Grand Mock Exam with countdown timer, Question Palette, Mark for Review, submit confirmation, and detailed explanations.
+- **Digital OMR Examination:** Competitive A/B/C/D bubble sheet with +4 / −1 scoring, Clear Answer, Mark for Review, timer, scorecard, and saved OMR history.
+- **Exam Prep Tools:** *Exam Booster*, *Formula Bank*, *Diagram Lab*, *Memory Tricks*, *Definitions A–Z*, and *PYQ & Exam Bank* (honestly tagged NCERT-based practice questions).
+- **Smart Flashcards:** Subject-wise decks, *Daily 10 Cards*, 3D flip animation, Shuffle, Previous/Next, exit confirmation, and SM-2 spaced repetition.
+- **100% Offline Persistence:** Saves progress, streaks, goals, bookmarks, Mistake Notebook, test history, OMR history, theme, and font size locally.
 
 ## Download APK & AAB
 
-Download the built Android **APK** (direct install) and **AAB** (Google Play Store bundle) from the **[GitHub Releases](https://github.com/Abdus5amad/SciSprint-Class-12/releases)** page of this repository, or from **Actions → Build Android APK & AAB**.
-
-> **Note for Play Store upload:** Release builds generated in CI/dev use debug signing for instant testing. Before publishing the `.aab` to Google Play Console, generate your own upload keystore and configure `android/key.properties` and `signingConfigs.release` in `android/app/build.gradle.kts`.
-
-## Local Development
-
-```bash
-flutter pub get
-flutter analyze
-flutter test
-flutter build apk --release
-flutter build appbundle --release
-```
+Download `BioSprint-release-apk` and `BioSprint-release-aab` from **[GitHub Actions](https://github.com/Abdus5amad/SciSprint-Class-12/actions)** (`Build Android APK & AAB`).

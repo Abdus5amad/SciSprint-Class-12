@@ -4,8 +4,6 @@ import 'c12_chemistry_chapters.dart';
 import 'c12_physics_chapters.dart';
 
 /// Central validated Class 12 CBSE / NCERT PCB curriculum catalogue.
-/// Class 10 Biology source files remain preserved on disk without leaking
-/// into any Class 12 PCB module.
 final List<BioChapter> allBiologyChapters = List.unmodifiable(
   class12BiologyChapters,
 );

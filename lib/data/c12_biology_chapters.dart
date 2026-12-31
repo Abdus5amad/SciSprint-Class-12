@@ -290,7 +290,7 @@ const List<BioChapter> class12BiologyChapters = [
   BioChapter(
     id: 'bio12_ch04',
     subject: BioSubject.biology,
-    ncertNumber: 4,
+    ncertNumber: 5,
     unitLabel: 'Unit VII · Genetics & Evolution',
     title: 'Molecular Basis of Inheritance',
     subtitle: 'DNA Structure, Replication, Transcription, Genetic Code & Lac Operon',

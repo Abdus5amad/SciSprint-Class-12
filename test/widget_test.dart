@@ -15,6 +15,26 @@ void main() {
       expect(ch.isFoundation, false);
     }
 
+    // Verify rationalised NCERT Class 12 Biology chapter numbering
+    final molBasis = findChapterById('bio12_ch04');
+    expect(molBasis, isNotNull);
+    expect(molBasis!.ncertNumber, 5,
+        reason: 'Molecular Basis of Inheritance must be NCERT Class 12 Ch 5');
+
+    // Scan lib/ and pubspec.yaml for any stray "Class 10" references
+    for (final entity in Directory('lib').listSync(recursive: true)) {
+      if (entity is File && entity.path.endsWith('.dart')) {
+        final content = entity.readAsStringSync().toLowerCase();
+        expect(content.contains('class 10'), false,
+            reason: 'Stray "Class 10" reference found in ${entity.path}');
+      }
+    }
+    expect(
+      File('pubspec.yaml').readAsStringSync().toLowerCase().contains('class 10'),
+      false,
+      reason: 'Stray "Class 10" reference found in pubspec.yaml',
+    );
+
     // Verify PYQ & Exam Bank contains zero Class 10 questions
     final forbiddenKeywords = ['saliva', 'reflex arc', 'ventricles', 'iodised salt'];
     for (final qa in examBoosterQAs) {

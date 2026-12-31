@@ -321,21 +321,22 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                     },
                     itemCount: _totalPages,
                     itemBuilder: (_, idx) {
-                      // Page 0: Verified high-res handwritten diagram scan (if present)
+                      // Page 0: Cropped border-free high-res illustrated sheet (if present)
                       if (widget.sheetAsset != null && idx == 0) {
-                        return Padding(
-                          padding: EdgeInsets.all(_fullscreen ? 2 : 8),
-                          child: GestureDetector(
-                            onDoubleTap: _toggleDoubleTapZoom,
-                            child: InteractiveViewer(
-                              transformationController: _zoomCtrl,
-                              minScale: 0.9,
-                              maxScale: 4.5,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
+                        return GestureDetector(
+                          onDoubleTap: _toggleDoubleTapZoom,
+                          child: InteractiveViewer(
+                            transformationController: _zoomCtrl,
+                            minScale: 1.0,
+                            maxScale: 4.5,
+                            child: Container(
+                              color: const Color(0xFFFFFCF5),
+                              alignment: Alignment.topCenter,
+                              child: SingleChildScrollView(
                                 child: Image.asset(
                                   widget.sheetAsset!,
-                                  fit: BoxFit.contain,
+                                  width: double.infinity,
+                                  fit: BoxFit.fitWidth,
                                 ),
                               ),
                             ),
@@ -345,63 +346,50 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
 
                       final logicalIdx = idx - _hasSheet;
                       final isSummary = logicalIdx == 0;
-                      return Padding(
-                        padding: EdgeInsets.all(_fullscreen ? 4 : 8),
-                        child: GestureDetector(
-                          onDoubleTap: _toggleDoubleTapZoom,
-                          child: InteractiveViewer(
-                            transformationController: _zoomCtrl,
-                            minScale: 0.9,
-                            maxScale: 4.0,
-                            child: Container(
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFFFFCF4),
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.45),
-                                    blurRadius: 16,
-                                    offset: const Offset(0, 5),
+                      return GestureDetector(
+                        onDoubleTap: _toggleDoubleTapZoom,
+                        child: InteractiveViewer(
+                          transformationController: _zoomCtrl,
+                          minScale: 1.0,
+                          maxScale: 4.0,
+                          child: Container(
+                            width: double.infinity,
+                            color: const Color(0xFFFFFCF5),
+                            child: CustomPaint(
+                              painter: _CleanRuledPainter(),
+                              child: ListView(
+                                padding: const EdgeInsets.fromLTRB(
+                                    18, 18, 18, 28),
+                                children: [
+                                  Row(
+                                    children: [
+                                      Text(
+                                        '${ch.subject.label.toUpperCase()} · CH ${ch.ncertNumber}',
+                                        style: const TextStyle(
+                                          color: Color(0xFFBE185D),
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w900,
+                                          letterSpacing: 0.7,
+                                        ),
+                                      ),
+                                      const Spacer(),
+                                      Text(
+                                        'Reader Page ${idx + 1} / $_totalPages',
+                                        style: const TextStyle(
+                                          color: Color(0xFF64748B),
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ],
                                   ),
+                                  const SizedBox(height: 12),
+                                  if (isSummary)
+                                    ..._buildSummaryPage(ch)
+                                  else
+                                    ..._buildTopicPage(
+                                        ch, ch.topics[logicalIdx - 1]),
                                 ],
-                              ),
-                              child: CustomPaint(
-                                painter: _NotebookPaperPainter(),
-                                child: ListView(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(46, 20, 14, 28),
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          '${ch.subject.label.toUpperCase()} · CH ${ch.ncertNumber}',
-                                          style: const TextStyle(
-                                            color: Color(0xFFB91C1C),
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w900,
-                                            letterSpacing: 0.7,
-                                          ),
-                                        ),
-                                        const Spacer(),
-                                        Text(
-                                          'Page ${idx + 1} / $_totalPages',
-                                          style: const TextStyle(
-                                            color: Color(0xFF475569),
-                                            fontSize: 11.5,
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 10),
-                                    if (isSummary)
-                                      ..._buildSummaryPage(ch)
-                                    else
-                                      ..._buildTopicPage(
-                                          ch, ch.topics[logicalIdx - 1]),
-                                  ],
-                                ),
                               ),
                             ),
                           ),
@@ -666,23 +654,14 @@ class _InkBullet extends StatelessWidget {
   }
 }
 
-class _NotebookPaperPainter extends CustomPainter {
+class _CleanRuledPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final linePaint = Paint()
-      ..color = const Color(0xFF93C5FD).withValues(alpha: 0.45)
-      ..strokeWidth = 1;
-    for (double y = 34; y < size.height; y += 27) {
+      ..color = const Color(0xFF93C5FD).withValues(alpha: 0.28)
+      ..strokeWidth = 0.8;
+    for (double y = 34; y < size.height; y += 28) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), linePaint);
-    }
-    final marginPaint = Paint()
-      ..color = const Color(0xFFEF4444).withValues(alpha: 0.55)
-      ..strokeWidth = 1.4;
-    canvas.drawLine(const Offset(36, 0), Offset(36, size.height), marginPaint);
-
-    final holePaint = Paint()..color = const Color(0xFF17191F);
-    for (double y = 62; y < size.height - 40; y += 116) {
-      canvas.drawCircle(Offset(15, y), 6.5, holePaint);
     }
   }
 
@@ -697,18 +676,11 @@ class _MiniRuledPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final p = Paint()
-      ..color = accent.withValues(alpha: 0.28)
-      ..strokeWidth = 1;
-    for (double y = 12; y < size.height; y += 9) {
-      canvas.drawLine(Offset(8, y), Offset(size.width - 6, y), p);
+      ..color = accent.withValues(alpha: 0.22)
+      ..strokeWidth = 0.9;
+    for (double y = 12; y < size.height; y += 10) {
+      canvas.drawLine(Offset(6, y), Offset(size.width - 6, y), p);
     }
-    canvas.drawLine(
-      const Offset(8, 0),
-      Offset(8, size.height),
-      Paint()
-        ..color = Colors.red.withValues(alpha: 0.45)
-        ..strokeWidth = 1,
-    );
   }
 
   @override

@@ -168,7 +168,7 @@ const List<FormulaItem> formulaBankItems = [
   // BIOLOGY (Class 12 Quantitative Concepts)
   FormulaItem(
     subject: BioSubject.biology,
-    chapter: 'Ch 4 · Molecular Basis of Inheritance',
+    chapter: 'Ch 5 · Molecular Basis of Inheritance',
     title: 'Chargaff’s Rule (dsDNA)',
     formula: '[A] = [T]   &   [G] = [C]   ⇒   C% = 50% − A%',
     symbols: 'A, T, G, C = molar percentages of nitrogenous bases',
@@ -178,7 +178,7 @@ const List<FormulaItem> formulaBankItems = [
   ),
   FormulaItem(
     subject: BioSubject.biology,
-    chapter: 'Ch 4 · Molecular Basis of Inheritance',
+    chapter: 'Ch 5 · Molecular Basis of Inheritance',
     title: 'mRNA Coding Length',
     formula: 'Nucleotides = (3 × amino acids) + 3',
     symbols: 'Each triplet codon codes 1 amino acid; +3 for stop codon',
@@ -220,7 +220,7 @@ const List<MemoryTrickItem> memoryTricksItems = [
   ),
   MemoryTrickItem(
     subject: BioSubject.biology,
-    chapter: 'Ch 4 · Molecular Basis of Inheritance',
+    chapter: 'Ch 5 · Molecular Basis of Inheritance',
     topic: 'Genetic Code',
     title: 'Three Stop Codons',
     mnemonic: 'U Are Away · U Are Gone · U Go Away',
@@ -228,7 +228,7 @@ const List<MemoryTrickItem> memoryTricksItems = [
   ),
   MemoryTrickItem(
     subject: BioSubject.biology,
-    chapter: 'Ch 4 · Molecular Basis of Inheritance',
+    chapter: 'Ch 5 · Molecular Basis of Inheritance',
     topic: 'RNA Polymerases',
     title: 'Eukaryotic RNA Polymerases (I, II, III)',
     mnemonic: 'R – M – T  (1-2-3)',

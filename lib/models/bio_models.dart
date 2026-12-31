@@ -227,7 +227,7 @@ class BioChapter {
   final int accentColorValue;
   final List<String> onePageSummary;
   final List<BioTopic> topics;
-  final bool isFoundation; // true for preserved Class 10 Biology chapters
+  final bool isFoundation;
 
   const BioChapter({
     required this.id,

@@ -129,7 +129,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            'Understand Biology. Remember Faster.\nBuilt for NCERT Class 10 Science Biology — crisp Quick Notes, labelled diagrams, flashcards, and offline practice.',
+            'Understand Biology. Remember Faster.\nComplete Class 12 PCB Learning Platform — structured notes, handwritten sheets, flashcards, mock tests & digital OMR.',
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   color: Theme.of(context).textTheme.bodyMedium?.color,
                 ),
@@ -137,22 +137,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: 28),
           Wrap(
-            spacing: 10,
-            runSpacing: 10,
+            spacing: 8,
+            runSpacing: 8,
             alignment: WrapAlignment.center,
             children: const [
-              Chip(
-                avatar: Icon(Icons.school_rounded, size: 16, color: BioColors.primaryDark),
-                label: Text('Class 10'),
-              ),
-              Chip(
-                avatar: Icon(Icons.eco_rounded, size: 16, color: BioColors.primaryDark),
-                label: Text('Biology'),
-              ),
-              Chip(
-                avatar: Icon(Icons.offline_pin_rounded, size: 16, color: BioColors.primaryDark),
-                label: Text('100% Offline'),
-              ),
+              Chip(label: Text('Class 12 PCB')),
+              Chip(label: Text('Biology')),
+              Chip(label: Text('Chemistry')),
+              Chip(label: Text('Physics')),
+              Chip(label: Text('Offline Learning')),
             ],
           ),
         ],
@@ -293,9 +286,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: ListTile(
               leading: const Icon(Icons.check_circle_rounded,
                   color: BioColors.primary),
-              title: const Text('Class 10 · Biology (NCERT)'),
+              title: const Text('Class 12 · PCB (NCERT)'),
               subtitle: const Text(
-                'Chapters 5, 6, 7, 8 & 13 · Offline ready',
+                'Biology, Chemistry & Physics · 100% Offline Ready',
               ),
             ),
           ),
