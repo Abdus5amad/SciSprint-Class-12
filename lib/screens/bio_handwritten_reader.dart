@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import '../data/handwritten_notebook_pages.dart';
 import '../models/bio_models.dart';
 import '../state/app_state.dart';
 import '../widgets/bio_chem_diagrams.dart';
@@ -18,14 +19,13 @@ const Color _kHighlightPeach = Color(0xFFFED7AA);
 const Color _kHighlightPink = Color(0xFFFBCFE8);
 const Color _kHighlightGreen = Color(0xFFBBF7D0);
 const Color _kHighlightBlue = Color(0xFFBAE6FD);
+const Color _kHighlightPurple = Color(0xFFE9D5FF);
 const Color _kFormulaBoxBg = Color(0xFFEFF6FF);
 
-/// Reference-style handwritten notebook reader for **Class 12 Biology (Ch 01–13)**
-/// and **Class 12 Chemistry (Ch 01–10)**.
-///
-/// Scroll physics fix: `SingleChildScrollView` wraps the entire rounded warm-white
-/// paper sheet so the paper, margin rules, headings, handwriting, and diagrams
-/// all move up and down smoothly together.
+/// Reference-style multi-page handwritten notebook reader for **Class 12 Biology**
+/// (Ch 01–13) and **Class 12 Chemistry** (Ch 01–10).
+/// Every chapter opens 8–11 genuinely distinct NCERT revision pages on a
+/// full-sheet scrollable warm-white ruled paper surface.
 class BioHandwrittenReaderScreen extends StatefulWidget {
   final BioChapter chapter;
   final AppState appState;
@@ -45,17 +45,22 @@ class _BioHandwrittenReaderScreenState
     extends State<BioHandwrittenReaderScreen> {
   final PageController _pc = PageController();
   final TextEditingController _searchCtrl = TextEditingController();
+  late final List<NotebookPageSpec> _pages;
   int _page = 0;
   bool _fullscreen = false;
   bool _showSearch = false;
 
-  int get _totalPages => 1 + widget.chapter.topics.length;
-
-  String _pageBookmarkKey(int idx) => '${widget.chapter.id}_hw_p${idx + 1}';
-
   Color get _accent => widget.chapter.subject == BioSubject.chemistry
       ? const Color(0xFF06B6D4)
       : const Color(0xFF34D37B);
+
+  String _pageBookmarkKey(int idx) => '${widget.chapter.id}_hw_p${idx + 1}';
+
+  @override
+  void initState() {
+    super.initState();
+    _pages = buildChapterNotebookPages(widget.chapter);
+  }
 
   @override
   void dispose() {
@@ -67,16 +72,21 @@ class _BioHandwrittenReaderScreenState
   void _jumpToSearch(String query) {
     final q = query.trim().toLowerCase();
     if (q.length < 2) return;
-    final idx = widget.chapter.topics.indexWhere((t) =>
-        t.title.toLowerCase().contains(q) ||
-        t.intro.toLowerCase().contains(q) ||
-        t.quickNotes.any((n) => n.toLowerCase().contains(q)) ||
-        t.definitions.any((d) =>
-            d.term.toLowerCase().contains(q) ||
-            d.meaning.toLowerCase().contains(q)));
+    final idx = _pages.indexWhere((p) {
+      if (p.title.toLowerCase().contains(q)) return true;
+      if (p.topic != null) {
+        return p.topic!.intro.toLowerCase().contains(q) ||
+            p.topic!.quickNotes.any((n) => n.toLowerCase().contains(q));
+      }
+      if (p.extra != null) {
+        return p.extra!.intro.toLowerCase().contains(q) ||
+            p.extra!.points.any((n) => n.toLowerCase().contains(q));
+      }
+      return false;
+    });
     if (idx >= 0) {
       _pc.animateToPage(
-        idx + 1,
+        idx,
         duration: const Duration(milliseconds: 240),
         curve: Curves.easeOut,
       );
@@ -85,21 +95,24 @@ class _BioHandwrittenReaderScreenState
 
   Future<void> _copyPage() async {
     final ch = widget.chapter;
+    final spec = _pages[_page];
     final buf = StringBuffer()
       ..writeln('${ch.title} (Class 12 ${ch.subject.label} · NCERT)')
-      ..writeln('Page ${_page + 1} / $_totalPages')
+      ..writeln('Page ${_page + 1} / ${_pages.length}: ${spec.title}')
       ..writeln('—');
 
-    if (_page == 0) {
-      for (final line in ch.onePageSummary) {
-        buf.writeln('→ $line');
+    if (spec.topic != null) {
+      buf.writeln(spec.topic!.intro);
+      for (final n in spec.topic!.quickNotes) {
+        buf.writeln('→ $n');
       }
-    } else {
-      final t = ch.topics[_page - 1];
-      buf
-        ..writeln(t.title)
-        ..writeln(t.intro);
-      for (final n in t.quickNotes) {
+    } else if (spec.extra != null) {
+      buf.writeln(spec.extra!.intro);
+      for (final n in spec.extra!.points) {
+        buf.writeln('→ $n');
+      }
+    } else if (spec.kind == NotebookPageKind.summary) {
+      for (final n in ch.onePageSummary) {
         buf.writeln('→ $n');
       }
     }
@@ -118,6 +131,7 @@ class _BioHandwrittenReaderScreenState
   @override
   Widget build(BuildContext context) {
     final ch = widget.chapter;
+    final total = _pages.length;
     final pageKey = _pageBookmarkKey(_page);
     final isSaved = widget.appState.handwrittenBookmarks.contains(pageKey);
 
@@ -145,7 +159,7 @@ class _BioHandwrittenReaderScreenState
                     ),
                   ),
                   Text(
-                    'Page ${_page + 1} / $_totalPages · NCERT / CBSE',
+                    'Page ${_page + 1} / $total · NCERT / CBSE',
                     style: const TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w500,
@@ -246,14 +260,14 @@ class _BioHandwrittenReaderScreenState
                   child: PageView.builder(
                     controller: _pc,
                     onPageChanged: (i) => setState(() => _page = i),
-                    itemCount: _totalPages,
+                    itemCount: total,
                     itemBuilder: (_, idx) => _ZoomableNotebookSheet(
                       key: ValueKey('hw_sheet_${ch.id}_$idx'),
                       fullscreen: _fullscreen,
                       pageNumber: idx + 1,
-                      totalPages: _totalPages,
+                      totalPages: total,
                       chapter: ch,
-                      topic: idx == 0 ? null : ch.topics[idx - 1],
+                      spec: _pages[idx],
                     ),
                   ),
                 ),
@@ -293,7 +307,7 @@ class _BioHandwrittenReaderScreenState
                           ),
                         ),
                         Text(
-                          '${_page + 1} / $_totalPages',
+                          '${_page + 1} / $total',
                           style: const TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
@@ -302,7 +316,7 @@ class _BioHandwrittenReaderScreenState
                           ),
                         ),
                         TactileScale(
-                          onTap: _page + 1 >= _totalPages
+                          onTap: _page + 1 >= total
                               ? null
                               : () => _pc.nextPage(
                                     duration: const Duration(milliseconds: 220),
@@ -312,7 +326,7 @@ class _BioHandwrittenReaderScreenState
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 18, vertical: 9),
                             decoration: BoxDecoration(
-                              color: _page + 1 >= _totalPages
+                              color: _page + 1 >= total
                                   ? const Color(0xFF1E212B)
                                   : _accent,
                               borderRadius: BorderRadius.circular(999),
@@ -322,7 +336,7 @@ class _BioHandwrittenReaderScreenState
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
-                                color: _page + 1 >= _totalPages
+                                color: _page + 1 >= total
                                     ? const Color(0xFF6B7280)
                                     : Colors.black,
                               ),
@@ -360,7 +374,7 @@ class _ZoomableNotebookSheet extends StatefulWidget {
   final int pageNumber;
   final int totalPages;
   final BioChapter chapter;
-  final BioTopic? topic;
+  final NotebookPageSpec spec;
 
   const _ZoomableNotebookSheet({
     super.key,
@@ -368,7 +382,7 @@ class _ZoomableNotebookSheet extends StatefulWidget {
     required this.pageNumber,
     required this.totalPages,
     required this.chapter,
-    required this.topic,
+    required this.spec,
   });
 
   @override
@@ -401,10 +415,11 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
   Widget build(BuildContext context) {
     final padH = widget.fullscreen ? 4.0 : 10.0;
     final padV = widget.fullscreen ? 6.0 : 8.0;
-    final isChem = widget.chapter.subject == BioSubject.chemistry;
+    final ch = widget.chapter;
+    final isChem = ch.subject == BioSubject.chemistry;
     final headerLabel = isChem
-        ? 'CHEMISTRY · NCERT / CBSE'
-        : 'BIOLOGY · NCERT / CBSE';
+        ? 'CHEMISTRY · CH ${ch.ncertNumber.toString().padLeft(2, '0')} · NCERT'
+        : 'BIOLOGY · CH ${ch.ncertNumber.toString().padLeft(2, '0')} · NCERT';
     final headerColor = isChem
         ? const Color(0xFF0C4A6E)
         : const Color(0xFF14532D);
@@ -425,13 +440,12 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
               transformationController: _ctrl,
               minScale: 1.0,
               maxScale: 3.5,
-              // Outer scroll moves the ENTIRE rounded warm-white paper sheet
-              // (borders, margin lines, handwriting & diagrams) smoothly together!
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(horizontal: padH, vertical: padV),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
-                    minHeight: (viewport.maxHeight - padV * 2).clamp(240.0, 2000.0),
+                    minHeight:
+                        (viewport.maxHeight - padV * 2).clamp(240.0, 2000.0),
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
@@ -454,16 +468,16 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
                                     style: TextStyle(
                                       fontFamily: 'serif',
                                       fontStyle: FontStyle.italic,
-                                      fontSize: 11.5,
+                                      fontSize: 11.2,
                                       fontWeight: FontWeight.w800,
                                       color: headerColor,
-                                      letterSpacing: 0.4,
+                                      letterSpacing: 0.35,
                                     ),
                                   ),
                                   Text(
                                     'Page ${widget.pageNumber} / ${widget.totalPages}',
                                     style: const TextStyle(
-                                      fontSize: 11.5,
+                                      fontSize: 11.2,
                                       fontWeight: FontWeight.w600,
                                       color: Color(0xFF475569),
                                       fontFeatures: [
@@ -474,13 +488,7 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
                                 ],
                               ),
                               const SizedBox(height: 22),
-                              if (widget.topic == null)
-                                ..._buildSummaryContent(widget.chapter)
-                              else
-                                ..._buildTopicContent(
-                                  widget.chapter.subject,
-                                  widget.topic!,
-                                ),
+                              ..._buildPageBody(ch, widget.spec),
                             ],
                           ),
                         ),
@@ -520,116 +528,301 @@ class _ZoomableNotebookSheetState extends State<_ZoomableNotebookSheet> {
     );
   }
 
-  List<Widget> _buildSummaryContent(BioChapter ch) {
-    final schematic = chapterSchematicDiagram(ch.id);
+  List<Widget> _buildPageBody(BioChapter ch, NotebookPageSpec spec) {
     final isChem = ch.subject == BioSubject.chemistry;
+    final badgeBg = isChem ? _kHighlightBlue : _kHighlightPeach;
+    final badgeFg = isChem ? const Color(0xFF0C4A6E) : const Color(0xFF14532D);
 
-    return [
-      _YellowHeading(ch.title),
-      const SizedBox(height: 14),
-      _RuledHandText(
-        ch.subtitle,
-        subject: ch.subject,
-        fontSize: 16.5,
-        color: _kInkBlack,
-      ),
-      const SizedBox(height: 14),
-      _SectionBadge(
-        label: '★ Quick Summary',
-        bg: isChem ? _kHighlightBlue : _kHighlightGreen,
-        fg: isChem ? const Color(0xFF0C4A6E) : const Color(0xFF14532D),
-      ),
-      const SizedBox(height: 10),
-      ...ch.onePageSummary.map(
-        (line) => _ArrowBullet(line, subject: ch.subject),
-      ),
-      if (schematic != null) ...[
-        const SizedBox(height: 14),
-        schematic,
-      ],
-    ];
-  }
-
-  List<Widget> _buildTopicContent(BioSubject subject, BioTopic t) {
-    final isChem = subject == BioSubject.chemistry;
-    final schematic = t.number == 1
-        ? chapterSchematicDiagram(t.chapterId)
-        : null;
-
-    return [
-      _YellowHeading(t.title),
-      const SizedBox(height: 14),
-      _RuledHandText(
-        t.intro,
-        subject: subject,
-        fontSize: 16.5,
-        color: _kInkBlack,
-      ),
-      const SizedBox(height: 14),
-      _SectionBadge(
-        label: '★ Key Points',
-        bg: isChem ? _kHighlightBlue : _kHighlightPeach,
-        fg: isChem ? const Color(0xFF0C4A6E) : const Color(0xFF14532D),
-      ),
-      const SizedBox(height: 10),
-      ...t.quickNotes.map(
-        (line) => _ArrowBullet(line, subject: subject),
-      ),
-      if (t.coreConcept.trim().isNotEmpty) ...[
-        const SizedBox(height: 12),
-        _PaperBox(
-          title: 'Core Concept',
-          bg: _kFormulaBoxBg,
-          border: const Color(0xFF1E3A8A),
-          lines: [t.coreConcept],
-        ),
-      ],
-      if (t.definitions.isNotEmpty) ...[
-        const SizedBox(height: 12),
-        _PaperBox(
-          title: 'Important Definitions',
-          bg: _kFormulaBoxBg,
-          border: const Color(0xFF1E3A8A),
-          lines: t.definitions.map((d) => '• ${d.term}: ${d.meaning}').toList(),
-        ),
-      ],
-      if (schematic != null) ...[
-        const SizedBox(height: 14),
-        schematic,
-      ] else if (t.diagram != null) ...[
-        const SizedBox(height: 14),
-        Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFFCBD5E1)),
+    switch (spec.kind) {
+      case NotebookPageKind.summary:
+        return [
+          _YellowHeading(ch.title),
+          const SizedBox(height: 12),
+          _RuledHandText(ch.subtitle, subject: ch.subject, fontSize: 16.5),
+          const SizedBox(height: 14),
+          _SectionBadge(
+            label: '★ Chapter Overview & Quick Summary',
+            bg: isChem ? _kHighlightBlue : _kHighlightGreen,
+            fg: badgeFg,
           ),
-          padding: const EdgeInsets.all(6),
-          child: BioDiagramCard(
-            type: t.diagram!,
-            caption: t.diagramCaption,
+          const SizedBox(height: 10),
+          ...ch.onePageSummary.map((l) => _ArrowBullet(l, subject: ch.subject)),
+          const SizedBox(height: 12),
+          _HighlightNoteBox(
+            bg: _kHighlightPurple.withValues(alpha: 0.65),
+            fg: const Color(0xFF4C1D95),
+            prefix: 'NCERT Unit: ',
+            items: ['${ch.unitLabel} — Study all ${widget.totalPages} pages for complete board revision.'],
           ),
-        ),
-      ],
-      if (t.examPoints.isNotEmpty) ...[
-        const SizedBox(height: 12),
-        _HighlightNoteBox(
-          bg: _kHighlightPink.withValues(alpha: 0.72),
-          fg: const Color(0xFF831843),
-          prefix: '★ Exam Tip: ',
-          items: t.examPoints,
-        ),
-      ],
-      if (t.commonMistakes.isNotEmpty) ...[
-        const SizedBox(height: 12),
-        _HighlightNoteBox(
-          bg: _kHighlightYellow.withValues(alpha: 0.78),
-          fg: const Color(0xFF713F12),
-          prefix: 'Remember: ',
-          items: t.commonMistakes,
-        ),
-      ],
-    ];
+        ];
+
+      case NotebookPageKind.topic:
+        final t = spec.topic!;
+        return [
+          _YellowHeading(t.title),
+          const SizedBox(height: 12),
+          _RuledHandText(t.intro, subject: ch.subject, fontSize: 16.5),
+          const SizedBox(height: 14),
+          _SectionBadge(label: '★ Key Points', bg: badgeBg, fg: badgeFg),
+          const SizedBox(height: 10),
+          ...t.quickNotes.map((l) => _ArrowBullet(l, subject: ch.subject)),
+          if (t.coreConcept.trim().isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _PaperBox(
+              title: 'Core Concept to Remember',
+              bg: _kFormulaBoxBg,
+              border: const Color(0xFF1E3A8A),
+              lines: [t.coreConcept],
+            ),
+          ],
+          if (t.dailyLifeExamples.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _HighlightNoteBox(
+              bg: _kHighlightGreen.withValues(alpha: 0.72),
+              fg: const Color(0xFF14532D),
+              prefix: 'Example: ',
+              items: t.dailyLifeExamples,
+            ),
+          ],
+        ];
+
+      case NotebookPageKind.extra:
+        final ex = spec.extra!;
+        return [
+          _YellowHeading(ex.title),
+          const SizedBox(height: 12),
+          _RuledHandText(ex.intro, subject: ch.subject, fontSize: 16.5),
+          const SizedBox(height: 14),
+          _SectionBadge(label: ex.badge, bg: badgeBg, fg: badgeFg),
+          const SizedBox(height: 10),
+          ...ex.points.map((l) => _ArrowBullet(l, subject: ch.subject)),
+          if (ex.boxTitle != null && ex.boxLines.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _PaperBox(
+              title: ex.boxTitle!,
+              bg: _kFormulaBoxBg,
+              border: const Color(0xFF1E3A8A),
+              lines: ex.boxLines,
+            ),
+          ],
+          if (ex.examTip != null) ...[
+            const SizedBox(height: 12),
+            _HighlightNoteBox(
+              bg: _kHighlightPink.withValues(alpha: 0.75),
+              fg: const Color(0xFF831843),
+              prefix: '★ Exam Tip: ',
+              items: [ex.examTip!],
+            ),
+          ],
+          if (ex.commonMistake != null) ...[
+            const SizedBox(height: 12),
+            _HighlightNoteBox(
+              bg: _kHighlightYellow.withValues(alpha: 0.8),
+              fg: const Color(0xFF713F12),
+              prefix: '⚠ Common Mistake: ',
+              items: [ex.commonMistake!],
+            ),
+          ],
+        ];
+
+      case NotebookPageKind.diagram:
+        final schematic = chapterSchematicDiagram(ch.id);
+        final dt = spec.topic;
+        return [
+          const _YellowHeading('Important Diagrams & Visual Revision'),
+          const SizedBox(height: 14),
+          if (schematic != null) ...[
+            schematic,
+            const SizedBox(height: 14),
+          ],
+          if (dt?.diagram != null) ...[
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFCBD5E1)),
+              ),
+              padding: const EdgeInsets.all(6),
+              child: BioDiagramCard(
+                type: dt!.diagram!,
+                caption: dt.diagramCaption,
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+          const _HighlightNoteBox(
+            bg: _kHighlightPeach,
+            fg: Color(0xFF7C2D12),
+            prefix: '★ Diagram Tip: ',
+            items: [
+              'Always draw neat diagrams with pencil, label all key parts on the right side, and underline the figure title for full board marks.',
+            ],
+          ),
+        ];
+
+      case NotebookPageKind.definitions:
+        final allDefs = ch.topics.expand((t) => t.definitions).toList();
+        final allTerms = ch.topics.expand((t) => t.terminology).toSet().toList();
+        return [
+          const _YellowHeading('Important Definitions & Key Terms'),
+          const SizedBox(height: 14),
+          _PaperBox(
+            title: 'NCERT Definitions',
+            bg: _kFormulaBoxBg,
+            border: const Color(0xFF1E3A8A),
+            lines: allDefs.map((d) => '• ${d.term}: ${d.meaning}').toList(),
+          ),
+          if (allTerms.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            _SectionBadge(
+              label: '★ Key Terminology',
+              bg: _kHighlightGreen,
+              fg: const Color(0xFF14532D),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: allTerms
+                  .map(
+                    (term) => Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: _kHighlightYellow.withValues(alpha: 0.78),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        term,
+                        style: const TextStyle(
+                          fontFamily: _kHandFont,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                          color: _kInkBlack,
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+        ];
+
+      case NotebookPageKind.formulas:
+        return [
+          const _YellowHeading('Formulas, Laws & Key Equations'),
+          const SizedBox(height: 14),
+          ...spec.formulas.map(
+            (f) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _PaperBox(
+                title: f.title,
+                bg: _kFormulaBoxBg,
+                border: const Color(0xFF1D4ED8),
+                lines: [
+                  f.formula,
+                  'Symbols: ${f.symbols}',
+                  if (f.units.isNotEmpty) 'Units: ${f.units}',
+                  if (f.example.isNotEmpty) 'Example: ${f.example}',
+                ],
+              ),
+            ),
+          ),
+        ];
+
+      case NotebookPageKind.tipsAndTricks:
+        final tips = ch.topics.expand((t) => t.examPoints).toList();
+        final mistakes = ch.topics.expand((t) => t.commonMistakes).toList();
+        return [
+          const _YellowHeading('Memory Tricks, Exam Tips & Mistakes'),
+          const SizedBox(height: 14),
+          if (spec.tricks.isNotEmpty) ...[
+            _SectionBadge(
+              label: '💡 Memory Tricks',
+              bg: _kHighlightYellow,
+              fg: const Color(0xFF713F12),
+            ),
+            const SizedBox(height: 10),
+            ...spec.tricks.map(
+              (m) => _ArrowBullet(
+                '${m.title}: ${m.mnemonic} — ${m.explanation}',
+                subject: ch.subject,
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
+          if (tips.isNotEmpty) ...[
+            _HighlightNoteBox(
+              bg: _kHighlightPink.withValues(alpha: 0.75),
+              fg: const Color(0xFF831843),
+              prefix: '★ Exam Tip: ',
+              items: tips,
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (mistakes.isNotEmpty)
+            _HighlightNoteBox(
+              bg: _kHighlightPeach.withValues(alpha: 0.8),
+              fg: const Color(0xFF7C2D12),
+              prefix: '⚠ Avoid Mistake: ',
+              items: mistakes,
+            ),
+        ];
+
+      case NotebookPageKind.boardQa:
+        return [
+          const _YellowHeading('Important Practice Q&A'),
+          const SizedBox(height: 14),
+          ...ch.allQuestions.asMap().entries.map((e) {
+            final idx = e.key + 1;
+            final q = e.value;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _PaperBox(
+                title: 'Q$idx. ${q.prompt}',
+                bg: _kFormulaBoxBg,
+                border: const Color(0xFF0F766E),
+                lines: [
+                  'Answer: ${q.answer}',
+                  'Explanation: ${q.explanation}',
+                ],
+              ),
+            );
+          }),
+        ];
+
+      case NotebookPageKind.flashcards:
+        return [
+          const _YellowHeading('Rapid Recall & Checklist'),
+          const SizedBox(height: 14),
+          _SectionBadge(
+            label: '★ Quick Flashcard Recall',
+            bg: _kHighlightPurple,
+            fg: const Color(0xFF4C1D95),
+          ),
+          const SizedBox(height: 10),
+          ...ch.allFlashcards.map(
+            (fc) => Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _PaperBox(
+                title: fc.front,
+                bg: const Color(0xFFFFFBEB),
+                border: const Color(0xFFB45309),
+                lines: [fc.back],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          const _HighlightNoteBox(
+            bg: _kHighlightGreen,
+            fg: Color(0xFF14532D),
+            prefix: '✓ ',
+            items: [
+              'Finished reading this chapter! Now attempt the chapter Mock Test & Flashcards to lock it into memory.',
+            ],
+          ),
+        ];
+    }
   }
 }
 
@@ -667,7 +860,7 @@ class _YellowHeading extends StatelessWidget {
         text,
         style: const TextStyle(
           fontFamily: _kHandFont,
-          fontSize: 22,
+          fontSize: 21.5,
           fontWeight: FontWeight.w700,
           height: 1.28,
           color: _kInkBlack,

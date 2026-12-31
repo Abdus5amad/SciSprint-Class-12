@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/biology_chapters.dart';
+import '../data/handwritten_notebook_pages.dart';
 import '../models/bio_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -241,7 +242,9 @@ class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
 
                     final isBio = ch.subject == BioSubject.biology ||
                         ch.subject == BioSubject.chemistry;
-                    final bioPageCount = 1 + ch.topics.length;
+                    final bioPageCount = isBio
+                        ? buildChapterNotebookPages(ch).length
+                        : 0;
 
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 10),
