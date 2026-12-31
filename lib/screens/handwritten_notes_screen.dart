@@ -642,13 +642,13 @@ class _ZoomableScanPageState extends State<_ZoomableScanPage> {
             child: Container(
               color: Colors.white,
               width: double.infinity,
-              alignment: Alignment.topCenter,
-              child: SingleChildScrollView(
-                child: Image.asset(
-                  widget.assetPath,
-                  width: double.infinity,
-                  fit: BoxFit.fitWidth,
-                ),
+              height: double.infinity,
+              padding: const EdgeInsets.all(8),
+              alignment: Alignment.center,
+              child: Image.asset(
+                widget.assetPath,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
               ),
             ),
           ),

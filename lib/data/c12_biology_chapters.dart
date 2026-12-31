@@ -387,7 +387,7 @@ const List<BioChapter> class12BiologyChapters = [
     subject: BioSubject.biology,
     ncertNumber: 9,
     unitLabel: 'Unit IX · Biotechnology',
-    title: 'Biotechnology: Principles & Processes',
+    title: 'Biotechnology: Principles and Processes',
     subtitle: 'Restriction Enzymes, Vectors, PCR & Bioreactors',
     iconName: 'psychology',
     accentColorValue: 0xFF16A36A,

@@ -758,7 +758,7 @@ const List<BioChapter> class12PhysicsExtraChapters = [
     subject: BioSubject.physics,
     ncertNumber: 14,
     unitLabel: 'Unit IX · Electronic Devices',
-    title: 'Semiconductor Electronics',
+    title: 'Semiconductor Electronics: Materials, Devices and Simple Circuits',
     subtitle: 'p-n Junction, Doping, Rectifiers & Band Theory',
     iconName: 'memory',
     accentColorValue: 0xFFA855F7,
