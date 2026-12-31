@@ -8,12 +8,40 @@ import '../theme/app_theme.dart';
 import '../widgets/subject_selector.dart';
 import '../widgets/tactile_components.dart';
 
-/// Verified high-resolution handwritten Class 12 PCB notebook sheets stored offline.
+/// Verified high-resolution handwritten Class 12 PCB diagram sheets bundled offline.
 const Map<String, String> _verifiedIllustratedSheets = {
   'bio12_ch04': 'assets/handwritten/bio12_ch04_dna.jpg',
   'chem12_ch02': 'assets/handwritten/chem12_ch02_cell.jpg',
   'phy12_ch01': 'assets/handwritten/phy12_ch01_dipole.jpg',
 };
+
+/// Subject-specific 6-colour highlighting legend entries.
+List<(String, Color)> _legendForSubject(BioSubject subject) => switch (subject) {
+      BioSubject.biology => const [
+          ('Pink: Key Concepts', NotebookPaperTokens.highlightPink),
+          ('Yellow: Definitions', NotebookPaperTokens.highlightYellow),
+          ('Green: Structures & Processes', NotebookPaperTokens.highlightGreen),
+          ('Blue: Important Facts', NotebookPaperTokens.highlightBlue),
+          ('Orange: Common Mistakes', NotebookPaperTokens.highlightOrange),
+          ('Purple: Molecules & Genetics', NotebookPaperTokens.highlightPurple),
+        ],
+      BioSubject.chemistry => const [
+          ('Pink: Key Concepts', NotebookPaperTokens.highlightPink),
+          ('Yellow: Definitions', NotebookPaperTokens.highlightYellow),
+          ('Green: Reactions & Processes', NotebookPaperTokens.highlightGreen),
+          ('Blue: Formulas & Equations', NotebookPaperTokens.highlightBlue),
+          ('Orange: Conditions & Mistakes', NotebookPaperTokens.highlightOrange),
+          ('Purple: Important Reagents', NotebookPaperTokens.highlightPurple),
+        ],
+      BioSubject.physics => const [
+          ('Pink: Key Concepts', NotebookPaperTokens.highlightPink),
+          ('Yellow: Definitions', NotebookPaperTokens.highlightYellow),
+          ('Green: Physical Principles', NotebookPaperTokens.highlightGreen),
+          ('Blue: Laws & Formulas', NotebookPaperTokens.highlightBlue),
+          ('Orange: Common Mistakes', NotebookPaperTokens.highlightOrange),
+          ('Purple: Derivations & Results', NotebookPaperTokens.highlightPurple),
+        ],
+    };
 
 class HandwrittenNotesScreen extends StatefulWidget {
   final AppState appState;
@@ -25,241 +53,384 @@ class HandwrittenNotesScreen extends StatefulWidget {
 }
 
 class _HandwrittenNotesScreenState extends State<HandwrittenNotesScreen> {
+  final ScrollController _scrollCtrl = ScrollController();
+  final TextEditingController _searchCtrl = TextEditingController();
   BioSubject _subject = BioSubject.biology;
   String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _scrollCtrl.dispose();
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  void _onSubjectChanged(BioSubject next) {
+    if (next == _subject) return;
+    setState(() {
+      _subject = next;
+      _searchQuery = '';
+      _searchCtrl.clear();
+    });
+    if (_scrollCtrl.hasClients) {
+      _scrollCtrl.jumpTo(0);
+    }
+  }
+
+  bool _matchesSearch(BioChapter ch, String rawQuery) {
+    final q = rawQuery.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    final numStr = ch.ncertNumber.toString();
+    final paddedNum = numStr.padLeft(2, '0');
+    if (ch.title.toLowerCase().contains(q)) return true;
+    if (ch.subtitle.toLowerCase().contains(q)) return true;
+    if (numStr == q || paddedNum == q || 'ch $numStr' == q || 'chapter $paddedNum' == q || 'ch$numStr' == q) {
+      return true;
+    }
+    return ch.topics.any((t) =>
+        t.title.toLowerCase().contains(q) ||
+        t.intro.toLowerCase().contains(q) ||
+        t.quickNotes.any((n) => n.toLowerCase().contains(q)) ||
+        t.definitions.any((d) =>
+            d.term.toLowerCase().contains(q) ||
+            d.meaning.toLowerCase().contains(q)));
+  }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final allChapters = chaptersForSubject(_subject);
-    final chapters = _searchQuery.trim().isEmpty
-        ? allChapters
-        : allChapters.where((ch) {
-            final q = _searchQuery.toLowerCase();
-            return ch.title.toLowerCase().contains(q) ||
-                ch.topics.any((t) => t.title.toLowerCase().contains(q));
-          }).toList();
+    final chapters = allChapters
+        .where((ch) => _matchesSearch(ch, _searchQuery))
+        .toList(growable: false);
+    final legend = _legendForSubject(_subject);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Handwritten Notes')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+      body: Column(
         children: [
-          SubjectSelectorBar(
-            selected: _subject,
-            onChanged: (s) => setState(() {
-              _subject = s;
-              _searchQuery = '';
-            }),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            onChanged: (v) => setState(() => _searchQuery = v),
-            decoration: InputDecoration(
-              hintText: 'Search ${_subject.label} chapters or topics...',
-              prefixIcon: const Icon(Icons.search_rounded, size: 20),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              isDense: true,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color:
-                  isDark ? BioColors.surfaceElevatedDark : BioColors.surfaceLight,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: isDark ? BioColors.borderDark : BioColors.borderLight,
-              ),
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+            child: Column(
               children: [
-                Row(
-                  children: [
-                    Icon(Icons.edit_note_rounded,
-                        color: BioColors.primary, size: 20),
-                    SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Class 12 PCB Kalam Notebook · 100% Offline',
-                        style: TextStyle(
-                            fontSize: 12.5, fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                  ],
+                SubjectSelectorBar(
+                  selected: _subject,
+                  onChanged: _onSubjectChanged,
                 ),
-                SizedBox(height: 8),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    _KeyChip('Pink: Key Concept', NotebookPaperTokens.highlightPink),
-                    _KeyChip('Yellow: Definition', NotebookPaperTokens.highlightYellow),
-                    _KeyChip('Green: Structure/Hormone', NotebookPaperTokens.highlightGreen),
-                    _KeyChip('Blue: Law/Formula', NotebookPaperTokens.highlightBlue),
-                    _KeyChip('Orange: Disorder/Mistake', NotebookPaperTokens.highlightOrange),
-                    _KeyChip('Purple: Molecule/Reagent', NotebookPaperTokens.highlightPurple),
-                  ],
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _searchCtrl,
+                  onChanged: (v) => setState(() => _searchQuery = v),
+                  decoration: InputDecoration(
+                    hintText: 'Search ${_subject.label} chapters...',
+                    prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                    suffixIcon: _searchQuery.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.clear_rounded, size: 18),
+                            onPressed: () {
+                              _searchCtrl.clear();
+                              setState(() => _searchQuery = '');
+                            },
+                          )
+                        : null,
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    isDense: true,
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 14),
-          if (chapters.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 32),
-              child: Center(
-                child: Text(
-                  'No matching chapters found.',
-                  style: TextStyle(fontSize: 13.5),
-                ),
-              ),
-            )
-          else
-            ...chapters.map((ch) {
-              final sheetAsset = _verifiedIllustratedSheets[ch.id];
-              final pageCount =
-                  ch.topics.length + 1 + (sheetAsset != null ? 1 : 0);
-              final bookmarked =
-                  widget.appState.handwrittenBookmarks.contains(ch.id);
-
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: TactileScale(
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => _NotebookReaderScreen(
-                          chapter: ch,
-                          sheetAsset: sheetAsset,
-                          appState: widget.appState,
-                        ),
-                      ),
-                    );
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
+          const SizedBox(height: 10),
+          Expanded(
+            child: ListView(
+              key: ValueKey('hw_list_${_subject.code}'),
+              controller: _scrollCtrl,
+              padding: const EdgeInsets.fromLTRB(14, 2, 14, 28),
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? BioColors.surfaceElevatedDark
+                        : BioColors.surfaceLight,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
                       color: isDark
-                          ? BioColors.surfaceDark
-                          : BioColors.surfaceLight,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: isDark
-                            ? BioColors.borderDark
-                            : BioColors.borderLight,
-                      ),
+                          ? BioColors.borderDark
+                          : BioColors.borderLight,
                     ),
-                    child: Row(
-                      children: [
-                        if (sheetAsset != null)
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: Image.asset(
-                              sheetAsset,
-                              width: 52,
-                              height: 66,
-                              fit: BoxFit.cover,
-                              cacheWidth: 160,
-                            ),
-                          )
-                        else
-                          Container(
-                            width: 52,
-                            height: 66,
-                            decoration: BoxDecoration(
-                              color: NotebookPaperTokens.paperWarm,
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                  color: _subject.color, width: 1.5),
-                            ),
-                            child: CustomPaint(
-                              painter:
-                                  _MiniRuledPainter(accent: _subject.color),
-                              child: Center(
-                                child: Text(
-                                  'Ch ${ch.ncertNumber}',
-                                  style: TextStyle(
-                                    fontFamily:
-                                        NotebookPaperTokens.handwritingFamily,
-                                    color: _subject.color,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 13,
-                                  ),
-                                ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.edit_note_rounded,
+                              color: _subject.color, size: 20),
+                          const SizedBox(width: 8),
+                          const Expanded(
+                            child: Text(
+                              'Class 12 PCB Handwritten Study Notes',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                           ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: _subject.color.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              '${allChapters.length} chapters',
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w800,
+                                color: _subject.color,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${_subject.label} highlighting key · Offline available',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: isDark
+                              ? BioColors.textSecondaryDark
+                              : BioColors.textSecondaryLight,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: legend
+                            .map((item) => _KeyChip(item.$1, item.$2))
+                            .toList(),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                if (chapters.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 40),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.search_off_rounded,
+                          size: 40,
+                          color: isDark
+                              ? BioColors.textMutedDark
+                              : BioColors.textMutedLight,
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          'No matching ${_subject.label} chapters found.',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Try searching by chapter number, title, or topic.',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: isDark
+                                ? BioColors.textSecondaryDark
+                                : BioColors.textSecondaryLight,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  ...chapters.map((ch) {
+                    final sheetAsset = _verifiedIllustratedSheets[ch.id];
+                    final pageCount =
+                        ch.topics.length + 1 + (sheetAsset != null ? 1 : 0);
+                    final bookmarked =
+                        widget.appState.handwrittenBookmarks.contains(ch.id);
+                    final chapterLabel =
+                        'CHAPTER ${ch.ncertNumber.toString().padLeft(2, '0')}';
+
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: TactileScale(
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => _NotebookReaderScreen(
+                                chapter: ch,
+                                sheetAsset: sheetAsset,
+                                appState: widget.appState,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? BioColors.surfaceDark
+                                : BioColors.surfaceLight,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color: isDark
+                                  ? BioColors.borderDark
+                                  : BioColors.borderLight,
+                            ),
+                          ),
+                          child: Row(
                             children: [
-                              Text(
-                                ch.title,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 14.5,
-                                ),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 3),
-                              Text(
-                                '$pageCount notebook pages · Kalam ruled ink',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: isDark
-                                      ? BioColors.textSecondaryDark
-                                      : BioColors.textSecondaryLight,
-                                ),
-                              ),
-                              if (sheetAsset != null) ...[
-                                const SizedBox(height: 5),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8, vertical: 2.5),
-                                  decoration: BoxDecoration(
-                                    color: BioColors.primary
-                                        .withValues(alpha: 0.16),
-                                    borderRadius: BorderRadius.circular(999),
+                              if (sheetAsset != null)
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: Image.asset(
+                                    sheetAsset,
+                                    width: 54,
+                                    height: 70,
+                                    fit: BoxFit.cover,
+                                    cacheWidth: 160,
                                   ),
-                                  child: const Text(
-                                    '★ Illustrated Diagram Sheet',
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
-                                      color: BioColors.primary,
+                                )
+                              else
+                                Container(
+                                  width: 54,
+                                  height: 70,
+                                  decoration: BoxDecoration(
+                                    color: isDark
+                                        ? BioColors.surfaceElevatedDark
+                                        : const Color(0xFFF3F4F6),
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: _subject.color
+                                          .withValues(alpha: 0.65),
+                                      width: 1.3,
                                     ),
                                   ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'CH',
+                                        style: TextStyle(
+                                          fontSize: 9.5,
+                                          fontWeight: FontWeight.w800,
+                                          letterSpacing: 0.8,
+                                          color: _subject.color
+                                              .withValues(alpha: 0.85),
+                                        ),
+                                      ),
+                                      Text(
+                                        ch.ncertNumber
+                                            .toString()
+                                            .padLeft(2, '0'),
+                                        style: TextStyle(
+                                          fontSize: 19,
+                                          fontWeight: FontWeight.w900,
+                                          color: _subject.color,
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures()
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ],
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      chapterLabel,
+                                      style: TextStyle(
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: 0.7,
+                                        color: _subject.color,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      ch.title,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 14.5,
+                                        height: 1.25,
+                                        color: isDark
+                                            ? Colors.white
+                                            : BioColors.textPrimaryLight,
+                                      ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 5),
+                                    Text(
+                                      '$pageCount handwritten ${pageCount == 1 ? 'page' : 'pages'} · Offline available',
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        color: isDark
+                                            ? BioColors.textSecondaryDark
+                                            : BioColors.textSecondaryLight,
+                                      ),
+                                    ),
+                                    if (sheetAsset != null) ...[
+                                      const SizedBox(height: 5),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8, vertical: 2.5),
+                                        decoration: BoxDecoration(
+                                          color: BioColors.primary
+                                              .withValues(alpha: 0.16),
+                                          borderRadius:
+                                              BorderRadius.circular(999),
+                                        ),
+                                        child: const Text(
+                                          'Diagram included · Illustrated revision notes',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w800,
+                                            color: BioColors.primary,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: 'Bookmark chapter',
+                                onPressed: () {
+                                  widget.appState
+                                      .toggleHandwrittenBookmark(ch.id);
+                                  setState(() {});
+                                },
+                                icon: Icon(
+                                  bookmarked
+                                      ? Icons.bookmark_rounded
+                                      : Icons.bookmark_border_rounded,
+                                  color: bookmarked ? _subject.color : null,
+                                ),
+                              ),
+                              const Icon(Icons.chevron_right_rounded, size: 20),
                             ],
                           ),
                         ),
-                        IconButton(
-                          tooltip: 'Bookmark chapter',
-                          onPressed: () {
-                            widget.appState.toggleHandwrittenBookmark(ch.id);
-                            setState(() {});
-                          },
-                          icon: Icon(
-                            bookmarked
-                                ? Icons.bookmark_rounded
-                                : Icons.bookmark_border_rounded,
-                            color: bookmarked ? _subject.color : null,
-                          ),
-                        ),
-                        const Icon(Icons.chevron_right_rounded, size: 20),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            }),
+                      ),
+                    );
+                  }),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -274,7 +445,7 @@ class _KeyChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(999),
@@ -349,13 +520,14 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
   Future<void> _copyCurrentPage() async {
     final ch = widget.chapter;
     final buf = StringBuffer()
-      ..writeln('${ch.subject.label} · Ch ${ch.ncertNumber}: ${ch.title}')
+      ..writeln(
+          '${ch.subject.label} · Chapter ${ch.ncertNumber.toString().padLeft(2, '0')}: ${ch.title}')
       ..writeln('Page ${_page + 1} / $_totalPages')
       ..writeln('—');
 
     final logicalIdx = _page - _hasSheet;
     if (widget.sheetAsset != null && _page == 0) {
-      buf.writeln('Illustrated Handwritten Diagram Sheet (offline asset)');
+      buf.writeln('Illustrated Handwritten Diagram Sheet (offline available)');
     } else if (logicalIdx == 0) {
       buf.writeln('Quick Revision Summary:');
       for (final line in ch.onePageSummary) {
@@ -392,30 +564,40 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
       appBar: _fullscreen
           ? null
           : AppBar(
+              titleSpacing: 0,
               title: Text(
-                '${ch.subject.label} · Ch ${ch.ncertNumber}',
-                style: const TextStyle(fontSize: 16),
+                'Ch ${ch.ncertNumber} · ${ch.subject.shortLabel}',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+                overflow: TextOverflow.ellipsis,
               ),
               actions: [
                 IconButton(
                   tooltip: 'Search in chapter',
+                  visualDensity: VisualDensity.compact,
                   onPressed: () => setState(() => _showSearch = !_showSearch),
                   icon: Icon(
                     _showSearch ? Icons.close_rounded : Icons.search_rounded,
+                    size: 21,
                   ),
                 ),
                 IconButton(
                   tooltip: 'Copy / share page',
+                  visualDensity: VisualDensity.compact,
                   onPressed: _copyCurrentPage,
-                  icon: const Icon(Icons.share_outlined, size: 20),
+                  icon: const Icon(Icons.share_outlined, size: 19),
                 ),
                 IconButton(
                   tooltip: 'Fullscreen',
+                  visualDensity: VisualDensity.compact,
                   onPressed: () => setState(() => _fullscreen = true),
-                  icon: const Icon(Icons.fullscreen_rounded),
+                  icon: const Icon(Icons.fullscreen_rounded, size: 21),
                 ),
                 IconButton(
                   tooltip: 'Bookmark this page',
+                  visualDensity: VisualDensity.compact,
                   onPressed: () {
                     widget.appState.toggleHandwrittenBookmark(pageKey);
                     setState(() {});
@@ -425,6 +607,7 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                         ? Icons.bookmark_rounded
                         : Icons.bookmark_border_rounded,
                     color: isPageSaved ? ch.subject.color : null,
+                    size: 21,
                   ),
                 ),
               ],
@@ -502,13 +685,12 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                           child: ListView(
                             padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
                             children: [
-                              // Top notebook header strip with double coral rule (no side margins)
                               Column(
                                 children: [
                                   Row(
                                     children: [
                                       Text(
-                                        '${ch.subject.label.toUpperCase()} · CH ${ch.ncertNumber} · NCERT',
+                                        '${ch.subject.label.toUpperCase()} · CHAPTER ${ch.ncertNumber.toString().padLeft(2, '0')}',
                                         style: const TextStyle(
                                           fontFamily: NotebookPaperTokens
                                               .handwritingFamily,
@@ -559,7 +741,6 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
                     },
                   ),
                 ),
-                // Tactile pill Prev / Next bar
                 if (!_fullscreen)
                   Container(
                     padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
@@ -712,10 +893,10 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
     return [
       _MarkerHeading(ch.title, NotebookPaperTokens.highlightYellow),
       const SizedBox(height: 14),
-      _SectionMarker(
+      const _SectionMarker(
         label: '★ Quick Revision Summary',
         bg: NotebookPaperTokens.highlightGreen,
-        fg: const Color(0xFF14532D),
+        fg: Color(0xFF14532D),
       ),
       const SizedBox(height: 8),
       ...ch.onePageSummary.map((line) => _RuledBullet(line)),
@@ -789,8 +970,8 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
           bg: NotebookPaperTokens.highlightPink.withValues(alpha: 0.72),
           borderColor: const Color(0xFF831843),
           children: t.examPoints
-              .map((e) => _HandwrittenBoxLine('★ $e',
-                  color: const Color(0xFF831843)))
+              .map((e) =>
+                  _HandwrittenBoxLine('★ $e', color: const Color(0xFF831843)))
               .toList(),
         ),
       ],
@@ -801,8 +982,8 @@ class _NotebookReaderScreenState extends State<_NotebookReaderScreen> {
           bg: NotebookPaperTokens.highlightOrange.withValues(alpha: 0.75),
           borderColor: const Color(0xFFC2410C),
           children: t.commonMistakes
-              .map((m) => _HandwrittenBoxLine('⚠ $m',
-                  color: const Color(0xFF7C2D12)))
+              .map((m) =>
+                  _HandwrittenBoxLine('⚠ $m', color: const Color(0xFF7C2D12)))
               .toList(),
         ),
       ],
@@ -977,24 +1158,6 @@ class _HandwrittenBoxLine extends StatelessWidget {
       ),
     );
   }
-}
-
-class _MiniRuledPainter extends CustomPainter {
-  final Color accent;
-  const _MiniRuledPainter({required this.accent});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint()
-      ..color = accent.withValues(alpha: 0.22)
-      ..strokeWidth = 0.9;
-    for (double y = 12; y < size.height; y += 10) {
-      canvas.drawLine(Offset(6, y), Offset(size.width - 6, y), p);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _ZoomablePage extends StatefulWidget {

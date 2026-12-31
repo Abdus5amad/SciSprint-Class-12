@@ -366,7 +366,7 @@ class ScientificTermHighlighter {
     final sorted = _styleByLower.keys.toList()
       ..sort((a, b) => b.length.compareTo(a.length));
     final joined = sorted.map((term) {
-      final escaped = RegExp.escape(term);
+      final escaped = RegExp.escape(term).replaceAll("'", "['\u2019]");
       return r'\b' + escaped + r'\b';
     }).join('|');
     return RegExp('($joined)', caseSensitive: false);
@@ -390,7 +390,8 @@ class ScientificTermHighlighter {
         spans.add(TextSpan(text: text.substring(cursor, match.start)));
       }
       final matched = match.group(0)!;
-      final highlight = _styleByLower[matched.toLowerCase()];
+      final key = matched.toLowerCase().replaceAll('\u2019', "'");
+      final highlight = _styleByLower[key];
       spans.add(
         TextSpan(
           text: matched,

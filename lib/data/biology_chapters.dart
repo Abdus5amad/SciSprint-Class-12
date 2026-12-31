@@ -1,19 +1,26 @@
 import '../models/bio_models.dart';
 import 'c12_biology_chapters.dart';
+import 'c12_biology_extra.dart';
 import 'c12_chemistry_chapters.dart';
+import 'c12_chemistry_extra.dart';
 import 'c12_physics_chapters.dart';
+import 'c12_physics_extra.dart';
 
-/// Central validated Class 12 CBSE / NCERT PCB curriculum catalogue.
+/// Central validated Class 12 CBSE / NCERT rationalised PCB curriculum catalogue.
+/// Biology: 13 chapters · Chemistry: 10 chapters · Physics: 14 chapters.
 final List<BioChapter> allBiologyChapters = List.unmodifiable(
-  class12BiologyChapters,
+  [...class12BiologyChapters, ...class12BiologyExtraChapters]
+    ..sort((a, b) => a.ncertNumber.compareTo(b.ncertNumber)),
 );
 
 final List<BioChapter> allChemistryChapters = List.unmodifiable(
-  class12ChemistryChapters,
+  [...class12ChemistryChapters, ...class12ChemistryExtraChapters]
+    ..sort((a, b) => a.ncertNumber.compareTo(b.ncertNumber)),
 );
 
 final List<BioChapter> allPhysicsChapters = List.unmodifiable(
-  class12PhysicsChapters,
+  [...class12PhysicsChapters, ...class12PhysicsExtraChapters]
+    ..sort((a, b) => a.ncertNumber.compareTo(b.ncertNumber)),
 );
 
 final List<BioChapter> allPcbChapters = List.unmodifiable([
