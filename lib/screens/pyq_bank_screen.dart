@@ -138,11 +138,12 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
         _filterDirty = true;
       });
       if (_scrollCtrl.hasClients) _scrollCtrl.jumpTo(0);
-    } catch (_) {
+    } catch (e) {
       if (!mounted || subject != _subject) return;
       setState(() {
+        _items = const [];
         _loading = false;
-        _loadError = 'Could not load ${subject.label} question bank.';
+        _loadError = 'Could not load ${subject.label} question bank.\n$e';
       });
     }
   }
@@ -164,6 +165,7 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
     if (next == _subject) return;
     setState(() {
       _subject = next;
+      _items = const [];
       _resetFilters(nextChapter: null);
     });
     _load(next);

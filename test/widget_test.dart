@@ -4,9 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:biosprint/data/biology_chapters.dart';
 import 'package:biosprint/data/exam_booster_data.dart';
 import 'package:biosprint/data/exam_tools_data.dart';
+import 'package:biosprint/data/pyq_board_repository.dart';
 import 'package:biosprint/models/bio_models.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('Class 12 PCB catalogue contains zero Class 10 leakage', () {
     final c10Ids = {'ch05', 'ch06', 'ch07', 'ch08', 'ch13'};
     for (final ch in allPcbChapters) {
@@ -152,6 +155,25 @@ void main() {
 
       expect(seenChapters, expectedChapters,
           reason: '${subj.label} PYQ bank must cover all ${expectedChapters.length} chapters');
+    }
+  });
+
+  test('PyqBoardRepository loads all 3 subjects (1,500 Qs) and indexes all 37 chapters at runtime', () async {
+    for (final subj in BioSubject.values) {
+      final items = await PyqBoardRepository.instance.loadForSubject(subj);
+      expect(items.length, 500, reason: '${subj.label} must load 500 items');
+
+      var sum = 0;
+      for (final ch in chaptersForSubject(subj)) {
+        final chapItems = PyqBoardRepository.instance.getChapterItems(subj, ch.id);
+        final topics = PyqBoardRepository.instance.getTopicsForChapter(subj, ch.id);
+        expect(chapItems.isNotEmpty, true,
+            reason: '${subj.label} ${ch.id} returned 0 items');
+        expect(topics.isNotEmpty, true,
+            reason: '${subj.label} ${ch.id} returned 0 topics');
+        sum += chapItems.length;
+      }
+      expect(sum, 500, reason: '${subj.label} chapter index sum must equal 500');
     }
   });
 }

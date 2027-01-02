@@ -99,7 +99,11 @@ class PyqBoardRepository {
 
   Future<List<PyqBoardItem>> loadForSubject(BioSubject subject) async {
     final existing = _cache[subject];
-    if (existing != null) return existing;
+    if (existing != null &&
+        _byChapter.containsKey(subject) &&
+        _topicsByChapter.containsKey(subject)) {
+      return existing;
+    }
 
     final raw = await rootBundle.loadString(_assetFor(subject));
     final list = await compute(_decodePyqJson, raw);
@@ -151,21 +155,28 @@ class PyqBoardRepository {
         boardTip: _boardTipFor(subject, diffCode),
       );
       items.add(item);
-      (chapMap[chapId] ??= []).add(item);
+      (chapMap[chapId] ??= <PyqBoardItem>[]).add(item);
       if (topic.isNotEmpty) {
         (topicSetMap[chapId] ??= <String>{}).add(topic);
       }
     }
 
-    _cache[subject] = List.unmodifiable(items);
-    _byChapter[subject] = Map.unmodifiable({
-      for (final e in chapMap.entries) e.key: List.unmodifiable(e.value),
+    final builtItems = List<PyqBoardItem>.unmodifiable(items);
+    final builtByChapter = Map<String, List<PyqBoardItem>>.unmodifiable({
+      for (final e in chapMap.entries)
+        e.key: List<PyqBoardItem>.unmodifiable(e.value),
     });
-    _topicsByChapter[subject] = Map.unmodifiable({
+    final builtTopicsByChapter = Map<String, List<String>>.unmodifiable({
       for (final e in topicSetMap.entries)
-        e.key: List.unmodifiable(e.value.toList()..sort()),
+        e.key: List<String>.unmodifiable(e.value.toList()..sort()),
     });
-    return _cache[subject]!;
+
+    // Commit indexes atomically before populating _cache so a subject is never
+    // cached with missing chapter/topic maps.
+    _byChapter[subject] = builtByChapter;
+    _topicsByChapter[subject] = builtTopicsByChapter;
+    _cache[subject] = builtItems;
+    return builtItems;
   }
 
   /// O(1) lookup for questions belonging to [chapterId] once [subject] is loaded.
