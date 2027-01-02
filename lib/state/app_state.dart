@@ -29,6 +29,8 @@ class AppState extends ChangeNotifier {
   static const _kCompletedMockIds = 'completed_mock_ids';
   static const _kDailyQDate = 'daily_q_date';
   static const _kDailyQChoice = 'daily_q_choice';
+  static const _kPyqAttempts = 'pyq_attempts_map';
+  static const _kPyqExamHistory = 'pyq_exam_history';
 
   SharedPreferences? _prefs;
   bool _loaded = false;
@@ -51,8 +53,10 @@ class AppState extends ChangeNotifier {
   final Set<String> mistakeQuestionIds = {};
   final Set<String> completedMockTestIds = {};
   final Map<String, FlashcardProgress> flashcardProgress = {};
+  final Map<String, int> pyqAttempts = {};
   final List<TestResult> testResults = [];
   final List<TestResult> omrResults = [];
+  final List<TestResult> pyqExamResults = [];
 
   int totalAttempted = 0;
   int totalCorrect = 0;
@@ -158,6 +162,30 @@ class AppState extends ChangeNotifier {
         for (final item in decoded) {
           if (item is Map<String, dynamic>) {
             omrResults.add(TestResult.fromJson(item));
+          }
+        }
+      } catch (_) {}
+    }
+
+    pyqAttempts.clear();
+    final rawPyqAttempts = p.getString(_kPyqAttempts);
+    if (rawPyqAttempts != null && rawPyqAttempts.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(rawPyqAttempts) as Map<String, dynamic>;
+        decoded.forEach((k, v) {
+          if (v is int) pyqAttempts[k] = v;
+        });
+      } catch (_) {}
+    }
+
+    pyqExamResults.clear();
+    final rawPyqExams = p.getString(_kPyqExamHistory);
+    if (rawPyqExams != null && rawPyqExams.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(rawPyqExams) as List<dynamic>;
+        for (final item in decoded) {
+          if (item is Map<String, dynamic>) {
+            pyqExamResults.add(TestResult.fromJson(item));
           }
         }
       } catch (_) {}
@@ -439,6 +467,55 @@ class AppState extends ChangeNotifier {
     );
   }
 
+  void recordPyqAnswer({
+    required String questionId,
+    required int selectedIndex,
+    required bool isCorrect,
+  }) {
+    final alreadyAttempted = pyqAttempts.containsKey(questionId);
+    pyqAttempts[questionId] = selectedIndex;
+    _prefs?.setString(_kPyqAttempts, jsonEncode(pyqAttempts));
+    if (!alreadyAttempted) {
+      totalAttempted += 1;
+      if (isCorrect) {
+        totalCorrect += 1;
+        mistakeQuestionIds.remove(questionId);
+      } else {
+        mistakeQuestionIds.add(questionId);
+      }
+      _prefs?.setInt(_kAttemptedCount, totalAttempted);
+      _prefs?.setInt(_kCorrectCount, totalCorrect);
+      _prefs?.setStringList(_kMistakeQuestions, mistakeQuestionIds.toList());
+    } else if (isCorrect) {
+      mistakeQuestionIds.remove(questionId);
+      _prefs?.setStringList(_kMistakeQuestions, mistakeQuestionIds.toList());
+    }
+    notifyListeners();
+  }
+
+  void resetPyqForIds(Iterable<String> ids) {
+    var changed = false;
+    for (final id in ids) {
+      if (pyqAttempts.remove(id) != null) changed = true;
+    }
+    if (!changed) return;
+    _prefs?.setString(_kPyqAttempts, jsonEncode(pyqAttempts));
+    notifyListeners();
+  }
+
+  void savePyqExamResult(TestResult result) {
+    pyqExamResults.insert(0, result);
+    if (pyqExamResults.length > 50) {
+      pyqExamResults.removeRange(50, pyqExamResults.length);
+    }
+    final mins = (result.secondsTaken / 60).ceil().clamp(1, 60);
+    addStudyMinutes(mins);
+    final encoded =
+        jsonEncode(pyqExamResults.map((r) => r.toJson()).toList());
+    _prefs?.setString(_kPyqExamHistory, encoded);
+    notifyListeners();
+  }
+
   Future<void> resetAllProgress() async {
     completedTopicIds.clear();
     recentTopicIds.clear();
@@ -449,8 +526,10 @@ class AppState extends ChangeNotifier {
     mistakeQuestionIds.clear();
     completedMockTestIds.clear();
     flashcardProgress.clear();
+    pyqAttempts.clear();
     testResults.clear();
     omrResults.clear();
+    pyqExamResults.clear();
     totalAttempted = 0;
     totalCorrect = 0;
     streakDays = 1;
@@ -463,6 +542,8 @@ class AppState extends ChangeNotifier {
       _kCompletedTopics,
       _kRecentTopics,
       _kOmrResults,
+      _kPyqAttempts,
+      _kPyqExamHistory,
       _kHandwrittenBookmarks,
       _kBookmarkedTopics,
       _kSavedCards,

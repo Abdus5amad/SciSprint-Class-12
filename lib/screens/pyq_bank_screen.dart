@@ -1,19 +1,34 @@
 import 'package:material_ui/material_ui.dart';
+import '../data/biology_chapters.dart';
 import '../data/pyq_board_repository.dart';
 import '../models/bio_models.dart';
+import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/pyq_question_card.dart';
 import '../widgets/subject_selector.dart';
 import '../widgets/tactile_components.dart';
+import 'omr_exam_screen.dart';
+import 'pyq_exam_screen.dart';
 
-/// Upgraded **PYQ & Board Practice Bank** (600 unique offline Class 12 PCB
-/// questions: 200 Biology + 200 Chemistry + 200 Physics) with interactive
-/// A/B/C/D practice, instant feedback, bookmarks, and structured explanation UI.
+/// Phase 2 **PYQ & Board Practice** screen (600 unique offline Class 12 PCB
+/// questions: 200 Biology + 200 Chemistry + 200 Physics).
+///
+/// Features:
+/// - Unified `Biology | Chemistry | Physics` selector (green / cyan / purple)
+/// - Live persisted subject dashboard (`BANK | TRIED | CORRECT | ACCURACY`)
+/// - Chapter-wise navigation across all 37 applicable NCERT Class 12 chapters
+/// - Single search bar & single filter strip (`All / Easy / Medium / Hard / Saved`)
+/// - Paginated `ListView.builder` (25 cards per page) for smooth 60/120Hz scrolling
+/// - Practice Mode (instant feedback + explanations) & timed Board Exam Mode
+/// - Direct shortcut to `OmrHubScreen`
 class PyqBankScreen extends StatefulWidget {
   final BioSubject initialSubject;
+  final AppState? appState;
 
   const PyqBankScreen({
     super.key,
     this.initialSubject = BioSubject.biology,
+    this.appState,
   });
 
   @override
@@ -21,45 +36,84 @@ class PyqBankScreen extends StatefulWidget {
 }
 
 class _PyqBankScreenState extends State<PyqBankScreen> {
+  static const int _pageSize = 25;
+
   final TextEditingController _searchCtrl = TextEditingController();
   final ScrollController _scrollCtrl = ScrollController();
 
   late BioSubject _subject;
   List<PyqBoardItem> _items = const [];
   bool _loading = true;
+  String? _loadError;
+
+  // Navigation: null = chapter hub, '__all__' = all 200 Qs, else chapterId
+  String? _selectedChapterId;
+
+  // Single filter state
   String _query = '';
   String _difficulty = 'All';
   bool _savedOnly = false;
+  int _visibleLimit = _pageSize;
 
-  // Per-session interactive state
-  final Map<String, int> _selected = {};
+  // Explanation toggle state (session UI) & fallback local state if appState==null
   final Set<String> _revealed = {};
-  final Set<String> _bookmarked = {};
+  final Map<String, int> _localAttempts = {};
+  final Set<String> _localBookmarks = {};
 
   @override
   void initState() {
     super.initState();
     _subject = widget.initialSubject;
+    _scrollCtrl.addListener(_onScroll);
+    widget.appState?.addListener(_onStateChanged);
     _load(_subject);
   }
 
   @override
   void dispose() {
+    widget.appState?.removeListener(_onStateChanged);
+    _scrollCtrl.removeListener(_onScroll);
     _searchCtrl.dispose();
     _scrollCtrl.dispose();
     super.dispose();
   }
 
+  void _onStateChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _onScroll() {
+    if (_selectedChapterId == null || !_scrollCtrl.hasClients) return;
+    final pos = _scrollCtrl.position;
+    if (pos.pixels >= pos.maxScrollExtent - 380) {
+      final total = _filteredItems().length;
+      if (_visibleLimit < total) {
+        setState(() {
+          _visibleLimit = (_visibleLimit + _pageSize).clamp(0, total);
+        });
+      }
+    }
+  }
+
   Future<void> _load(BioSubject subject) async {
-    setState(() => _loading = true);
-    final loaded = await PyqBoardRepository.instance.loadForSubject(subject);
-    if (!mounted || subject != _subject) return;
     setState(() {
-      _items = loaded;
-      _loading = false;
+      _loading = true;
+      _loadError = null;
     });
-    if (_scrollCtrl.hasClients) {
-      _scrollCtrl.jumpTo(0);
+    try {
+      final loaded = await PyqBoardRepository.instance.loadForSubject(subject);
+      if (!mounted || subject != _subject) return;
+      setState(() {
+        _items = loaded;
+        _loading = false;
+      });
+      if (_scrollCtrl.hasClients) _scrollCtrl.jumpTo(0);
+    } catch (e) {
+      if (!mounted || subject != _subject) return;
+      setState(() {
+        _loading = false;
+        _loadError = 'Could not load ${subject.label} question bank.';
+      });
     }
   }
 
@@ -67,62 +121,175 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
     if (next == _subject) return;
     setState(() {
       _subject = next;
+      _selectedChapterId = null;
       _query = '';
       _difficulty = 'All';
       _savedOnly = false;
+      _visibleLimit = _pageSize;
       _searchCtrl.clear();
     });
     _load(next);
   }
 
-  Color _diffColor(String d) => switch (d) {
-        'Easy' => BioColors.primary,
-        'Hard' => BioColors.error,
-        _ => BioColors.warning,
-      };
+  void _openChapter(String chapterKey) {
+    setState(() {
+      _selectedChapterId = chapterKey;
+      _query = '';
+      _difficulty = 'All';
+      _savedOnly = false;
+      _visibleLimit = _pageSize;
+      _searchCtrl.clear();
+    });
+    if (_scrollCtrl.hasClients) _scrollCtrl.jumpTo(0);
+  }
+
+  void _backToChapters() {
+    setState(() {
+      _selectedChapterId = null;
+      _query = '';
+      _difficulty = 'All';
+      _savedOnly = false;
+      _searchCtrl.clear();
+    });
+    if (_scrollCtrl.hasClients) _scrollCtrl.jumpTo(0);
+  }
+
+  int? _pickedFor(String qid) {
+    final s = widget.appState;
+    return s != null ? s.pyqAttempts[qid] : _localAttempts[qid];
+  }
+
+  bool _isBookmarked(String qid) {
+    final s = widget.appState;
+    return s != null
+        ? s.savedQuestionIds.contains(qid)
+        : _localBookmarks.contains(qid);
+  }
+
+  void _toggleBookmark(String qid) {
+    final s = widget.appState;
+    if (s != null) {
+      s.toggleQuestionBookmark(qid);
+    } else {
+      setState(() {
+        if (!_localBookmarks.add(qid)) _localBookmarks.remove(qid);
+      });
+    }
+  }
+
+  void _selectOption(PyqBoardItem item, int optionIndex) {
+    final isCorrect = optionIndex == item.correctIndex;
+    final s = widget.appState;
+    if (s != null) {
+      s.recordPyqAnswer(
+        questionId: item.id,
+        selectedIndex: optionIndex,
+        isCorrect: isCorrect,
+      );
+      _revealed.add(item.id);
+    } else {
+      setState(() {
+        _localAttempts[item.id] = optionIndex;
+        _revealed.add(item.id);
+      });
+    }
+  }
+
+  void _resetCurrentScope() {
+    final targetIds = _selectedChapterId == null || _selectedChapterId == '__all__'
+        ? _items.map((e) => e.id).toList()
+        : _items
+            .where((e) => e.chapterId == _selectedChapterId)
+            .map((e) => e.id)
+            .toList();
+    final s = widget.appState;
+    if (s != null) {
+      s.resetPyqForIds(targetIds);
+    } else {
+      for (final id in targetIds) {
+        _localAttempts.remove(id);
+      }
+    }
+    setState(() {
+      for (final id in targetIds) {
+        _revealed.remove(id);
+      }
+    });
+  }
+
+  List<PyqBoardItem> _scopeItems() {
+    final chap = _selectedChapterId;
+    if (chap == null || chap == '__all__') return _items;
+    return _items.where((it) => it.chapterId == chap).toList(growable: false);
+  }
+
+  List<PyqBoardItem> _filteredItems() {
+    final scope = _scopeItems();
+    final q = _query.trim().toLowerCase();
+    return scope.where((it) {
+      if (_difficulty != 'All' && it.difficulty != _difficulty) return false;
+      if (_savedOnly && !_isBookmarked(it.id)) return false;
+      if (q.isNotEmpty) {
+        return it.question.toLowerCase().contains(q) ||
+            it.topic.toLowerCase().contains(q) ||
+            it.chapterLabel.toLowerCase().contains(q);
+      }
+      return true;
+    }).toList(growable: false);
+  }
+
+  void _launchBoardExam({required List<PyqBoardItem> pool, required String title}) {
+    if (pool.isEmpty) return;
+    final examQs = pool.length > 25 ? pool.take(25).toList() : List<PyqBoardItem>.from(pool);
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PyqExamScreen(
+          subject: _subject,
+          title: title,
+          questions: examQs,
+          appState: widget.appState,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final accent = _subject.color;
 
-    final q = _query.trim().toLowerCase();
-    final filtered = _items.where((it) {
-      if (_difficulty != 'All' && it.difficulty != _difficulty) return false;
-      if (_savedOnly && !_bookmarked.contains(it.id)) return false;
-      if (q.isNotEmpty) {
-        return it.question.toLowerCase().contains(q) ||
-            it.chapterLabel.toLowerCase().contains(q) ||
-            it.explanation.toLowerCase().contains(q);
-      }
-      return true;
-    }).toList(growable: false);
-
-    // Live subject stats
+    // Live subject-wide stats from persisted state
     final subjAttempted =
-        _items.where((it) => _selected.containsKey(it.id)).length;
+        _items.where((it) => _pickedFor(it.id) != null).length;
     final subjCorrect = _items
-        .where((it) =>
-            _selected.containsKey(it.id) &&
-            _selected[it.id] == it.correctIndex)
+        .where((it) => _pickedFor(it.id) == it.correctIndex)
         .length;
     final accPct =
         subjAttempted == 0 ? 0 : ((subjCorrect / subjAttempted) * 100).round();
+    final savedCount = _items.where((it) => _isBookmarked(it.id)).length;
+
+    final inChapterHub = _selectedChapterId == null;
+    final filtered = inChapterHub ? const <PyqBoardItem>[] : _filteredItems();
+    final shownCount =
+        filtered.length < _visibleLimit ? filtered.length : _visibleLimit;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('PYQ & Board Practice'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: () {
+            if (!inChapterHub) {
+              _backToChapters();
+            } else {
+              Navigator.of(context).maybePop();
+            }
+          },
+        ),
         actions: [
           if (subjAttempted > 0)
             TextButton.icon(
-              onPressed: () {
-                setState(() {
-                  for (final it in _items) {
-                    _selected.remove(it.id);
-                    _revealed.remove(it.id);
-                  }
-                });
-              },
+              onPressed: _resetCurrentScope,
               icon: const Icon(Icons.refresh_rounded, size: 17),
               label: const Text('Reset'),
             ),
@@ -139,7 +306,7 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                   onChanged: _onSubjectChanged,
                 ),
                 const SizedBox(height: 10),
-                // Live Score & Progress Banner
+                // Live Subject Dashboard Banner
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
@@ -147,9 +314,7 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                     gradient: LinearGradient(
                       colors: [
                         accent.withValues(alpha: isDark ? 0.22 : 0.14),
-                        isDark
-                            ? BioColors.surfaceDark
-                            : BioColors.surfaceLight,
+                        isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -168,7 +333,8 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                       _StatPill(
                         label: 'TRIED',
                         value: '$subjAttempted',
-                        color: isDark ? Colors.white : BioColors.textPrimaryLight,
+                        color:
+                            isDark ? Colors.white : BioColors.textPrimaryLight,
                       ),
                       _divider(),
                       _StatPill(
@@ -185,529 +351,589 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: _searchCtrl,
-                  onChanged: (v) => setState(() => _query = v),
-                  decoration: InputDecoration(
-                    hintText: 'Search ${_subject.label} questions or chapters...',
-                    prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                    suffixIcon: _query.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18),
-                            onPressed: () {
-                              _searchCtrl.clear();
-                              setState(() => _query = '');
-                            },
-                          )
-                        : null,
-                    isDense: true,
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                SizedBox(
-                  height: 36,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: [
-                      for (final d in ['All', 'Easy', 'Medium', 'Hard'])
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: ChoiceChip(
-                            label: Text(d,
-                                style: const TextStyle(fontSize: 11.5)),
-                            selected: _difficulty == d,
-                            showCheckmark: false,
-                            visualDensity: VisualDensity.compact,
-                            onSelected: (_) => setState(() => _difficulty = d),
-                          ),
-                        ),
-                      FilterChip(
-                        avatar: Icon(
-                          _savedOnly
-                              ? Icons.bookmark_rounded
-                              : Icons.bookmark_border_rounded,
-                          size: 15,
-                          color: _savedOnly ? accent : null,
-                        ),
-                        label: Text(
-                          'Saved (${_bookmarked.length})',
-                          style: const TextStyle(fontSize: 11.5),
-                        ),
-                        selected: _savedOnly,
-                        showCheckmark: false,
-                        visualDensity: VisualDensity.compact,
-                        onSelected: (v) => setState(() => _savedOnly = v),
-                      ),
-                    ],
-                  ),
-                ),
               ],
             ),
           ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Row(
-              children: [
-                Text(
-                  '${filtered.length} questions shown',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: isDark
-                        ? BioColors.textSecondaryDark
-                        : BioColors.textSecondaryLight,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  'NCERT Class 12 · Verified Offline',
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    color: accent,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 10),
           Expanded(
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
-                : filtered.isEmpty
+                ? Center(child: CircularProgressIndicator(color: accent))
+                : _loadError != null
                     ? Center(
-                        child: Text(
-                          _savedOnly
-                              ? 'No bookmarked questions yet.'
-                              : 'No matching questions found.',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      )
-                    : ListView.builder(
-                        controller: _scrollCtrl,
-                        padding: const EdgeInsets.fromLTRB(14, 4, 14, 28),
-                        itemCount: filtered.length,
-                        itemBuilder: (context, idx) {
-                          final item = filtered[idx];
-                          final picked = _selected[item.id];
-                          final isRevealed =
-                              _revealed.contains(item.id) || picked != null;
-                          final isSaved = _bookmarked.contains(item.id);
-                          final dc = _diffColor(item.difficulty);
-
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? BioColors.surfaceDark
-                                  : BioColors.surfaceLight,
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: picked == null
-                                    ? (isDark
-                                        ? BioColors.borderDark
-                                        : BioColors.borderLight)
-                                    : (picked == item.correctIndex
-                                        ? BioColors.primary
-                                            .withValues(alpha: 0.65)
-                                        : BioColors.error
-                                            .withValues(alpha: 0.65)),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              _loadError!,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Top meta badges row
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 8, vertical: 3),
-                                      decoration: BoxDecoration(
-                                        color: accent.withValues(alpha: 0.16),
-                                        borderRadius: BorderRadius.circular(7),
-                                      ),
-                                      child: Text(
-                                        'Q${(idx + 1).toString().padLeft(2, '0')}',
-                                        style: TextStyle(
-                                          fontSize: 10.5,
-                                          fontWeight: FontWeight.w900,
-                                          color: accent,
-                                          fontFeatures: const [
-                                            FontFeature.tabularFigures()
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 7, vertical: 3),
-                                      decoration: BoxDecoration(
-                                        color: dc.withValues(alpha: 0.15),
-                                        borderRadius: BorderRadius.circular(7),
-                                      ),
-                                      child: Text(
-                                        item.difficulty,
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w800,
-                                          color: dc,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Expanded(
-                                      child: Text(
-                                        item.sourceLabel,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w700,
-                                          color: isDark
-                                              ? BioColors.textSecondaryDark
-                                              : BioColors.textSecondaryLight,
-                                        ),
-                                      ),
-                                    ),
-                                    IconButton(
-                                      visualDensity: VisualDensity.compact,
-                                      padding: EdgeInsets.zero,
-                                      constraints: const BoxConstraints(),
-                                      tooltip: 'Save question',
-                                      onPressed: () {
-                                        setState(() {
-                                          if (isSaved) {
-                                            _bookmarked.remove(item.id);
-                                          } else {
-                                            _bookmarked.add(item.id);
-                                          }
-                                        });
-                                      },
-                                      icon: Icon(
-                                        isSaved
-                                            ? Icons.bookmark_rounded
-                                            : Icons.bookmark_border_rounded,
-                                        color: isSaved ? accent : null,
-                                        size: 20,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  item.chapterLabel,
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    color: accent,
-                                  ),
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  item.question,
-                                  style: const TextStyle(
-                                    fontSize: 14.5,
-                                    fontWeight: FontWeight.w700,
-                                    height: 1.38,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                // 4 Interactive Options
-                                ...List.generate(item.options.length, (oi) {
-                                  final letter =
-                                      String.fromCharCode(65 + oi); // A,B,C,D
-                                  final isCorrect = oi == item.correctIndex;
-                                  final isPicked = picked == oi;
-
-                                  Color bg = isDark
-                                      ? BioColors.surfaceElevatedDark
-                                      : const Color(0xFFF3F4F6);
-                                  Color borderCol = Colors.transparent;
-                                  Color labelCol = isDark
-                                      ? Colors.white
-                                      : BioColors.textPrimaryLight;
-
-                                  if (isRevealed && isCorrect) {
-                                    bg = BioColors.primary
-                                        .withValues(alpha: 0.16);
-                                    borderCol = BioColors.primary;
-                                    labelCol = BioColors.primary;
-                                  } else if (isPicked && !isCorrect) {
-                                    bg =
-                                        BioColors.error.withValues(alpha: 0.16);
-                                    borderCol = BioColors.error;
-                                    labelCol = BioColors.error;
-                                  }
-
-                                  return Padding(
-                                    padding: const EdgeInsets.only(bottom: 7),
-                                    child: TactileScale(
-                                      onTap: () {
-                                        setState(() {
-                                          _selected[item.id] = oi;
-                                          _revealed.add(item.id);
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 11, vertical: 10),
-                                        decoration: BoxDecoration(
-                                          color: bg,
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          border: Border.all(
-                                            color: borderCol ==
-                                                    Colors.transparent
-                                                ? (isDark
-                                                    ? BioColors.borderDark
-                                                    : BioColors.borderLight)
-                                                : borderCol,
-                                            width: borderCol ==
-                                                    Colors.transparent
-                                                ? 0.9
-                                                : 1.4,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Container(
-                                              width: 24,
-                                              height: 24,
-                                              alignment: Alignment.center,
-                                              decoration: BoxDecoration(
-                                                color: (isRevealed && isCorrect)
-                                                    ? BioColors.primary
-                                                    : (isPicked && !isCorrect)
-                                                        ? BioColors.error
-                                                        : accent.withValues(
-                                                            alpha: 0.14),
-                                                shape: BoxShape.circle,
-                                              ),
-                                              child: Text(
-                                                letter,
-                                                style: TextStyle(
-                                                  fontSize: 11.5,
-                                                  fontWeight: FontWeight.w900,
-                                                  color: (isRevealed &&
-                                                              isCorrect) ||
-                                                          (isPicked &&
-                                                              !isCorrect)
-                                                      ? Colors.black
-                                                      : accent,
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(width: 10),
-                                            Expanded(
-                                              child: Text(
-                                                item.options[oi],
-                                                style: TextStyle(
-                                                  fontSize: 13.2,
-                                                  fontWeight: (isRevealed &&
-                                                              isCorrect) ||
-                                                          isPicked
-                                                      ? FontWeight.w700
-                                                      : FontWeight.w500,
-                                                  color: labelCol,
-                                                ),
-                                              ),
-                                            ),
-                                            if (isRevealed && isCorrect)
-                                              const Icon(
-                                                Icons.check_circle_rounded,
-                                                color: BioColors.primary,
-                                                size: 18,
-                                              )
-                                            else if (isPicked && !isCorrect)
-                                              const Icon(
-                                                Icons.cancel_rounded,
-                                                color: BioColors.error,
-                                                size: 18,
-                                              ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                }),
-                                // Toggle Explanation Button
-                                Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: TextButton.icon(
-                                    style: TextButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 6, vertical: 2),
-                                      visualDensity: VisualDensity.compact,
-                                      foregroundColor: accent,
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        if (_revealed.contains(item.id)) {
-                                          _revealed.remove(item.id);
-                                        } else {
-                                          _revealed.add(item.id);
-                                        }
-                                      });
-                                    },
-                                    icon: Icon(
-                                      isRevealed
-                                          ? Icons.keyboard_arrow_up_rounded
-                                          : Icons.lightbulb_outline_rounded,
-                                      size: 18,
-                                    ),
-                                    label: Text(
-                                      isRevealed
-                                          ? 'Hide Explanation'
-                                          : 'Show Explanation',
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                // Upgraded Structured Explanation Panel
-                                AnimatedSize(
-                                  duration: const Duration(milliseconds: 220),
-                                  curve: Curves.easeOut,
-                                  child: isRevealed
-                                      ? Container(
-                                          margin: const EdgeInsets.only(top: 6),
-                                          padding: const EdgeInsets.all(12),
-                                          decoration: BoxDecoration(
-                                            color: isDark
-                                                ? const Color(0xFF101915)
-                                                : const Color(0xFFECFDF5),
-                                            borderRadius:
-                                                BorderRadius.circular(14),
-                                            border: Border(
-                                              left: const BorderSide(
-                                                color: BioColors.primary,
-                                                width: 4,
-                                              ),
-                                              top: BorderSide(
-                                                color: BioColors.primary
-                                                    .withValues(alpha: 0.25),
-                                              ),
-                                              right: BorderSide(
-                                                color: BioColors.primary
-                                                    .withValues(alpha: 0.25),
-                                              ),
-                                              bottom: BorderSide(
-                                                color: BioColors.primary
-                                                    .withValues(alpha: 0.25),
-                                              ),
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  const Icon(
-                                                    Icons.verified_rounded,
-                                                    color: BioColors.primary,
-                                                    size: 16,
-                                                  ),
-                                                  const SizedBox(width: 6),
-                                                  Expanded(
-                                                    child: Text(
-                                                      'Answer: ${String.fromCharCode(65 + item.correctIndex)} · ${item.correctOption}',
-                                                      style: const TextStyle(
-                                                        color:
-                                                            BioColors.primary,
-                                                        fontWeight:
-                                                            FontWeight.w800,
-                                                        fontSize: 12.5,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 6),
-                                              const Text(
-                                                'EXPLANATION',
-                                                style: TextStyle(
-                                                  fontSize: 10,
-                                                  fontWeight: FontWeight.w900,
-                                                  letterSpacing: 0.7,
-                                                  color: BioColors
-                                                      .textSecondaryDark,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 3),
-                                              Text(
-                                                item.explanation,
-                                                style: TextStyle(
-                                                  fontSize: 13,
-                                                  height: 1.45,
-                                                  color: isDark
-                                                      ? Colors.white
-                                                      : BioColors
-                                                          .textPrimaryLight,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 8),
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 9,
-                                                        vertical: 6),
-                                                decoration: BoxDecoration(
-                                                  color: BioColors.warning
-                                                      .withValues(alpha: 0.14),
-                                                  borderRadius:
-                                                      BorderRadius.circular(8),
-                                                ),
-                                                child: Row(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    const Icon(
-                                                      Icons.tips_and_updates_rounded,
-                                                      color: BioColors.warning,
-                                                      size: 14,
-                                                    ),
-                                                    const SizedBox(width: 6),
-                                                    Expanded(
-                                                      child: Text(
-                                                        item.boardTip,
-                                                        style: const TextStyle(
-                                                          fontSize: 11.5,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color:
-                                                              BioColors.warning,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        )
-                                      : const SizedBox.shrink(),
-                                ),
-                              ],
+                            const SizedBox(height: 10),
+                            FilledButton(
+                              onPressed: () => _load(_subject),
+                              child: const Text('Retry'),
                             ),
-                          );
-                        },
-                      ),
+                          ],
+                        ),
+                      )
+                    : inChapterHub
+                        ? _buildChapterHub(context, accent, isDark, savedCount)
+                        : _buildQuestionList(
+                            context,
+                            accent,
+                            isDark,
+                            savedCount,
+                            filtered,
+                            shownCount,
+                          ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildChapterHub(
+    BuildContext context,
+    Color accent,
+    bool isDark,
+    int savedCount,
+  ) {
+    final chapters = chaptersForSubject(_subject);
+
+    return ListView.builder(
+      controller: _scrollCtrl,
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 28),
+      itemCount: chapters.length + 1,
+      itemBuilder: (ctx, idx) {
+        if (idx == 0) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Quick Action Row: Board Exam + All 200 + OMR
+              Row(
+                children: [
+                  Expanded(
+                    child: TactileScale(
+                      onTap: () => _launchBoardExam(
+                        pool: _items,
+                        title: '${_subject.label} Board Exam',
+                      ),
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: accent.withValues(alpha: 0.45),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(Icons.timer_outlined, color: accent, size: 20),
+                            const SizedBox(width: 8),
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Board Exam',
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Timed · No reveal',
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      color: BioColors.textSecondaryDark,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TactileScale(
+                      onTap: () => _openChapter('__all__'),
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? BioColors.surfaceDark
+                              : BioColors.surfaceLight,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: isDark
+                                ? BioColors.borderDark
+                                : BioColors.borderLight,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(Icons.list_alt_rounded,
+                                color: accent, size: 20),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'All ${_items.length} Qs',
+                                    style: const TextStyle(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  Text(
+                                    '$savedCount bookmarked',
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      color: BioColors.textSecondaryDark,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (widget.appState != null) ...[
+                const SizedBox(height: 8),
+                TactileScale(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => OmrHubScreen(appState: widget.appState!),
+                    ),
+                  ),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 13, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? BioColors.surfaceDark
+                          : BioColors.surfaceLight,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: isDark
+                            ? BioColors.borderDark
+                            : BioColors.borderLight,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.grid_on_rounded, color: accent, size: 18),
+                        const SizedBox(width: 10),
+                        const Expanded(
+                          child: Text(
+                            'OMR Bubble Sheet Practice',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right_rounded, size: 18),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Text(
+                    'CHAPTERS (${chapters.length})',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.7,
+                      color: BioColors.textSecondaryDark,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    'NCERT Class 12 · Offline',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                      color: accent,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+            ],
+          );
+        }
+
+        final ch = chapters[idx - 1];
+        final chItems = _items
+            .where((it) => it.chapterId == ch.id)
+            .toList(growable: false);
+        final total = chItems.length;
+        final attempted =
+            chItems.where((it) => _pickedFor(it.id) != null).length;
+        final correct =
+            chItems.where((it) => _pickedFor(it.id) == it.correctIndex).length;
+        final pct = total == 0 ? 0 : ((attempted / total) * 100).round();
+
+        return RepaintBoundary(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: TactileScale(
+              onTap: () => _openChapter(ch.id),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color:
+                      isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: attempted > 0
+                        ? accent.withValues(alpha: 0.45)
+                        : (isDark
+                            ? BioColors.borderDark
+                            : BioColors.borderLight),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(7),
+                          ),
+                          child: Text(
+                            'CH ${ch.ncertNumber.toString().padLeft(2, '0')}',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w900,
+                              color: accent,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures()
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            ch.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 13.8,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(Icons.chevron_right_rounded, size: 19),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Text(
+                          '$total Qs  ·  $attempted Tried  ·  $correct Correct',
+                          style: const TextStyle(
+                            fontSize: 11.2,
+                            fontWeight: FontWeight.w600,
+                            color: BioColors.textSecondaryDark,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '$pct%',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w900,
+                            color: accent,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(99),
+                      child: LinearProgressIndicator(
+                        value: total == 0 ? 0 : attempted / total,
+                        minHeight: 5,
+                        backgroundColor: isDark
+                            ? BioColors.surfaceElevatedDark
+                            : const Color(0xFFE5E7EB),
+                        color: accent,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildQuestionList(
+    BuildContext context,
+    Color accent,
+    bool isDark,
+    int savedCount,
+    List<PyqBoardItem> filtered,
+    int shownCount,
+  ) {
+    final chap = _selectedChapterId == '__all__'
+        ? null
+        : findChapterById(_selectedChapterId!);
+    final scopeTitle = chap != null
+        ? 'Ch ${chap.ncertNumber.toString().padLeft(2, '0')} · ${chap.title}'
+        : 'All ${_subject.label} Questions';
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Column(
+            children: [
+              // Chapter breadcrumb + Board Exam launcher
+              Row(
+                children: [
+                  ActionChip(
+                    avatar: const Icon(Icons.apps_rounded, size: 15),
+                    label: const Text('Chapters', style: TextStyle(fontSize: 11)),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: _backToChapters,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      scopeTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.2,
+                        fontWeight: FontWeight.w800,
+                        color: accent,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      foregroundColor: accent,
+                    ),
+                    onPressed: filtered.isEmpty
+                        ? null
+                        : () => _launchBoardExam(
+                              pool: filtered,
+                              title: scopeTitle,
+                            ),
+                    icon: const Icon(Icons.timer_outlined, size: 16),
+                    label: const Text(
+                      'Exam',
+                      style:
+                          TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              // SINGLE search bar
+              TextField(
+                controller: _searchCtrl,
+                onChanged: (v) => setState(() {
+                  _query = v;
+                  _visibleLimit = _pageSize;
+                }),
+                decoration: InputDecoration(
+                  hintText:
+                      'Search ${_subject.label} questions, topics, chapters...',
+                  prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                  suffixIcon: _query.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear_rounded, size: 18),
+                          onPressed: () {
+                            _searchCtrl.clear();
+                            setState(() {
+                              _query = '';
+                              _visibleLimit = _pageSize;
+                            });
+                          },
+                        )
+                      : null,
+                  isDense: true,
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                ),
+              ),
+              const SizedBox(height: 8),
+              // SINGLE filter strip
+              SizedBox(
+                height: 36,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (final d in ['All', 'Easy', 'Medium', 'Hard'])
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: Text(d, style: const TextStyle(fontSize: 11.5)),
+                          selected: _difficulty == d,
+                          showCheckmark: false,
+                          visualDensity: VisualDensity.compact,
+                          onSelected: (_) => setState(() {
+                            _difficulty = d;
+                            _visibleLimit = _pageSize;
+                          }),
+                        ),
+                      ),
+                    FilterChip(
+                      avatar: Icon(
+                        _savedOnly
+                            ? Icons.bookmark_rounded
+                            : Icons.bookmark_border_rounded,
+                        size: 15,
+                        color: _savedOnly ? accent : null,
+                      ),
+                      label: Text(
+                        'Saved ($savedCount)',
+                        style: const TextStyle(fontSize: 11.5),
+                      ),
+                      selected: _savedOnly,
+                      showCheckmark: false,
+                      visualDensity: VisualDensity.compact,
+                      onSelected: (v) => setState(() {
+                        _savedOnly = v;
+                        _visibleLimit = _pageSize;
+                      }),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Text(
+                    'Showing $shownCount of ${filtered.length} questions',
+                    style: TextStyle(
+                      fontSize: 11.2,
+                      fontWeight: FontWeight.w700,
+                      color: isDark
+                          ? BioColors.textSecondaryDark
+                          : BioColors.textSecondaryLight,
+                    ),
+                  ),
+                  const Spacer(),
+                  const Text(
+                    'Practice Mode',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                      color: BioColors.textSecondaryDark,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        Expanded(
+          child: filtered.isEmpty
+              ? Center(
+                  child: Text(
+                    _savedOnly
+                        ? 'No bookmarked questions in this view.'
+                        : 'No matching questions found.',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                )
+              : ListView.builder(
+                  controller: _scrollCtrl,
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 28),
+                  itemCount:
+                      shownCount + (shownCount < filtered.length ? 1 : 0),
+                  itemBuilder: (context, idx) {
+                    if (idx >= shownCount) {
+                      return Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: OutlinedButton(
+                            onPressed: () => setState(() {
+                              _visibleLimit = (_visibleLimit + _pageSize)
+                                  .clamp(0, filtered.length);
+                            }),
+                            child: Text(
+                              'Load more (${filtered.length - shownCount} left)',
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    final item = filtered[idx];
+                    final picked = _pickedFor(item.id);
+                    final isRevealed =
+                        _revealed.contains(item.id) || picked != null;
+
+                    return PyqQuestionCard(
+                      key: ValueKey(item.id),
+                      item: item,
+                      displayNumber: idx + 1,
+                      accent: accent,
+                      selectedOption: picked,
+                      showExplanation: isRevealed,
+                      examMode: false,
+                      isBookmarked: _isBookmarked(item.id),
+                      onSelectOption: (oi) => _selectOption(item, oi),
+                      onToggleBookmark: () => _toggleBookmark(item.id),
+                      onToggleExplanation: () {
+                        setState(() {
+                          if (!_revealed.add(item.id)) {
+                            _revealed.remove(item.id);
+                          }
+                        });
+                      },
+                      onNextQuestion: idx < shownCount - 1
+                          ? () {
+                              if (_scrollCtrl.hasClients) {
+                                final target = (_scrollCtrl.offset + 340)
+                                    .clamp(0.0,
+                                        _scrollCtrl.position.maxScrollExtent);
+                                _scrollCtrl.animateTo(
+                                  target,
+                                  duration: const Duration(milliseconds: 240),
+                                  curve: Curves.easeOutCubic,
+                                );
+                              }
+                            }
+                          : null,
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 

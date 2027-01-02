@@ -706,7 +706,9 @@ class HomeScreen extends StatelessWidget {
                   title: 'PYQ & Exam Bank',
                   subtitle: '600 CBSE-pattern Qs',
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const PyqBankScreen()),
+                    MaterialPageRoute(
+                      builder: (_) => PyqBankScreen(appState: appState),
+                    ),
                   ),
                 ),
                 _RefToolCard(

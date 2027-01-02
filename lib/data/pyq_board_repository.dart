@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import '../models/bio_models.dart';
 import 'biology_chapters.dart';
@@ -46,9 +47,15 @@ class PyqBoardItem {
           : '';
 }
 
+List<Map<String, dynamic>> _decodePyqJson(String raw) {
+  final decoded = jsonDecode(raw) as List<dynamic>;
+  return decoded.cast<Map<String, dynamic>>();
+}
+
 /// Loads **200 unique Class 12 Board Practice & PYQ-Pattern questions per subject**
 /// (600 total: 200 Biology + 200 Chemistry + 200 Physics) strictly offline from
 /// `assets/data/pyq_*.json` covering all 37 NCERT Class 12 chapters.
+/// JSON parsing runs in a background isolate via [compute] to avoid main-thread jank.
 /// Never fabricates official CBSE paper years or exact PYQ labels.
 class PyqBoardRepository {
   PyqBoardRepository._();
@@ -90,7 +97,7 @@ class PyqBoardRepository {
     if (existing != null) return existing;
 
     final raw = await rootBundle.loadString(_assetFor(subject));
-    final list = (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>();
+    final list = await compute(_decodePyqJson, raw);
 
     final seen = <String>{};
     final items = <PyqBoardItem>[];
@@ -123,7 +130,9 @@ class PyqBoardRepository {
         chapterLabel: chapLabel,
         topic: topic,
         question: m['q'] as String,
-        options: (m['o'] as List<dynamic>).cast<String>(),
+        options: List<String>.unmodifiable(
+          (m['o'] as List<dynamic>).cast<String>(),
+        ),
         correctIndex: m['a'] as int,
         explanation: m['e'] as String,
         difficulty: diffLabel,
@@ -138,5 +147,14 @@ class PyqBoardRepository {
 
     _cache[subject] = List.unmodifiable(items);
     return _cache[subject]!;
+  }
+
+  /// Returns only questions belonging to [chapterId] for [subject].
+  Future<List<PyqBoardItem>> loadForChapter(
+    BioSubject subject,
+    String chapterId,
+  ) async {
+    final all = await loadForSubject(subject);
+    return all.where((it) => it.chapterId == chapterId).toList(growable: false);
   }
 }
