@@ -106,4 +106,48 @@ void main() {
       }
     }
   });
+
+  test('Phase 1 PYQ banks contain 200 unique questions per subject across all 37 chapters', () {
+    final globalIds = <String>{};
+    for (final subj in BioSubject.values) {
+      final file = File('assets/data/pyq_${subj.code}.json');
+      expect(file.existsSync(), true, reason: 'Missing ${file.path}');
+      final raw = jsonDecode(file.readAsStringSync()) as List<dynamic>;
+      expect(raw.length, 200, reason: '${subj.label} PYQ bank must have 200 questions');
+
+      final expectedChapters = chaptersForSubject(subj).map((c) => c.id).toSet();
+      final seenChapters = <String>{};
+      final prompts = <String>{};
+
+      for (final item in raw) {
+        final m = item as Map<String, dynamic>;
+        final id = m['id'] as String;
+        expect(globalIds.add(id), true, reason: 'Duplicate PYQ ID: $id');
+        expect(m['s'], subj.code, reason: 'Wrong subject on $id');
+        final chapId = m['c'] as String;
+        expect(expectedChapters.contains(chapId), true,
+            reason: 'Invalid chapterId $chapId on $id');
+        seenChapters.add(chapId);
+        final prompt = (m['q'] as String).trim().toLowerCase();
+        expect(prompts.add(prompt), true,
+            reason: 'Duplicate PYQ prompt in ${subj.label}: $prompt');
+        final opts = (m['o'] as List<dynamic>).cast<String>();
+        expect(opts.length, 4);
+        expect(opts.map((e) => e.trim().toLowerCase()).toSet().length, 4);
+        expect(m['a'] as int, inInclusiveRange(0, 3));
+        expect((m['e'] as String).trim().isNotEmpty, true);
+        expect((m['topic'] as String).trim().isNotEmpty, true);
+        expect((m['type'] as String).trim().isNotEmpty, true);
+        expect((m['ncertRef'] as String).trim().isNotEmpty, true);
+        expect(['BOARD_PRACTICE', 'EXACT_PYQ'].contains(m['sourceType']), true);
+        if (m['sourceType'] == 'BOARD_PRACTICE') {
+          expect(m['boardYear'], isNull,
+              reason: 'BOARD_PRACTICE question $id must not fabricate boardYear');
+        }
+      }
+
+      expect(seenChapters, expectedChapters,
+          reason: '${subj.label} PYQ bank must cover all ${expectedChapters.length} chapters');
+    }
+  });
 }

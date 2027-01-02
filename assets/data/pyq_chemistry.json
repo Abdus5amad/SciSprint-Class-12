@@ -1,0 +1,4002 @@
+[
+  {
+    "id": "pyq_c_085",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which concentration unit equals moles of solute per kg of solvent (temperature-independent)?",
+    "o": [
+      "Molarity",
+      "Parts per million",
+      "Molality",
+      "Mole fraction"
+    ],
+    "a": 2,
+    "e": "Molality equals moles of solute per kg of solvent (temperature-independent).",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_088",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which concentration unit equals moles of solute per litre of solution (temperature-dependent)?",
+    "o": [
+      "Mole fraction",
+      "Parts per million",
+      "Molarity",
+      "Normality"
+    ],
+    "a": 2,
+    "e": "Molarity equals moles of solute per litre of solution (temperature-dependent).",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_091",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which concentration term represents the ratio of moles of one component to total moles?",
+    "o": [
+      "Mole fraction",
+      "Parts per million",
+      "Molality",
+      "Normality"
+    ],
+    "a": 0,
+    "e": "Mole fraction is the ratio of moles of one component to total moles in the mixture.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_094",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Chemistry concept relates gas solubility linearly to partial pressure?",
+    "o": [
+      "Henry’s Law",
+      "Raoult’s Law",
+      "Kohlrausch’s Law",
+      "Nernst equation"
+    ],
+    "a": 0,
+    "e": "Henry’s Law relates gas solubility linearly to partial pressure.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_097",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Chemistry concept states vapour pressure of a component equals p° × mole fraction?",
+    "o": [
+      "Raoult’s Law",
+      "Nernst equation",
+      "Faraday’s First Law",
+      "Henry’s Law"
+    ],
+    "a": 0,
+    "e": "Raoult’s Law states vapour pressure of a component equals p° × mole fraction.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_100",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Chemistry concept equals iCRT and is best for measuring protein molar mass?",
+    "o": [
+      "Molar conductivity (Λ_m)",
+      "Vapour pressure",
+      "Specific conductivity (κ)",
+      "Osmotic pressure"
+    ],
+    "a": 3,
+    "e": "Osmotic pressure equals iCRT and is best for measuring protein molar mass.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_103",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Chemistry concept boils at constant temperature without composition change?",
+    "o": [
+      "Fuel cell",
+      "Reverse osmosis",
+      "Cisplatin",
+      "Azeotrope"
+    ],
+    "a": 3,
+    "e": "Azeotrope boils at constant temperature without composition change.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_106",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Chemistry concept purifies seawater using external pressure greater than π?",
+    "o": [
+      "Azeotrope",
+      "Reverse osmosis",
+      "Spectrochemical series",
+      "Cisplatin"
+    ],
+    "a": 1,
+    "e": "Reverse osmosis purifies seawater using external pressure greater than π.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_109",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which type of solutions have identical osmotic pressure across a semipermeable membrane?",
+    "o": [
+      "Isotonic solutions",
+      "Reverse osmosis",
+      "Spectrochemical series",
+      "Azeotrope"
+    ],
+    "a": 0,
+    "e": "Isotonic solutions have identical osmotic pressure across a semipermeable membrane.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_112",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Chemistry concept measures the degree of dissociation or association of a solute?",
+    "o": [
+      "Spectrochemical series",
+      "Reverse osmosis",
+      "van ’t Hoff factor",
+      "Azeotrope"
+    ],
+    "a": 2,
+    "e": "van ’t Hoff factor measures the degree of dissociation or association of a solute.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_115",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Molality?",
+    "o": [
+      "Is a square-planar pt(ii) complex used against cancer",
+      "Moles of solute per kg of solvent (temperature-independent)",
+      "Purifies seawater using external pressure greater than π",
+      "Measures the degree of dissociation or association of a solute"
+    ],
+    "a": 1,
+    "e": "Molality: moles of solute per kg of solvent (temperature-independent).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_118",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Molarity?",
+    "o": [
+      "Boils at constant temperature without composition change",
+      "Measures the degree of dissociation or association of a solute",
+      "Maintains electrical neutrality in a galvanic cell",
+      "Moles of solute per litre of solution (temperature-dependent)"
+    ],
+    "a": 3,
+    "e": "Molarity: moles of solute per litre of solution (temperature-dependent).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_121",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Mole fraction?",
+    "o": [
+      "Ratio of moles of one component to total moles",
+      "Is assigned a standard electrode potential of exactly 0.00 v",
+      "Is a very strong-field ligand causing electron pairing",
+      "Is a hexadentate chelating ligand"
+    ],
+    "a": 0,
+    "e": "Mole fraction: ratio of moles of one component to total moles.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_124",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Henry’s Law?",
+    "o": [
+      "Is a weak-field ligand favouring high-spin complexes",
+      "Is assigned a standard electrode potential of exactly 0.00 v",
+      "Boils at constant temperature without composition change",
+      "Relates gas solubility linearly to partial pressure"
+    ],
+    "a": 3,
+    "e": "Henry’s Law: relates gas solubility linearly to partial pressure.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_127",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Raoult’s Law?",
+    "o": [
+      "States vapour pressure of a component equals p° × mole fraction",
+      "Relates gas solubility linearly to partial pressure",
+      "Computes non-standard electrode potential at any concentration",
+      "Causes linkage isomerism in coordination compounds"
+    ],
+    "a": 0,
+    "e": "Raoult’s Law: states vapour pressure of a component equals p° × mole fraction.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_130",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Osmotic pressure?",
+    "o": [
+      "Equals icrt and is best for measuring protein molar mass",
+      "Relates gas solubility linearly to partial pressure",
+      "Increases on dilution for both strong and weak electrolytes",
+      "Finds limiting molar conductivity as sum of ionic contributions"
+    ],
+    "a": 0,
+    "e": "Osmotic pressure: equals iCRT and is best for measuring protein molar mass.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_133",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Azeotrope?",
+    "o": [
+      "Boils at constant temperature without composition change",
+      "Purifies seawater using external pressure greater than π",
+      "Computes non-standard electrode potential at any concentration",
+      "Is an ambidentate ligand binding via s or n"
+    ],
+    "a": 0,
+    "e": "Azeotrope: boils at constant temperature without composition change.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_135",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Reverse osmosis?",
+    "o": [
+      "Is an ambidentate ligand binding via s or n",
+      "States vapour pressure of a component equals p° × mole fraction",
+      "Purifies seawater using external pressure greater than π",
+      "States deposited mass is proportional to charge passed (q = it)"
+    ],
+    "a": 2,
+    "e": "Reverse osmosis: purifies seawater using external pressure greater than π.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_137",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines Isotonic solutions?",
+    "o": [
+      "Purifies seawater using external pressure greater than π",
+      "Measures the degree of dissociation or association of a solute",
+      "Equals icrt and is best for measuring protein molar mass",
+      "Have identical osmotic pressure across a membrane"
+    ],
+    "a": 3,
+    "e": "Isotonic solutions: have identical osmotic pressure across a membrane.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_139",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which description accurately defines van ’t Hoff factor?",
+    "o": [
+      "Relates gas solubility linearly to partial pressure",
+      "Measures the degree of dissociation or association of a solute",
+      "Finds limiting molar conductivity as sum of ionic contributions",
+      "Is a square-planar pt(ii) complex used against cancer"
+    ],
+    "a": 1,
+    "e": "van ’t Hoff factor: measures the degree of dissociation or association of a solute.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_141",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 200 g of solvent.",
+    "o": [
+      "10 m",
+      "2.5 m",
+      "6.5 m",
+      "5 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 1 / 0.2 = 5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_143",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 250 g of solvent.",
+    "o": [
+      "4 m",
+      "8 m",
+      "5.5 m",
+      "2 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 1 / 0.25 = 4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_145",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 400 g of solvent.",
+    "o": [
+      "2.5 m",
+      "1.25 m",
+      "5 m",
+      "4 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 1 / 0.4 = 2.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_147",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 500 g of solvent.",
+    "o": [
+      "2 m",
+      "3.5 m",
+      "1 m",
+      "4 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 1 / 0.5 = 2 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_149",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 800 g of solvent.",
+    "o": [
+      "0.62 m",
+      "2.5 m",
+      "2.75 m",
+      "1.25 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 1 / 0.8 = 1.25 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_151",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 1000 g of solvent.",
+    "o": [
+      "0.5 m",
+      "1 m",
+      "2 m",
+      "2.5 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 1 / 1 = 1 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_153",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 1250 g of solvent.",
+    "o": [
+      "0.8 m",
+      "0.4 m",
+      "1.6 m",
+      "2.3 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 1 / 1.25 = 0.8 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_155",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 2000 g of solvent.",
+    "o": [
+      "0.25 m",
+      "0.5 m",
+      "1 m",
+      "2 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 1 / 2 = 0.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_157",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 2500 g of solvent.",
+    "o": [
+      "1.9 m",
+      "0.2 m",
+      "0.4 m",
+      "0.8 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 1 / 2.5 = 0.4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_159",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 1 mol of solute in 4000 g of solvent.",
+    "o": [
+      "0.25 m",
+      "0.5 m",
+      "0.12 m",
+      "1.75 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 1 / 4 = 0.25 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_161",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 200 g of solvent.",
+    "o": [
+      "11.5 m",
+      "20 m",
+      "10 m",
+      "5 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 2 / 0.2 = 10 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_163",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 250 g of solvent.",
+    "o": [
+      "16 m",
+      "9.5 m",
+      "8 m",
+      "4 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 2 / 0.25 = 8 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_165",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 400 g of solvent.",
+    "o": [
+      "5 m",
+      "6.5 m",
+      "10 m",
+      "2.5 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 2 / 0.4 = 5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_167",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 500 g of solvent.",
+    "o": [
+      "8 m",
+      "2 m",
+      "4 m",
+      "5.5 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 2 / 0.5 = 4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_169",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 800 g of solvent.",
+    "o": [
+      "4 m",
+      "2.5 m",
+      "5 m",
+      "1.25 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 2 / 0.8 = 2.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_171",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 1000 g of solvent.",
+    "o": [
+      "2 m",
+      "3.5 m",
+      "1 m",
+      "4 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 2 / 1 = 2 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_173",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 1250 g of solvent.",
+    "o": [
+      "3.1 m",
+      "0.8 m",
+      "1.6 m",
+      "3.2 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 2 / 1.25 = 1.6 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_175",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 2000 g of solvent.",
+    "o": [
+      "2.5 m",
+      "0.5 m",
+      "1 m",
+      "2 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 2 / 2 = 1 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_177",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 2500 g of solvent.",
+    "o": [
+      "0.4 m",
+      "2.3 m",
+      "0.8 m",
+      "1.6 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 2 / 2.5 = 0.8 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_179",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 2 mol of solute in 4000 g of solvent.",
+    "o": [
+      "0.25 m",
+      "2 m",
+      "1 m",
+      "0.5 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 2 / 4 = 0.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_181",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 200 g of solvent.",
+    "o": [
+      "15 m",
+      "30 m",
+      "16.5 m",
+      "7.5 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 3 / 0.2 = 15 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_183",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 250 g of solvent.",
+    "o": [
+      "24 m",
+      "12 m",
+      "6 m",
+      "13.5 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 3 / 0.25 = 12 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_185",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 400 g of solvent.",
+    "o": [
+      "3.75 m",
+      "7.5 m",
+      "15 m",
+      "9 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 3 / 0.4 = 7.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_187",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 500 g of solvent.",
+    "o": [
+      "7.5 m",
+      "3 m",
+      "12 m",
+      "6 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 3 / 0.5 = 6 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_189",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 800 g of solvent.",
+    "o": [
+      "1.88 m",
+      "3.75 m",
+      "7.5 m",
+      "5.25 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 3 / 0.8 = 3.75 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_191",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 1000 g of solvent.",
+    "o": [
+      "1.5 m",
+      "3 m",
+      "4.5 m",
+      "6 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 3 / 1 = 3 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_193",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 1250 g of solvent.",
+    "o": [
+      "4.8 m",
+      "3.9 m",
+      "2.4 m",
+      "1.2 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 3 / 1.25 = 2.4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_195",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 2000 g of solvent.",
+    "o": [
+      "0.75 m",
+      "2.25 m",
+      "3 m",
+      "1.5 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 3 / 2 = 1.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_197",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 2500 g of solvent.",
+    "o": [
+      "1.2 m",
+      "2.7 m",
+      "2.4 m",
+      "0.6 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 3 / 2.5 = 1.2 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_199",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Calculate the molality of a solution containing 3 mol of solute in 4000 g of solvent.",
+    "o": [
+      "2.25 m",
+      "1.5 m",
+      "0.38 m",
+      "0.75 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 3 / 4 = 0.75 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_086",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which Chemistry concept computes non-standard electrode potential at any concentration?",
+    "o": [
+      "Raoult’s Law",
+      "Nernst equation",
+      "Faraday’s First Law",
+      "Kohlrausch’s Law"
+    ],
+    "a": 1,
+    "e": "Nernst equation computes non-standard electrode potential at any concentration.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_089",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which Chemistry concept finds limiting molar conductivity as sum of ionic contributions?",
+    "o": [
+      "Raoult’s Law",
+      "Kohlrausch’s Law",
+      "Boyle’s Law",
+      "Nernst equation"
+    ],
+    "a": 1,
+    "e": "Kohlrausch’s Law finds limiting molar conductivity as sum of ionic contributions.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_092",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which Chemistry concept states deposited mass is proportional to charge passed (Q = It)?",
+    "o": [
+      "Faraday’s First Law",
+      "Kohlrausch’s Law",
+      "Raoult’s Law",
+      "Henry’s Law"
+    ],
+    "a": 0,
+    "e": "Faraday’s First Law states deposited mass is proportional to charge passed (Q = It).",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_095",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which Chemistry concept maintains electrical neutrality in a galvanic cell?",
+    "o": [
+      "Reverse osmosis",
+      "Cisplatin",
+      "Spectrochemical series",
+      "Salt bridge"
+    ],
+    "a": 3,
+    "e": "Salt bridge maintains electrical neutrality in a galvanic cell.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_098",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which Chemistry concept decreases on dilution because ions per unit volume decrease?",
+    "o": [
+      "Viscosity",
+      "Vapour pressure",
+      "Specific conductivity (κ)",
+      "Molar conductivity (Λ_m)"
+    ],
+    "a": 2,
+    "e": "Specific conductivity (κ) decreases on dilution because ions per unit volume decrease.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_101",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which Chemistry concept increases on dilution for both strong and weak electrolytes?",
+    "o": [
+      "Osmotic pressure",
+      "Viscosity",
+      "Specific conductivity (κ)",
+      "Molar conductivity (Λ_m)"
+    ],
+    "a": 3,
+    "e": "Molar conductivity (Λ_m) increases on dilution for both strong and weak electrolytes.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_104",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which Chemistry concept converts chemical energy of H₂ + O₂ directly into electricity?",
+    "o": [
+      "Cisplatin",
+      "Reverse osmosis",
+      "Azeotrope",
+      "Fuel cell"
+    ],
+    "a": 3,
+    "e": "Fuel cell converts chemical energy of H₂ + O₂ directly into electricity.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_107",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which Chemistry concept is assigned a standard electrode potential of exactly 0.00 V?",
+    "o": [
+      "Cisplatin",
+      "Salt bridge",
+      "Standard Hydrogen Electrode",
+      "Azeotrope"
+    ],
+    "a": 2,
+    "e": "Standard Hydrogen Electrode is assigned a standard electrode potential of exactly 0.00 V.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_110",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which description accurately defines Nernst equation?",
+    "o": [
+      "Computes non-standard electrode potential at any concentration",
+      "Relates gas solubility linearly to partial pressure",
+      "Decreases on dilution because ions per unit volume decrease",
+      "Equals icrt and is best for measuring protein molar mass"
+    ],
+    "a": 0,
+    "e": "Nernst equation: computes non-standard electrode potential at any concentration.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_113",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which description accurately defines Kohlrausch’s Law?",
+    "o": [
+      "Arranges ligands in order of increasing crystal field splitting δ₀",
+      "Is a very strong-field ligand causing electron pairing",
+      "Finds limiting molar conductivity as sum of ionic contributions",
+      "Equals icrt and is best for measuring protein molar mass"
+    ],
+    "a": 2,
+    "e": "Kohlrausch’s Law: finds limiting molar conductivity as sum of ionic contributions.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_116",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which description accurately defines Faraday’s First Law?",
+    "o": [
+      "States vapour pressure of a component equals p° × mole fraction",
+      "States deposited mass is proportional to charge passed (q = it)",
+      "Equals icrt and is best for measuring protein molar mass",
+      "Boils at constant temperature without composition change"
+    ],
+    "a": 1,
+    "e": "Faraday’s First Law: states deposited mass is proportional to charge passed (Q = It).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_119",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which description accurately defines Salt bridge?",
+    "o": [
+      "Computes non-standard electrode potential at any concentration",
+      "Moles of solute per kg of solvent (temperature-independent)",
+      "Decreases on dilution because ions per unit volume decrease",
+      "Maintains electrical neutrality in a galvanic cell"
+    ],
+    "a": 3,
+    "e": "Salt bridge: maintains electrical neutrality in a galvanic cell.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_122",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which description accurately defines Specific conductivity (κ)?",
+    "o": [
+      "Is a bidentate neutral ligand",
+      "Increases on dilution for both strong and weak electrolytes",
+      "Arranges ligands in order of increasing crystal field splitting δ₀",
+      "Decreases on dilution because ions per unit volume decrease"
+    ],
+    "a": 3,
+    "e": "Specific conductivity (κ): decreases on dilution because ions per unit volume decrease.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_125",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which description accurately defines Molar conductivity (Λ_m)?",
+    "o": [
+      "Maintains electrical neutrality in a galvanic cell",
+      "Computes non-standard electrode potential at any concentration",
+      "Causes linkage isomerism in coordination compounds",
+      "Increases on dilution for both strong and weak electrolytes"
+    ],
+    "a": 3,
+    "e": "Molar conductivity (Λ_m): increases on dilution for both strong and weak electrolytes.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_128",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which description accurately defines Fuel cell?",
+    "o": [
+      "Increases on dilution for both strong and weak electrolytes",
+      "Converts chemical energy of h₂ + o₂ directly into electricity",
+      "Is assigned a standard electrode potential of exactly 0.00 v",
+      "Is a square-planar pt(ii) complex used against cancer"
+    ],
+    "a": 1,
+    "e": "Fuel cell: converts chemical energy of H₂ + O₂ directly into electricity.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_131",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which description accurately defines Standard Hydrogen Electrode?",
+    "o": [
+      "Relates gas solubility linearly to partial pressure",
+      "Is assigned a standard electrode potential of exactly 0.00 v",
+      "Is an ambidentate ligand binding via s or n",
+      "Moles of solute per litre of solution (temperature-dependent)"
+    ],
+    "a": 1,
+    "e": "Standard Hydrogen Electrode: is assigned a standard electrode potential of exactly 0.00 V.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_134",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 5 minutes?",
+    "o": [
+      "75 C",
+      "150 C",
+      "2 C",
+      "300 C"
+    ],
+    "a": 1,
+    "e": "t = 5 × 60 = 300 s. Q = 0.5 × 300 = 150 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_136",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 10 minutes?",
+    "o": [
+      "150 C",
+      "5 C",
+      "600 C",
+      "300 C"
+    ],
+    "a": 3,
+    "e": "t = 10 × 60 = 600 s. Q = 0.5 × 600 = 300 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_138",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 15 minutes?",
+    "o": [
+      "900 C",
+      "450 C",
+      "8 C",
+      "225 C"
+    ],
+    "a": 1,
+    "e": "t = 15 × 60 = 900 s. Q = 0.5 × 900 = 450 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_140",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 20 minutes?",
+    "o": [
+      "10 C",
+      "600 C",
+      "1,200 C",
+      "300 C"
+    ],
+    "a": 1,
+    "e": "t = 20 × 60 = 1200 s. Q = 0.5 × 1200 = 600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_142",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 25 minutes?",
+    "o": [
+      "1,500 C",
+      "375 C",
+      "12 C",
+      "750 C"
+    ],
+    "a": 3,
+    "e": "t = 25 × 60 = 1500 s. Q = 0.5 × 1500 = 750 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_144",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 30 minutes?",
+    "o": [
+      "450 C",
+      "900 C",
+      "1,800 C",
+      "15 C"
+    ],
+    "a": 1,
+    "e": "t = 30 × 60 = 1800 s. Q = 0.5 × 1800 = 900 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_146",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 40 minutes?",
+    "o": [
+      "2,400 C",
+      "600 C",
+      "1,200 C",
+      "20 C"
+    ],
+    "a": 2,
+    "e": "t = 40 × 60 = 2400 s. Q = 0.5 × 2400 = 1,200 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_148",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 50 minutes?",
+    "o": [
+      "3,000 C",
+      "25 C",
+      "750 C",
+      "1,500 C"
+    ],
+    "a": 3,
+    "e": "t = 50 × 60 = 3000 s. Q = 0.5 × 3000 = 1,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_150",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 60 minutes?",
+    "o": [
+      "3,600 C",
+      "900 C",
+      "30 C",
+      "1,800 C"
+    ],
+    "a": 3,
+    "e": "t = 60 × 60 = 3600 s. Q = 0.5 × 3600 = 1,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_152",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 0.5 A flows for 100 minutes?",
+    "o": [
+      "50 C",
+      "1,500 C",
+      "3,000 C",
+      "6,000 C"
+    ],
+    "a": 2,
+    "e": "t = 100 × 60 = 6000 s. Q = 0.5 × 6000 = 3,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_154",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 5 minutes?",
+    "o": [
+      "300 C",
+      "5 C",
+      "150 C",
+      "600 C"
+    ],
+    "a": 0,
+    "e": "t = 5 × 60 = 300 s. Q = 1.0 × 300 = 300 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_156",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 10 minutes?",
+    "o": [
+      "600 C",
+      "300 C",
+      "1,200 C",
+      "10 C"
+    ],
+    "a": 0,
+    "e": "t = 10 × 60 = 600 s. Q = 1.0 × 600 = 600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_158",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 15 minutes?",
+    "o": [
+      "450 C",
+      "15 C",
+      "1,800 C",
+      "900 C"
+    ],
+    "a": 3,
+    "e": "t = 15 × 60 = 900 s. Q = 1.0 × 900 = 900 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_160",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 20 minutes?",
+    "o": [
+      "20 C",
+      "1,200 C",
+      "2,400 C",
+      "600 C"
+    ],
+    "a": 1,
+    "e": "t = 20 × 60 = 1200 s. Q = 1.0 × 1200 = 1,200 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_162",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 25 minutes?",
+    "o": [
+      "25 C",
+      "3,000 C",
+      "750 C",
+      "1,500 C"
+    ],
+    "a": 3,
+    "e": "t = 25 × 60 = 1500 s. Q = 1.0 × 1500 = 1,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_164",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 30 minutes?",
+    "o": [
+      "30 C",
+      "900 C",
+      "1,800 C",
+      "3,600 C"
+    ],
+    "a": 2,
+    "e": "t = 30 × 60 = 1800 s. Q = 1.0 × 1800 = 1,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_166",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 40 minutes?",
+    "o": [
+      "4,800 C",
+      "40 C",
+      "2,400 C",
+      "1,200 C"
+    ],
+    "a": 2,
+    "e": "t = 40 × 60 = 2400 s. Q = 1.0 × 2400 = 2,400 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_168",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 50 minutes?",
+    "o": [
+      "3,000 C",
+      "1,500 C",
+      "6,000 C",
+      "50 C"
+    ],
+    "a": 0,
+    "e": "t = 50 × 60 = 3000 s. Q = 1.0 × 3000 = 3,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_170",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 60 minutes?",
+    "o": [
+      "1,800 C",
+      "3,600 C",
+      "7,200 C",
+      "60 C"
+    ],
+    "a": 1,
+    "e": "t = 60 × 60 = 3600 s. Q = 1.0 × 3600 = 3,600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_172",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.0 A flows for 100 minutes?",
+    "o": [
+      "6,000 C",
+      "3,000 C",
+      "100 C",
+      "12,000 C"
+    ],
+    "a": 0,
+    "e": "t = 100 × 60 = 6000 s. Q = 1.0 × 6000 = 6,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_174",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 5 minutes?",
+    "o": [
+      "225 C",
+      "900 C",
+      "8 C",
+      "450 C"
+    ],
+    "a": 3,
+    "e": "t = 5 × 60 = 300 s. Q = 1.5 × 300 = 450 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_176",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 10 minutes?",
+    "o": [
+      "450 C",
+      "15 C",
+      "1,800 C",
+      "900 C"
+    ],
+    "a": 3,
+    "e": "t = 10 × 60 = 600 s. Q = 1.5 × 600 = 900 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_178",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 15 minutes?",
+    "o": [
+      "22 C",
+      "2,700 C",
+      "675 C",
+      "1,350 C"
+    ],
+    "a": 3,
+    "e": "t = 15 × 60 = 900 s. Q = 1.5 × 900 = 1,350 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_180",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 20 minutes?",
+    "o": [
+      "900 C",
+      "1,800 C",
+      "3,600 C",
+      "30 C"
+    ],
+    "a": 1,
+    "e": "t = 20 × 60 = 1200 s. Q = 1.5 × 1200 = 1,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_182",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 25 minutes?",
+    "o": [
+      "4,500 C",
+      "2,250 C",
+      "1,125 C",
+      "38 C"
+    ],
+    "a": 1,
+    "e": "t = 25 × 60 = 1500 s. Q = 1.5 × 1500 = 2,250 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_184",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 30 minutes?",
+    "o": [
+      "1,350 C",
+      "5,400 C",
+      "2,700 C",
+      "45 C"
+    ],
+    "a": 2,
+    "e": "t = 30 × 60 = 1800 s. Q = 1.5 × 1800 = 2,700 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_186",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 40 minutes?",
+    "o": [
+      "1,800 C",
+      "3,600 C",
+      "60 C",
+      "7,200 C"
+    ],
+    "a": 1,
+    "e": "t = 40 × 60 = 2400 s. Q = 1.5 × 2400 = 3,600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_188",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 50 minutes?",
+    "o": [
+      "9,000 C",
+      "4,500 C",
+      "2,250 C",
+      "75 C"
+    ],
+    "a": 1,
+    "e": "t = 50 × 60 = 3000 s. Q = 1.5 × 3000 = 4,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_190",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 60 minutes?",
+    "o": [
+      "10,800 C",
+      "5,400 C",
+      "2,700 C",
+      "90 C"
+    ],
+    "a": 1,
+    "e": "t = 60 × 60 = 3600 s. Q = 1.5 × 3600 = 5,400 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_192",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 1.5 A flows for 100 minutes?",
+    "o": [
+      "9,000 C",
+      "150 C",
+      "18,000 C",
+      "4,500 C"
+    ],
+    "a": 0,
+    "e": "t = 100 × 60 = 6000 s. Q = 1.5 × 6000 = 9,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_194",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 5 minutes?",
+    "o": [
+      "1,200 C",
+      "600 C",
+      "300 C",
+      "10 C"
+    ],
+    "a": 1,
+    "e": "t = 5 × 60 = 300 s. Q = 2.0 × 300 = 600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_196",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 10 minutes?",
+    "o": [
+      "600 C",
+      "1,200 C",
+      "20 C",
+      "2,400 C"
+    ],
+    "a": 1,
+    "e": "t = 10 × 60 = 600 s. Q = 2.0 × 600 = 1,200 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_198",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 15 minutes?",
+    "o": [
+      "3,600 C",
+      "1,800 C",
+      "900 C",
+      "30 C"
+    ],
+    "a": 1,
+    "e": "t = 15 × 60 = 900 s. Q = 2.0 × 900 = 1,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_200",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 20 minutes?",
+    "o": [
+      "2,400 C",
+      "4,800 C",
+      "1,200 C",
+      "40 C"
+    ],
+    "a": 0,
+    "e": "t = 20 × 60 = 1200 s. Q = 2.0 × 1200 = 2,400 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_001",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Rate Constant Units",
+    "q": "The unit of rate constant k for a first-order reaction is:",
+    "o": [
+      "mol L⁻¹ s⁻¹",
+      "s⁻¹",
+      "L mol⁻¹ s⁻¹",
+      "L² mol⁻² s⁻¹"
+    ],
+    "a": 1,
+    "e": "For nth order, unit = (mol L⁻¹)^(1−n) s⁻¹. Substituting n = 1 gives s⁻¹.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_002",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Half-Life",
+    "q": "A first-order reaction has half-life 10 minutes. Time required for 75% completion is:",
+    "o": [
+      "15 min",
+      "20 min",
+      "30 min",
+      "40 min"
+    ],
+    "a": 1,
+    "e": "75% complete means 25% (1/4) left = 2 half-lives = 2 × 10 = 20 min.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_003",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Zero Order",
+    "q": "For a zero-order reaction, half-life t½ is proportional to:",
+    "o": [
+      "[R]0",
+      "1 / [R]0",
+      "[R]0²",
+      "Independent of [R]0"
+    ],
+    "a": 0,
+    "e": "Zero-order t½ = [R]0 / (2k), directly proportional to initial concentration.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_004",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Order vs Molecularity",
+    "q": "Which statement is TRUE regarding order of a reaction?",
+    "o": [
+      "Always a positive integer",
+      "Determined experimentally",
+      "Cannot be zero",
+      "Applies only to elementary steps"
+    ],
+    "a": 1,
+    "e": "Order is experimentally determined and may be 0, integer, or fractional.",
+    "d": "e",
+    "type": "Statement",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_005",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Arrhenius",
+    "q": "The slope of a plot of ln k vs 1/T equals:",
+    "o": [
+      "Ea / R",
+      "−Ea / R",
+      "−Ea / (2.303 R)",
+      "ln A"
+    ],
+    "a": 1,
+    "e": "From ln k = ln A − Ea/(RT), slope against 1/T is −Ea / R.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_006",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Catalyst",
+    "q": "Adding a catalyst to a reversible reaction:",
+    "o": [
+      "Increases ΔH",
+      "Changes equilibrium constant K",
+      "Lowers activation energy Ea",
+      "Increases yield only"
+    ],
+    "a": 2,
+    "e": "A catalyst lowers Ea equally for forward and reverse reactions without shifting K or ΔH.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_007",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Pseudo First Order",
+    "q": "Acid hydrolysis of ethyl acetate is an example of:",
+    "o": [
+      "Zero-order reaction",
+      "Pseudo first-order reaction",
+      "Second-order reaction",
+      "Third-order reaction"
+    ],
+    "a": 1,
+    "e": "Because water is in large excess, its concentration remains effectively constant.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_008",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "First Order",
+    "q": "For a first-order reaction, time for 99.9% completion is approximately how many half-lives?",
+    "o": [
+      "3 t½",
+      "5 t½",
+      "10 t½",
+      "20 t½"
+    ],
+    "a": 2,
+    "e": "t(99.9%) = (2.303/k) log(1000) ≈ 6.909/k ≈ 10 × (0.693/k) = 10 t½.",
+    "d": "h",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_009",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Zero Order",
+    "q": "Slope of [R] vs t graph for a zero-order reaction is:",
+    "o": [
+      "k",
+      "−k",
+      "−k / 2.303",
+      "0.693 / k"
+    ],
+    "a": 1,
+    "e": "[R] = −kt + [R]0 gives a straight line with slope −k.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_010",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Radioactivity",
+    "q": "All natural and artificial radioactive decays follow:",
+    "o": [
+      "Zero-order kinetics",
+      "First-order kinetics",
+      "Second-order kinetics",
+      "Fractional order"
+    ],
+    "a": 1,
+    "e": "Decay rate is directly proportional to the number of undecayed nuclei.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_011",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Units",
+    "q": "Unit of rate constant for a zero-order reaction is:",
+    "o": [
+      "s⁻¹",
+      "mol L⁻¹ s⁻¹",
+      "L mol⁻¹ s⁻¹",
+      "Dimensionless"
+    ],
+    "a": 1,
+    "e": "With n = 0 in (mol L⁻¹)^(1−n) s⁻¹, unit is mol L⁻¹ s⁻¹.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_012",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Collision",
+    "q": "According to Arrhenius equation, k increases exponentially when:",
+    "o": [
+      "Ea increases",
+      "Temperature T increases",
+      "Pressure drops",
+      "Volume increases"
+    ],
+    "a": 1,
+    "e": "Higher T raises the fraction of molecules possessing energy ≥ Ea.",
+    "d": "m",
+    "type": "Competency",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3"
+  },
+  {
+    "id": "pyq_c_013",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Magnetic Moment",
+    "q": "What is the spin-only magnetic moment of Mn²⁺ (3d⁵)?",
+    "o": [
+      "1.73 BM",
+      "3.87 BM",
+      "4.90 BM",
+      "5.92 BM"
+    ],
+    "a": 3,
+    "e": "Mn²⁺ has 5 unpaired electrons; μ = √(5 × 7) = √35 ≈ 5.92 BM.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_014",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Transition Metals",
+    "q": "Which group of elements is NOT regarded as true transition metals?",
+    "o": [
+      "Fe, Co, Ni",
+      "Cu, Ag, Au",
+      "Zn, Cd, Hg",
+      "Cr, Mo, W"
+    ],
+    "a": 2,
+    "e": "Zn, Cd, and Hg possess fully filled d¹⁰ orbitals in ground and common oxidation states.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_015",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Lanthanoids",
+    "q": "Zr and Hf have nearly identical atomic radii due to:",
+    "o": [
+      "Inert pair effect",
+      "Lanthanoid contraction",
+      "Screening effect of s-electrons",
+      "Hydrogen bonding"
+    ],
+    "a": 1,
+    "e": "Poor shielding of 4f electrons pulls outer electrons inward across the lanthanoids.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_016",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Electronic Config",
+    "q": "The ground-state electronic configuration of Chromium (Z = 24) is:",
+    "o": [
+      "[Ar] 3d⁴ 4s²",
+      "[Ar] 3d⁵ 4s¹",
+      "[Ar] 3d⁶ 4s⁰",
+      "[Ar] 3d³ 4s²"
+    ],
+    "a": 1,
+    "e": "Half-filled 3d⁵ subshell provides extra exchange-energy stability.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_017",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Oxidation States",
+    "q": "Highest oxidation state shown by a 3d transition element is:",
+    "o": [
+      "+6 (Cr)",
+      "+7 (Mn)",
+      "+8 (Fe)",
+      "+5 (V)"
+    ],
+    "a": 1,
+    "e": "Manganese exhibits +7 oxidation state in KMnO4.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_018",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Colour",
+    "q": "Why are Sc³⁺ (d⁰) and Zn²⁺ (d¹⁰) ions colourless in aqueous solution?",
+    "o": [
+      "High density",
+      "No unpaired d-electrons for d–d transition",
+      "Strong basicity",
+      "Low atomic mass"
+    ],
+    "a": 1,
+    "e": "d–d transitions require partially filled d-orbitals.",
+    "d": "m",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_019",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "KMnO4",
+    "q": "In acidic medium, the equivalent weight of KMnO4 (molar mass M) is:",
+    "o": [
+      "M / 1",
+      "M / 3",
+      "M / 5",
+      "M / 7"
+    ],
+    "a": 2,
+    "e": "MnO4⁻ (+7) reduces to Mn²⁺ (+2), gaining 5 electrons.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_020",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "K2Cr2O7",
+    "q": "On adding alkali (OH⁻), orange dichromate (Cr2O7²⁻) converts into:",
+    "o": [
+      "Green Cr³⁺",
+      "Yellow chromate (CrO4²⁻)",
+      "Blue CrO5",
+      "Brown CrO2"
+    ],
+    "a": 1,
+    "e": "Cr2O7²⁻ + 2OH⁻ → 2CrO4²⁻ (yellow) + H2O.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_021",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "KMnO4",
+    "q": "Why is HCl NOT used to acidify KMnO4 during titrations?",
+    "o": [
+      "It is too weak",
+      "KMnO4 oxidises HCl to Cl2 gas",
+      "It precipitates MnO2",
+      "It forms volatile KCl"
+    ],
+    "a": 1,
+    "e": "HCl interferes by getting oxidised into chlorine gas; dilute H2SO4 is used instead.",
+    "d": "h",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_022",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Actinoids",
+    "q": "Actinoid contraction is greater than lanthanoid contraction because:",
+    "o": [
+      "Actinoids are heavier",
+      "5f electrons shield nuclear charge even more poorly than 4f",
+      "Actinoids are non-metals",
+      "6d orbitals are empty"
+    ],
+    "a": 1,
+    "e": "More diffuse 5f orbitals result in weaker shielding.",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_023",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Alloys",
+    "q": "Mischmetall is primarily an alloy of:",
+    "o": [
+      "Copper and zinc",
+      "Lanthanoid metals (~95%) and iron (~5%)",
+      "Lead and tin",
+      "Aluminium and magnesium"
+    ],
+    "a": 1,
+    "e": "Mischmetall is used in lighter flints and magnesium-based bullets.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_024",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Magnetic Moment",
+    "q": "Which ion has spin-only magnetic moment of 1.73 BM?",
+    "o": [
+      "Ti³⁺ (3d¹)",
+      "Fe²⁺ (3d⁶)",
+      "Ni²⁺ (3d⁸)",
+      "Zn²⁺ (3d¹⁰)"
+    ],
+    "a": 0,
+    "e": "n = 1 gives μ = √(1 × 3) = √3 ≈ 1.73 BM.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4"
+  },
+  {
+    "id": "pyq_c_087",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which Chemistry concept is a hexadentate chelating ligand?",
+    "o": [
+      "SCN⁻ ion",
+      "EDTA⁴⁻",
+      "Chloride (Cl⁻)",
+      "Ethylenediamine (en)"
+    ],
+    "a": 1,
+    "e": "EDTA⁴⁻ is a hexadentate chelating ligand.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_090",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which Chemistry concept is a bidentate neutral ligand?",
+    "o": [
+      "Ethylenediamine (en)",
+      "Carbonyl (CO)",
+      "SCN⁻ ion",
+      "EDTA⁴⁻"
+    ],
+    "a": 0,
+    "e": "Ethylenediamine (en) is a bidentate neutral ligand.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_093",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which Chemistry concept is an ambidentate ligand binding via S or N?",
+    "o": [
+      "Chloride (Cl⁻)",
+      "Carbonyl (CO)",
+      "SCN⁻ ion",
+      "EDTA⁴⁻"
+    ],
+    "a": 2,
+    "e": "SCN⁻ ion is an ambidentate ligand binding via S or N.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_096",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which Chemistry concept causes linkage isomerism in coordination compounds?",
+    "o": [
+      "Carbonyl (CO)",
+      "SCN⁻ ion",
+      "EDTA⁴⁻",
+      "NO₂⁻ ion"
+    ],
+    "a": 3,
+    "e": "NO₂⁻ ion causes linkage isomerism in coordination compounds.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_099",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which Chemistry concept is a square-planar Pt(II) complex used against cancer?",
+    "o": [
+      "Salt bridge",
+      "Azeotrope",
+      "Fuel cell",
+      "Cisplatin"
+    ],
+    "a": 3,
+    "e": "Cisplatin is a square-planar Pt(II) complex used against cancer.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_102",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which Chemistry concept is a very strong-field ligand causing electron pairing?",
+    "o": [
+      "Carbonyl (CO)",
+      "NO₂⁻ ion",
+      "EDTA⁴⁻",
+      "Ethylenediamine (en)"
+    ],
+    "a": 0,
+    "e": "Carbonyl (CO) is a very strong-field ligand causing electron pairing.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_105",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which Chemistry concept is a weak-field ligand favouring high-spin complexes?",
+    "o": [
+      "Ethylenediamine (en)",
+      "SCN⁻ ion",
+      "Chloride (Cl⁻)",
+      "EDTA⁴⁻"
+    ],
+    "a": 2,
+    "e": "Chloride (Cl⁻) is a weak-field ligand favouring high-spin complexes.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_108",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which Chemistry concept arranges ligands in order of increasing crystal field splitting Δ₀?",
+    "o": [
+      "Spectrochemical series",
+      "Azeotrope",
+      "Reverse osmosis",
+      "Fuel cell"
+    ],
+    "a": 0,
+    "e": "Spectrochemical series arranges ligands in order of increasing crystal field splitting Δ₀.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_111",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which description accurately defines EDTA⁴⁻?",
+    "o": [
+      "Is an ambidentate ligand binding via s or n",
+      "Purifies seawater using external pressure greater than π",
+      "Is a hexadentate chelating ligand",
+      "Computes non-standard electrode potential at any concentration"
+    ],
+    "a": 2,
+    "e": "EDTA⁴⁻: is a hexadentate chelating ligand.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_114",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which description accurately defines Ethylenediamine (en)?",
+    "o": [
+      "States deposited mass is proportional to charge passed (q = it)",
+      "Boils at constant temperature without composition change",
+      "Converts chemical energy of h₂ + o₂ directly into electricity",
+      "Is a bidentate neutral ligand"
+    ],
+    "a": 3,
+    "e": "Ethylenediamine (en): is a bidentate neutral ligand.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_117",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which description accurately defines SCN⁻ ion?",
+    "o": [
+      "Is an ambidentate ligand binding via s or n",
+      "Have identical osmotic pressure across a membrane",
+      "States deposited mass is proportional to charge passed (q = it)",
+      "Is a bidentate neutral ligand"
+    ],
+    "a": 0,
+    "e": "SCN⁻ ion: is an ambidentate ligand binding via S or N.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_120",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which description accurately defines NO₂⁻ ion?",
+    "o": [
+      "Computes non-standard electrode potential at any concentration",
+      "Ratio of moles of one component to total moles",
+      "Increases on dilution for both strong and weak electrolytes",
+      "Causes linkage isomerism in coordination compounds"
+    ],
+    "a": 3,
+    "e": "NO₂⁻ ion: causes linkage isomerism in coordination compounds.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_123",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which description accurately defines Cisplatin?",
+    "o": [
+      "Is a square-planar pt(ii) complex used against cancer",
+      "Moles of solute per kg of solvent (temperature-independent)",
+      "Computes non-standard electrode potential at any concentration",
+      "Have identical osmotic pressure across a membrane"
+    ],
+    "a": 0,
+    "e": "Cisplatin: is a square-planar Pt(II) complex used against cancer.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_126",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which description accurately defines Carbonyl (CO)?",
+    "o": [
+      "Moles of solute per kg of solvent (temperature-independent)",
+      "Is an ambidentate ligand binding via s or n",
+      "Is a very strong-field ligand causing electron pairing",
+      "Is a hexadentate chelating ligand"
+    ],
+    "a": 2,
+    "e": "Carbonyl (CO): is a very strong-field ligand causing electron pairing.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_129",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which description accurately defines Chloride (Cl⁻)?",
+    "o": [
+      "Finds limiting molar conductivity as sum of ionic contributions",
+      "Computes non-standard electrode potential at any concentration",
+      "Measures the degree of dissociation or association of a solute",
+      "Is a weak-field ligand favouring high-spin complexes"
+    ],
+    "a": 3,
+    "e": "Chloride (Cl⁻): is a weak-field ligand favouring high-spin complexes.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_132",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which description accurately defines Spectrochemical series?",
+    "o": [
+      "Causes linkage isomerism in coordination compounds",
+      "Arranges ligands in order of increasing crystal field splitting δ₀",
+      "Ratio of moles of one component to total moles",
+      "Increases on dilution for both strong and weak electrolytes"
+    ],
+    "a": 1,
+    "e": "Spectrochemical series: arranges ligands in order of increasing crystal field splitting Δ₀.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 5"
+  },
+  {
+    "id": "pyq_c_025",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "SN1 vs SN2",
+    "q": "Which alkyl halide undergoes SN1 reaction FASTEST?",
+    "o": [
+      "CH3Cl",
+      "CH3CH2Cl",
+      "(CH3)2CHCl",
+      "(CH3)3CCl"
+    ],
+    "a": 3,
+    "e": "tert-Butyl chloride forms the most stable 3° carbocation intermediate.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_026",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "SN2",
+    "q": "Stereochemical outcome of a pure SN2 reaction on a chiral centre is:",
+    "o": [
+      "Complete retention",
+      "Complete Walden inversion",
+      "Racemisation",
+      "No optical activity"
+    ],
+    "a": 1,
+    "e": "Backside nucleophilic attack inverts the tetrahedral configuration.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_027",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "SN1",
+    "q": "Which solvent strongly favours the SN2 mechanism?",
+    "o": [
+      "Water",
+      "Ethanol",
+      "DMSO (polar aprotic)",
+      "Acetic acid"
+    ],
+    "a": 2,
+    "e": "Polar aprotic solvents like DMSO and acetone leave nucleophiles unsolvated and reactive.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_028",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Named Reactions",
+    "q": "Finkelstein reaction converts R-Cl or R-Br into R-I using:",
+    "o": [
+      "AgF / heat",
+      "NaI / dry acetone",
+      "Na / dry ether",
+      "KCN / ethanol"
+    ],
+    "a": 1,
+    "e": "NaCl/NaBr precipitate in dry acetone, driving equilibrium toward R-I.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_029",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Named Reactions",
+    "q": "Swarts reaction is specifically used to prepare:",
+    "o": [
+      "Alkyl chlorides",
+      "Alkyl bromides",
+      "Alkyl fluorides",
+      "Alkyl iodides"
+    ],
+    "a": 2,
+    "e": "Heating R-Cl/Br with AgF, Hg2F2, or CoF2 produces alkyl fluorides.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_030",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Ambident Nucleophile",
+    "q": "Alkyl halide + AgCN yields mainly:",
+    "o": [
+      "Alkyl cyanide (R-CN)",
+      "Alkyl isocyanide (R-NC)",
+      "Amide",
+      "Alkene"
+    ],
+    "a": 1,
+    "e": "Covalent AgCN forces bonding through the nitrogen lone pair forming R-NC.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_031",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Haloarenes",
+    "q": "Why are haloarenes less reactive than haloalkanes toward nucleophilic substitution?",
+    "o": [
+      "They are gaseous",
+      "Resonance gives partial double-bond C–X character",
+      "They lack carbon",
+      "Ionic bonding"
+    ],
+    "a": 1,
+    "e": "Resonance, sp² hybridised carbon, and electron-rich ring repulsion resist SN1/SN2.",
+    "d": "m",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_032",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Elimination",
+    "q": "Treating 2-bromobutane with alcoholic KOH gives mainly:",
+    "o": [
+      "Butan-2-ol",
+      "But-2-ene (Saytzeff)",
+      "But-1-ene",
+      "Butane"
+    ],
+    "a": 1,
+    "e": "Alcoholic KOH drives β-elimination favouring the more substituted alkene (Saytzeff rule).",
+    "d": "m",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_033",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Polyhalogen",
+    "q": "Chloroform is stored in dark amber bottles filled to the brim to prevent formation of:",
+    "o": [
+      "CO2",
+      "Phosgene (COCl2)",
+      "DDT",
+      "Freon"
+    ],
+    "a": 1,
+    "e": "Sunlight and O2 slowly oxidise CHCl3 into poisonous phosgene gas.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_034",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Darzens",
+    "q": "Which method gives the purest alkyl chloride from an alcohol because both byproducts are gases?",
+    "o": [
+      "HCl/ZnCl2",
+      "PCl3",
+      "SOCl2 (thionyl chloride)",
+      "NaCl/H2SO4"
+    ],
+    "a": 2,
+    "e": "SO2 and HCl escape as gases leaving pure R-Cl.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_035",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Peroxide Effect",
+    "q": "Anti-Markovnikov addition in presence of peroxide works ONLY with:",
+    "o": [
+      "HCl",
+      "HBr",
+      "HI",
+      "HF"
+    ],
+    "a": 1,
+    "e": "Only HBr has exothermic propagation steps for the radical peroxide mechanism.",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_036",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Coupling",
+    "q": "Two molecules of aryl halide heated with Na in dry ether yield diphenyl. This is:",
+    "o": [
+      "Wurtz reaction",
+      "Fittig reaction",
+      "Sandmeyer reaction",
+      "Kolbe reaction"
+    ],
+    "a": 1,
+    "e": "Fittig reaction couples two aryl halides using sodium in dry ether.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6"
+  },
+  {
+    "id": "pyq_c_037",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Lucas Test",
+    "q": "Which alcohol gives immediate turbidity with Lucas reagent (conc. HCl + anhyd. ZnCl2)?",
+    "o": [
+      "1° alcohol",
+      "2° alcohol",
+      "3° alcohol",
+      "Methanol"
+    ],
+    "a": 2,
+    "e": "3° carbocation forms instantaneously, giving immediate cloudiness.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_038",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Named Reactions",
+    "q": "Reimer-Tiemann reaction converts phenol into:",
+    "o": [
+      "Salicylic acid",
+      "Salicylaldehyde",
+      "Picric acid",
+      "Benzene"
+    ],
+    "a": 1,
+    "e": "CHCl3 + aq. NaOH introduces −CHO ortho to −OH.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_039",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Named Reactions",
+    "q": "What is the electrophile in the Reimer-Tiemann reaction?",
+    "o": [
+      "NO2+",
+      "Dichlorocarbene (:CCl2)",
+      "Cl+",
+      "CH3+"
+    ],
+    "a": 1,
+    "e": "Base removes HCl from CHCl3 to generate neutral electron-deficient :CCl2.",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_040",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Kolbe",
+    "q": "Kolbe’s reaction converts sodium phenoxide + CO2 into:",
+    "o": [
+      "Salicylaldehyde",
+      "Salicylic acid",
+      "Anisole",
+      "Phenol"
+    ],
+    "a": 1,
+    "e": "Salicylic acid (2-hydroxybenzoic acid) is the precursor to aspirin.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_041",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Acidity",
+    "q": "Picric acid is chemically:",
+    "o": [
+      "2,4,6-tribromophenol",
+      "2,4,6-trinitrophenol",
+      "Salicylic acid",
+      "Benzoic acid"
+    ],
+    "a": 1,
+    "e": "Three strong electron-withdrawing −NO2 groups make it strongly acidic.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_042",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Phenol",
+    "q": "Phenol treated with aqueous bromine water gives a white precipitate of:",
+    "o": [
+      "o-Bromophenol",
+      "2,4,6-tribromophenol",
+      "p-Bromophenol",
+      "Benzyl bromide"
+    ],
+    "a": 1,
+    "e": "Polar aqueous medium strongly activates both ortho and para positions.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_043",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Separation",
+    "q": "Why is o-nitrophenol steam volatile compared to p-nitrophenol?",
+    "o": [
+      "Higher molar mass",
+      "Intramolecular H-bonding",
+      "No H-bonding",
+      "Ionic structure"
+    ],
+    "a": 1,
+    "e": "Intramolecular H-bonding prevents association between molecules, lowering boiling point.",
+    "d": "m",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_044",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Williamson",
+    "q": "To synthesise tert-butyl methyl ether by Williamson synthesis, the best reactants are:",
+    "o": [
+      "tert-Butyl bromide + NaOCH3",
+      "Sodium tert-butoxide + CH3Br",
+      "Methanol + H2SO4",
+      "Chlorobenzene + NaOCH3"
+    ],
+    "a": 1,
+    "e": "Always use a primary halide (CH3Br) to prevent β-elimination.",
+    "d": "h",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_045",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Ether Cleavage",
+    "q": "Anisole (C6H5-O-CH3) heated with HI yields:",
+    "o": [
+      "Iodobenzene + CH3OH",
+      "Phenol + CH3I",
+      "Benzene + CH3I",
+      "Phenol + CH4"
+    ],
+    "a": 1,
+    "e": "The sp² aryl C–O bond is stronger than the methyl C–O bond.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_046",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Dehydration",
+    "q": "Heating ethanol with conc. H2SO4 at 413 K yields predominantly:",
+    "o": [
+      "Ethene",
+      "Diethyl ether",
+      "Ethanal",
+      "Ethanoic acid"
+    ],
+    "a": 1,
+    "e": "413 K favours intermolecular dehydration (ether); 443 K favours elimination (ethene).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_047",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Reduction",
+    "q": "Heating phenol with zinc dust produces:",
+    "o": [
+      "Cyclohexanol",
+      "Benzene",
+      "Toluene",
+      "Benzoic acid"
+    ],
+    "a": 1,
+    "e": "Zinc reduces phenol by removing oxygen to give benzene.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_048",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Acidity",
+    "q": "Correct acidic strength order among alcohols is:",
+    "o": [
+      "3° > 2° > 1°",
+      "1° > 2° > 3°",
+      "2° > 3° > 1°",
+      "All equal"
+    ],
+    "a": 1,
+    "e": "Increasing +I alkyl groups destabilise the alkoxide ion, decreasing acidity.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7"
+  },
+  {
+    "id": "pyq_c_049",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Cannizzaro",
+    "q": "Which aldehyde undergoes the Cannizzaro reaction with conc. NaOH?",
+    "o": [
+      "Ethanal",
+      "Propanal",
+      "Benzaldehyde",
+      "Butanal"
+    ],
+    "a": 2,
+    "e": "Benzaldehyde has NO α-hydrogen, so it undergoes self oxidation-reduction.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_050",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Tests",
+    "q": "Which test distinguishes ethanal from benzaldehyde?",
+    "o": [
+      "2,4-DNP test",
+      "Tollens’ test",
+      "Fehling’s test",
+      "None of these"
+    ],
+    "a": 2,
+    "e": "Aliphatic ethanal gives brick-red Cu2O ppt with Fehling’s; aromatic benzaldehyde does not.",
+    "d": "m",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_051",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Tests",
+    "q": "Yellow precipitate of CHI3 (iodoform) is given by:",
+    "o": [
+      "Methanal",
+      "Propan-1-ol",
+      "Propanone (acetone)",
+      "Benzophenone"
+    ],
+    "a": 2,
+    "e": "Methyl ketones containing CH3CO− give positive iodoform test.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_052",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Aldol",
+    "q": "Dilute NaOH converts two molecules of ethanal into:",
+    "o": [
+      "Ethanol + acetate",
+      "3-Hydroxybutanal (aldol)",
+      "Butane",
+      "Propanoic acid"
+    ],
+    "a": 1,
+    "e": "Ethanal has α-H atoms and undergoes aldol condensation.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_053",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Reduction",
+    "q": "Rosenmund reduction uses which catalyst?",
+    "o": [
+      "Zn-Hg / HCl",
+      "H2 / Pd-BaSO4",
+      "LiAlH4",
+      "NaBH4"
+    ],
+    "a": 1,
+    "e": "Poisoned Pd-BaSO4 stops reduction cleanly at the aldehyde stage.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_054",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Reduction",
+    "q": "Wolff-Kishner reduction converts C=O into CH2 using:",
+    "o": [
+      "Zn-Hg / conc. HCl",
+      "NH2NH2 / KOH in glycol",
+      "PCC",
+      "KMnO4"
+    ],
+    "a": 1,
+    "e": "Used for base-stable substrates containing acid-sensitive groups.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_055",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Etard",
+    "q": "Toluene oxidised with chromyl chloride (CrO2Cl2) in CS2 yields:",
+    "o": [
+      "Benzoic acid",
+      "Benzaldehyde",
+      "Benzyl alcohol",
+      "Phenol"
+    ],
+    "a": 1,
+    "e": "Etard reaction selectively converts toluene to benzaldehyde.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_056",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "HVZ",
+    "q": "Hell-Volhard-Zelinsky (HVZ) reaction introduces a halogen at which carbon of carboxylic acids?",
+    "o": [
+      "β-carbon",
+      "α-carbon",
+      "γ-carbon",
+      "Carbonyl carbon"
+    ],
+    "a": 1,
+    "e": "Requires at least one α-hydrogen with X2 / red phosphorus.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_057",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Acidity",
+    "q": "Which carboxylic acid is the STRONGEST?",
+    "o": [
+      "CH3COOH",
+      "CH2ClCOOH",
+      "CHCl2COOH",
+      "CF3COOH"
+    ],
+    "a": 3,
+    "e": "Three strongly electronegative fluorine atoms maximise −I stabilisation.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_058",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Tests",
+    "q": "Which reagent distinguishes carboxylic acids from phenols by giving brisk CO2 effervescence?",
+    "o": [
+      "FeCl3",
+      "NaHCO3",
+      "Tollens’",
+      "2,4-DNP"
+    ],
+    "a": 1,
+    "e": "Carboxylic acids are stronger than H2CO3 and liberate CO2 from NaHCO3.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_059",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Reactivity",
+    "q": "Why are aldehydes more reactive than ketones toward nucleophilic addition?",
+    "o": [
+      "More +I effect",
+      "Less steric hindrance and weaker +I effect",
+      "Lower boiling point",
+      "Bigger size"
+    ],
+    "a": 1,
+    "e": "Ketones have two bulky electron-donating alkyl groups reducing C=O electrophilicity.",
+    "d": "m",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_060",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Oxidation",
+    "q": "Mild reagent that oxidises 1° alcohol cleanly to aldehyde without forming acid is:",
+    "o": [
+      "KMnO4",
+      "K2Cr2O7 / H2SO4",
+      "PCC",
+      "Conc. HNO3"
+    ],
+    "a": 2,
+    "e": "Pyridinium chlorochromate (PCC) stops neatly at the aldehyde.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8"
+  },
+  {
+    "id": "pyq_c_061",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Tests",
+    "q": "Which amine gives a positive Carbylamine (foul-smelling isocyanide) test?",
+    "o": [
+      "1° amine only",
+      "2° amine only",
+      "3° amine only",
+      "Both 2° and 3°"
+    ],
+    "a": 0,
+    "e": "Both aliphatic and aromatic 1° amines react with CHCl3 + alc. KOH.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_062",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Hinsberg",
+    "q": "Hinsberg’s reagent is chemically:",
+    "o": [
+      "Benzoyl chloride",
+      "Benzenesulphonyl chloride",
+      "Chloroform",
+      "Thionyl chloride"
+    ],
+    "a": 1,
+    "e": "C6H5SO2Cl distinguishes 1° (alkali-soluble), 2° (insoluble), and 3° (no reaction).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_063",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Basicity",
+    "q": "In the gas phase, basic strength of amines follows:",
+    "o": [
+      "1° > 2° > 3° > NH3",
+      "3° > 2° > 1° > NH3",
+      "2° > 1° > 3° > NH3",
+      "NH3 > 1° > 2° > 3°"
+    ],
+    "a": 1,
+    "e": "Without solvation, only the +I effect operates so 3° is most basic.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_064",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Basicity",
+    "q": "In aqueous solution, basic strength of ethyl amines follows:",
+    "o": [
+      "(C2H5)2NH > (C2H5)3N > C2H5NH2 > NH3",
+      "(C2H5)3N > (C2H5)2NH > C2H5NH2",
+      "NH3 > C2H5NH2 > (C2H5)2NH",
+      "C2H5NH2 > (C2H5)2NH > (C2H5)3N"
+    ],
+    "a": 0,
+    "e": "Optimal balance of +I effect, hydration, and steric hindrance makes 2° strongest.",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_065",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Gabriel",
+    "q": "Gabriel phthalimide synthesis CANNOT be used to prepare:",
+    "o": [
+      "Ethanamine",
+      "Propan-1-amine",
+      "Aniline",
+      "Benzylamine"
+    ],
+    "a": 2,
+    "e": "Aryl halides resist nucleophilic substitution by potassium phthalimide.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_066",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Hoffmann",
+    "q": "Propanamide treated with Br2 and aqueous NaOH produces:",
+    "o": [
+      "Propanamine",
+      "Ethanamine",
+      "Methanamine",
+      "Butanamine"
+    ],
+    "a": 1,
+    "e": "Hoffmann bromamide degradation removes the carbonyl carbon (−1 C).",
+    "d": "m",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_067",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Diazonium",
+    "q": "Diazotisation of aniline with NaNO2 + HCl is carried out at:",
+    "o": [
+      "273–278 K (0–5 °C)",
+      "300 K",
+      "350 K",
+      "373 K"
+    ],
+    "a": 0,
+    "e": "Above 5 °C, benzenediazonium chloride hydrolyses to phenol.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_068",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Sandmeyer",
+    "q": "Sandmeyer reaction converts ArN2+Cl− into ArCl using:",
+    "o": [
+      "Cl2 / sunlight",
+      "CuCl / HCl",
+      "NaCl / H2O",
+      "Zn / HCl"
+    ],
+    "a": 1,
+    "e": "Cu(I) halide salts catalyse replacement of the diazonium group.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_069",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Aniline",
+    "q": "Why does aniline NOT undergo Friedel-Crafts alkylation?",
+    "o": [
+      "Too volatile",
+      "Forms a salt with Lewis acid AlCl3",
+      "No benzene ring",
+      "Too acidic"
+    ],
+    "a": 1,
+    "e": "Salt formation places a +ve charge on N, strongly deactivating the ring.",
+    "d": "h",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_070",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Coupling",
+    "q": "Benzenediazonium chloride coupled with phenol in mild alkali gives:",
+    "o": [
+      "Yellow dye",
+      "Orange azo dye",
+      "Blue dye",
+      "White ppt"
+    ],
+    "a": 1,
+    "e": "p-Hydroxyazobenzene is a bright orange azo dye.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_071",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Basicity",
+    "q": "Electron-withdrawing −NO2 group on aniline:",
+    "o": [
+      "Increases basicity",
+      "Decreases basicity",
+      "Has no effect",
+      "Converts it to alkane"
+    ],
+    "a": 1,
+    "e": "−NO2 withdraws electron density, reducing lone-pair availability.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_072",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Reduction",
+    "q": "Best reagent for converting nitrobenzene to aniline on an industrial scale is:",
+    "o": [
+      "LiAlH4",
+      "Fe scrap + HCl",
+      "PCC",
+      "KMnO4"
+    ],
+    "a": 1,
+    "e": "FeCl2 generated in situ hydrolyses to regenerate HCl, so only small acid is needed.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9"
+  },
+  {
+    "id": "pyq_c_073",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Carbohydrates",
+    "q": "Which disaccharide is a NON-REDUCING sugar?",
+    "o": [
+      "Maltose",
+      "Lactose",
+      "Sucrose",
+      "Cellobiose"
+    ],
+    "a": 2,
+    "e": "In sucrose, C-1 of glucose and C-2 of fructose are both engaged in the glycosidic bond.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_074",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Glucose Proofs",
+    "q": "Glucose heated with HI produces n-hexane, proving:",
+    "o": [
+      "Presence of −CHO",
+      "Presence of 5 −OH groups",
+      "Straight chain of 6 carbons",
+      "Presence of C=O"
+    ],
+    "a": 2,
+    "e": "Prolonged heating with HI reduces all oxygenated carbons to n-hexane.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_075",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Glucose Proofs",
+    "q": "Oxidation of glucose with mild Br2 water yields:",
+    "o": [
+      "Saccharic acid",
+      "Gluconic acid",
+      "n-Hexane",
+      "Fructose"
+    ],
+    "a": 1,
+    "e": "Only the aldehyde group is oxidised to −COOH, confirming −CHO.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_076",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Anomers",
+    "q": "α-D-glucose and β-D-glucose differ in configuration at which carbon?",
+    "o": [
+      "C-1 (anomeric carbon)",
+      "C-2",
+      "C-4",
+      "C-6"
+    ],
+    "a": 0,
+    "e": "Anomers differ at the hemiacetal C-1 carbon.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_077",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Amino Acids",
+    "q": "Which naturally occurring amino acid is optically INACTIVE?",
+    "o": [
+      "Alanine",
+      "Glycine",
+      "Valine",
+      "Leucine"
+    ],
+    "a": 1,
+    "e": "Glycine has two identical H atoms on the α-carbon (achiral).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_078",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Proteins",
+    "q": "Which level of protein structure remains intact during denaturation?",
+    "o": [
+      "Primary (1°)",
+      "Secondary (2°)",
+      "Tertiary (3°)",
+      "Quaternary (4°)"
+    ],
+    "a": 0,
+    "e": "Heat/pH changes unfold 2° and 3° folds without breaking peptide bonds.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_079",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Proteins",
+    "q": "Which of the following is a water-insoluble fibrous protein?",
+    "o": [
+      "Albumin",
+      "Insulin",
+      "Keratin",
+      "Haemoglobin"
+    ],
+    "a": 2,
+    "e": "Keratin (hair, nails) and myosin (muscle) are fibrous structural proteins.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_080",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Vitamins",
+    "q": "Which set contains only fat-soluble vitamins?",
+    "o": [
+      "B, C",
+      "A, D, E, K",
+      "A, B, C",
+      "C, D, K"
+    ],
+    "a": 1,
+    "e": "Vitamins A, D, E, and K are stored in liver/adipose tissues.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_081",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Vitamins",
+    "q": "Deficiency of Vitamin C causes:",
+    "o": [
+      "Rickets",
+      "Beri-beri",
+      "Scurvy",
+      "Night blindness"
+    ],
+    "a": 2,
+    "e": "Ascorbic acid (Vitamin C) deficiency causes bleeding gums (scurvy).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_082",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Nucleic Acids",
+    "q": "Which nitrogenous base is present in RNA but ABSENT in DNA?",
+    "o": [
+      "Adenine",
+      "Guanine",
+      "Uracil",
+      "Cytosine"
+    ],
+    "a": 2,
+    "e": "DNA contains Thymine (T) while RNA contains Uracil (U).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_083",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Nucleic Acids",
+    "q": "A nucleotide consists of:",
+    "o": [
+      "Base + Sugar",
+      "Base + Phosphate",
+      "Base + Sugar + Phosphate",
+      "Sugar + Phosphate only"
+    ],
+    "a": 2,
+    "e": "Nucleoside = Base + Sugar; adding a phosphate group yields a nucleotide.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_084",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Starch",
+    "q": "The water-soluble linear component of starch is:",
+    "o": [
+      "Amylose",
+      "Amylopectin",
+      "Cellulose",
+      "Glycogen"
+    ],
+    "a": 0,
+    "e": "Amylose is a linear α-1,4 chain constituting 15–20% of starch.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10"
+  }
+]

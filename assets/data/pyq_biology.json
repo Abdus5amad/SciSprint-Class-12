@@ -1,0 +1,4002 @@
+[
+  {
+    "id": "pyq_b_095",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following nourishes developing pollen grains?",
+    "o": [
+      "Nucellus",
+      "Middle layer",
+      "Tapetum",
+      "Endothecium"
+    ],
+    "a": 2,
+    "e": "Tapetum nourishes developing pollen grains.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_099",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following forms the decay-resistant exine wall of pollen?",
+    "o": [
+      "Starch",
+      "Chitin",
+      "Glycogen",
+      "Sporopollenin"
+    ],
+    "a": 3,
+    "e": "Sporopollenin forms the decay-resistant exine wall of pollen.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_103",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following allows emergence of the pollen tube from exine?",
+    "o": [
+      "Coleorrhiza",
+      "Funicle",
+      "Germ pore",
+      "Coleoptile"
+    ],
+    "a": 2,
+    "e": "Germ pore allows emergence of the pollen tube from exine.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_107",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following is the larger food-storing cell inside a 2-celled pollen grain?",
+    "o": [
+      "Perisperm",
+      "Hilum",
+      "Vegetative cell",
+      "Endosperm"
+    ],
+    "a": 2,
+    "e": "Vegetative cell is the larger food-storing cell inside a 2-celled pollen grain.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_111",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following divides mitotically to form two male gametes?",
+    "o": [
+      "Hilum",
+      "Coleorrhiza",
+      "Endosperm",
+      "Generative cell"
+    ],
+    "a": 3,
+    "e": "Generative cell divides mitotically to form two male gametes.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_115",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following helps in dehiscence of the mature anther?",
+    "o": [
+      "Endothecium",
+      "Tapetum",
+      "Middle layer",
+      "Nucellus"
+    ],
+    "a": 0,
+    "e": "Endothecium helps in dehiscence of the mature anther.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_119",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following is fusion of one male gamete with the egg cell to form a zygote?",
+    "o": [
+      "Elution",
+      "Capping",
+      "Xenogamy",
+      "Syngamy"
+    ],
+    "a": 3,
+    "e": "Syngamy is fusion of one male gamete with the egg cell to form a zygote.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_123",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following forms the triploid Primary Endosperm Nucleus (3n)?",
+    "o": [
+      "Syngamy",
+      "Xenogamy",
+      "Autogamy",
+      "Triple fusion"
+    ],
+    "a": 3,
+    "e": "Triple fusion forms the triploid Primary Endosperm Nucleus (3n).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_127",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following provides nutrition to the developing angiosperm embryo?",
+    "o": [
+      "Germ pore",
+      "Endosperm",
+      "Coleoptile",
+      "Perisperm"
+    ],
+    "a": 1,
+    "e": "Endosperm provides nutrition to the developing angiosperm embryo.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_131",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following produces seeds without fertilisation in grasses and Asteraceae?",
+    "o": [
+      "Apomixis",
+      "Elution",
+      "Capping",
+      "Xenogamy"
+    ],
+    "a": 0,
+    "e": "Apomixis produces seeds without fertilisation in grasses and Asteraceae.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_135",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following produces more than one embryo inside a single seed as in citrus?",
+    "o": [
+      "Polyembryony",
+      "Xenogamy",
+      "Syngamy",
+      "Apomixis"
+    ],
+    "a": 0,
+    "e": "Polyembryony produces more than one embryo inside a single seed as in citrus.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_139",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following encloses the shoot apex and leaf primordia in monocot embryos?",
+    "o": [
+      "Coleoptile",
+      "Scutellum",
+      "Germ pore",
+      "Perisperm"
+    ],
+    "a": 0,
+    "e": "Coleoptile encloses the shoot apex and leaf primordia in monocot embryos.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_143",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following encloses the radicle and root cap in grass embryos?",
+    "o": [
+      "Coleoptile",
+      "Coleorrhiza",
+      "Endosperm",
+      "Perisperm"
+    ],
+    "a": 1,
+    "e": "Coleorrhiza encloses the radicle and root cap in grass embryos.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_147",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following is the single cotyledon in grass family embryos?",
+    "o": [
+      "Germ pore",
+      "Coleoptile",
+      "Perisperm",
+      "Scutellum"
+    ],
+    "a": 3,
+    "e": "Scutellum is the single cotyledon in grass family embryos.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_151",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following is the residual persistent nucellus seen in black pepper and beet?",
+    "o": [
+      "Scutellum",
+      "Coleorrhiza",
+      "Perisperm",
+      "Germ pore"
+    ],
+    "a": 2,
+    "e": "Perisperm is the residual persistent nucellus seen in black pepper and beet.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_155",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following guides the pollen tube into the synergid?",
+    "o": [
+      "Coleoptile",
+      "Filiform apparatus",
+      "Coleorrhiza",
+      "Hilum"
+    ],
+    "a": 1,
+    "e": "Filiform apparatus guides the pollen tube into the synergid.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_159",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following transfers pollen from anther to stigma of the very same flower?",
+    "o": [
+      "Polyembryony",
+      "Spooling",
+      "Autogamy",
+      "Capping"
+    ],
+    "a": 2,
+    "e": "Autogamy transfers pollen from anther to stigma of the very same flower.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_163",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following transfers pollen between different flowers on the same plant?",
+    "o": [
+      "Apomixis",
+      "Elution",
+      "Capping",
+      "Geitonogamy"
+    ],
+    "a": 3,
+    "e": "Geitonogamy transfers pollen between different flowers on the same plant.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_167",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following transfers pollen between flowers on two genetically different plants?",
+    "o": [
+      "Xenogamy",
+      "Syngamy",
+      "Splicing",
+      "Elution"
+    ],
+    "a": 0,
+    "e": "Xenogamy transfers pollen between flowers on two genetically different plants.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_171",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which of the following removes anthers before dehiscence in bisexual flowers for hybridisation?",
+    "o": [
+      "Autogamy",
+      "Emasculation",
+      "Polyembryony",
+      "Apomixis"
+    ],
+    "a": 1,
+    "e": "Emasculation removes anthers before dehiscence in bisexual flowers for hybridisation.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_175",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Tapetum?",
+    "o": [
+      "Divides mitotically to form two male gametes",
+      "Stains dna fragments bright orange under uv light",
+      "Nourishes developing pollen grains",
+      "Guides the pollen tube into the synergid"
+    ],
+    "a": 2,
+    "e": "Tapetum nourishes developing pollen grains.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_179",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Sporopollenin?",
+    "o": [
+      "Help collect the ovum after ovulation at the infundibulum",
+      "Codes for beta-galactosidase to hydrolyse lactose",
+      "Forms the decay-resistant exine wall of pollen",
+      "Acts as the cellular factory for protein synthesis"
+    ],
+    "a": 2,
+    "e": "Sporopollenin forms the decay-resistant exine wall of pollen.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_183",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Germ pore?",
+    "o": [
+      "Contains enzymes that help sperm penetrate the ovum",
+      "Is fusion of one male gamete with the egg cell to form a zygote",
+      "Allows emergence of the pollen tube from exine",
+      "Transforms spermatids into mature spermatozoa"
+    ],
+    "a": 2,
+    "e": "Germ pore allows emergence of the pollen tube from exine.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_187",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Vegetative cell?",
+    "o": [
+      "Encloses the radicle and root cap in grass embryos",
+      "Adds 200–300 adenylate residues at the 3′-end of hnrna",
+      "Is the larger food-storing cell inside a 2-celled pollen grain",
+      "Joins okazaki fragments on the lagging strand during replication"
+    ],
+    "a": 2,
+    "e": "Vegetative cell is the larger food-storing cell inside a 2-celled pollen grain.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_191",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Generative cell?",
+    "o": [
+      "Encloses the radicle and root cap in grass embryos",
+      "Is the larger food-storing cell inside a 2-celled pollen grain",
+      "Divides mitotically to form two male gametes",
+      "Acts as the inducer switching the lac operon on"
+    ],
+    "a": 2,
+    "e": "Generative cell divides mitotically to form two male gametes.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_195",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Endothecium?",
+    "o": [
+      "Allows emergence of the pollen tube from exine",
+      "Forms the decay-resistant exine wall of pollen",
+      "Helps in dehiscence of the mature anther",
+      "Shows strong contractions during delivery of the baby"
+    ],
+    "a": 2,
+    "e": "Endothecium helps in dehiscence of the mature anther.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_199",
+    "s": "biology",
+    "c": "bio12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Syngamy?",
+    "o": [
+      "Breaks bacterial cell walls to release cellular dna",
+      "Is fusion of one male gamete with the egg cell to form a zygote",
+      "Releases sperms from seminiferous tubules",
+      "Is the first yellow milk rich in iga antibodies"
+    ],
+    "a": 1,
+    "e": "Syngamy is fusion of one male gamete with the egg cell to form a zygote.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 1"
+  },
+  {
+    "id": "pyq_b_096",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following secrete testicular hormones called androgens?",
+    "o": [
+      "Thrombocytes",
+      "Chondrocytes",
+      "Leydig cells",
+      "Osteocytes"
+    ],
+    "a": 2,
+    "e": "Leydig cells secrete testicular hormones called androgens.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_100",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following provide nutrition to developing germ cells in seminiferous tubules?",
+    "o": [
+      "Sertoli cells",
+      "Osteocytes",
+      "Leydig cells",
+      "Thrombocytes"
+    ],
+    "a": 0,
+    "e": "Sertoli cells provide nutrition to developing germ cells in seminiferous tubules.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_104",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following contains enzymes that help sperm penetrate the ovum?",
+    "o": [
+      "Euchromatin",
+      "Trophoblast",
+      "Acrosome",
+      "Nucleosome"
+    ],
+    "a": 2,
+    "e": "Acrosome contains enzymes that help sperm penetrate the ovum.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_108",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following contains numerous mitochondria for swimming energy?",
+    "o": [
+      "Acrosome",
+      "Bioreactor",
+      "Heterochromatin",
+      "Middle piece of sperm"
+    ],
+    "a": 3,
+    "e": "Middle piece of sperm contains numerous mitochondria for swimming energy.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_112",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following help collect the ovum after ovulation at the infundibulum?",
+    "o": [
+      "Perimetrium",
+      "Myometrium",
+      "Corpus luteum",
+      "Fimbriae"
+    ],
+    "a": 3,
+    "e": "Fimbriae help collect the ovum after ovulation at the infundibulum.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_116",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following undergoes cyclical changes during the menstrual cycle?",
+    "o": [
+      "Endometrium",
+      "Perimetrium",
+      "Fimbriae",
+      "Corpus luteum"
+    ],
+    "a": 0,
+    "e": "Endometrium undergoes cyclical changes during the menstrual cycle.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_120",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following shows strong contractions during delivery of the baby?",
+    "o": [
+      "Corpus luteum",
+      "Perimetrium",
+      "Cervix",
+      "Myometrium"
+    ],
+    "a": 3,
+    "e": "Myometrium shows strong contractions during delivery of the baby.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_124",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following secretes large amounts of progesterone to maintain endometrium?",
+    "o": [
+      "Cervix",
+      "Corpus luteum",
+      "Myometrium",
+      "Perimetrium"
+    ],
+    "a": 1,
+    "e": "Corpus luteum secretes large amounts of progesterone to maintain endometrium.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_128",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following is the first yellow milk rich in IgA antibodies?",
+    "o": [
+      "Colostrum",
+      "Sporopollenin",
+      "Glycogen",
+      "Lactose"
+    ],
+    "a": 0,
+    "e": "Colostrum is the first yellow milk rich in IgA antibodies.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_132",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following causes stronger uterine contractions during parturition?",
+    "o": [
+      "Relaxin",
+      "Progesterone",
+      "Oxytocin",
+      "Insulin"
+    ],
+    "a": 2,
+    "e": "Oxytocin causes stronger uterine contractions during parturition.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_136",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following is produced only during pregnancy by the placenta?",
+    "o": [
+      "Progesterone",
+      "FSH",
+      "Relaxin",
+      "hCG"
+    ],
+    "a": 3,
+    "e": "hCG is produced only during pregnancy by the placenta.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_140",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following is secreted by the ovary during the later phase of pregnancy?",
+    "o": [
+      "Oxytocin",
+      "hCG",
+      "Relaxin",
+      "FSH"
+    ],
+    "a": 2,
+    "e": "Relaxin is secreted by the ovary during the later phase of pregnancy.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_144",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following triggers rupture of the Graafian follicle for ovulation?",
+    "o": [
+      "Insulin",
+      "Relaxin",
+      "FSH",
+      "LH surge"
+    ],
+    "a": 3,
+    "e": "LH surge triggers rupture of the Graafian follicle for ovulation.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_148",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following prevents entry of additional sperms into the ovum?",
+    "o": [
+      "Nucleosome",
+      "Euchromatin",
+      "Zona pellucida",
+      "Acrosome"
+    ],
+    "a": 2,
+    "e": "Zona pellucida prevents entry of additional sperms into the ovum.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_152",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following is the outer layer of the blastocyst that attaches to the endometrium?",
+    "o": [
+      "Acrosome",
+      "Morula",
+      "Heterochromatin",
+      "Trophoblast"
+    ],
+    "a": 3,
+    "e": "Trophoblast is the outer layer of the blastocyst that attaches to the endometrium.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_156",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following differentiates into the embryo proper?",
+    "o": [
+      "Morula",
+      "Euchromatin",
+      "Acrosome",
+      "Inner cell mass"
+    ],
+    "a": 3,
+    "e": "Inner cell mass differentiates into the embryo proper.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_160",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following transforms spermatids into mature spermatozoa?",
+    "o": [
+      "Triple fusion",
+      "Polyembryony",
+      "Xenogamy",
+      "Spermiogenesis"
+    ],
+    "a": 3,
+    "e": "Spermiogenesis transforms spermatids into mature spermatozoa.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_164",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following releases sperms from seminiferous tubules?",
+    "o": [
+      "Spermiation",
+      "Xenogamy",
+      "Polyembryony",
+      "Syngamy"
+    ],
+    "a": 0,
+    "e": "Spermiation releases sperms from seminiferous tubules.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_168",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following is the solid ball-like embryo with 8 to 16 blastomeres?",
+    "o": [
+      "Bioreactor",
+      "Trophoblast",
+      "Morula",
+      "Nucleosome"
+    ],
+    "a": 2,
+    "e": "Morula is the solid ball-like embryo with 8 to 16 blastomeres.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_172",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "Which of the following marks the first menstruation beginning at puberty?",
+    "o": [
+      "Splicing",
+      "Syngamy",
+      "Spooling",
+      "Menarche"
+    ],
+    "a": 3,
+    "e": "Menarche marks the first menstruation beginning at puberty.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_176",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Leydig cells?",
+    "o": [
+      "Secrete testicular hormones called androgens",
+      "Shows strong contractions during delivery of the baby",
+      "Serves both as initiator codon and codes for methionine",
+      "Prevents entry of additional sperms into the ovum"
+    ],
+    "a": 0,
+    "e": "Leydig cells secrete testicular hormones called androgens.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_180",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Sertoli cells?",
+    "o": [
+      "Transcribes trna, 5srrna, and snrnas in eukaryotes",
+      "Help collect the ovum after ovulation at the infundibulum",
+      "Is the residual persistent nucellus seen in black pepper and beet",
+      "Provide nutrition to developing germ cells in seminiferous tubules"
+    ],
+    "a": 3,
+    "e": "Sertoli cells provide nutrition to developing germ cells in seminiferous tubules.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_184",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Acrosome?",
+    "o": [
+      "Joins okazaki fragments on the lagging strand during replication",
+      "Contains enzymes that help sperm penetrate the ovum",
+      "Is fusion of one male gamete with the egg cell to form a zygote",
+      "Initiates replication and controls plasmid copy number"
+    ],
+    "a": 1,
+    "e": "Acrosome contains enzymes that help sperm penetrate the ovum.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_188",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Middle piece of sperm?",
+    "o": [
+      "Shows strong contractions during delivery of the baby",
+      "Contains numerous mitochondria for swimming energy",
+      "Is loosely packed, lightly stained, transcriptionally active chromatin",
+      "Contains roughly 200 bp of dna wrapped around a histone octamer"
+    ],
+    "a": 1,
+    "e": "Middle piece of sperm contains numerous mitochondria for swimming energy.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_192",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Fimbriae?",
+    "o": [
+      "Encloses the radicle and root cap in grass embryos",
+      "Recognises and cuts the palindromic sequence 5′-gaattc-3′",
+      "Help collect the ovum after ovulation at the infundibulum",
+      "Transfers pollen from anther to stigma of the very same flower"
+    ],
+    "a": 2,
+    "e": "Fimbriae help collect the ovum after ovulation at the infundibulum.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_196",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Endometrium?",
+    "o": [
+      "Adds 200–300 adenylate residues at the 3′-end of hnrna",
+      "Undergoes cyclical changes during the menstrual cycle",
+      "Shows strong contractions during delivery of the baby",
+      "Helps in dehiscence of the mature anther"
+    ],
+    "a": 1,
+    "e": "Endometrium undergoes cyclical changes during the menstrual cycle.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_200",
+    "s": "biology",
+    "c": "bio12_ch02",
+    "topic": "Ch 2 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Myometrium?",
+    "o": [
+      "Is the larger food-storing cell inside a 2-celled pollen grain",
+      "Shows strong contractions during delivery of the baby",
+      "Marks the first menstruation beginning at puberty",
+      "Is the outer layer of the blastocyst that attaches to the endometrium"
+    ],
+    "a": 1,
+    "e": "Myometrium shows strong contractions during delivery of the baby.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 2"
+  },
+  {
+    "id": "pyq_b_001",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "Contraceptives",
+    "q": "Which of the following is a hormone-releasing IUD?",
+    "o": [
+      "Cu-T",
+      "Cu-7",
+      "LNG-20",
+      "Lippes loop"
+    ],
+    "a": 2,
+    "e": "LNG-20 and Progestasert release hormones that make the uterus unsuitable for implantation.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_002",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "Contraceptives",
+    "q": "Which contraceptive method also protects users from sexually transmitted infections (STIs)?",
+    "o": [
+      "Oral pills",
+      "Condoms",
+      "Cu-T",
+      "Tubectomy"
+    ],
+    "a": 1,
+    "e": "Barrier methods such as condoms prevent both pregnancy and transmission of STIs including HIV.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_003",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "Contraceptives",
+    "q": "Saheli, developed by CDRI Lucknow, is a:",
+    "o": [
+      "Steroidal daily pill",
+      "Non-steroidal once-a-week pill",
+      "Copper IUD",
+      "Barrier foam"
+    ],
+    "a": 1,
+    "e": "Saheli contains centchroman, a non-steroidal oral contraceptive taken once a week after initial priming.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_004",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "Contraceptives",
+    "q": "Lactational amenorrhea method (LAM) is reliable for up to how many months after parturition?",
+    "o": [
+      "2 months",
+      "6 months",
+      "12 months",
+      "18 months"
+    ],
+    "a": 1,
+    "e": "Intense breastfeeding suppresses ovulation for roughly 6 months following delivery.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_005",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "Contraceptives",
+    "q": "Assertion (A): Vasectomy prevents pregnancy by blocking sperm transport. Reason (R): Vasectomy permanently stops spermatogenesis in the testes.",
+    "o": [
+      "Both A and R are true, R explains A",
+      "Both A and R are true, R does not explain A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "a": 2,
+    "e": "Vasectomy cuts/ties the vas deferens to block transport; spermatogenesis continues normally in the testes.",
+    "d": "h",
+    "type": "Assertion-Reason",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_006",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "MTP & Amniocentesis",
+    "q": "Medical Termination of Pregnancy (MTP) is considered relatively safe up to:",
+    "o": [
+      "12 weeks",
+      "20 weeks",
+      "28 weeks",
+      "36 weeks"
+    ],
+    "a": 0,
+    "e": "MTP is safest during the first trimester (up to 12 weeks of pregnancy).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_007",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "ART",
+    "q": "Transfer of an embryo with more than 8 blastomeres into the uterus is known as:",
+    "o": [
+      "ZIFT",
+      "IUT",
+      "GIFT",
+      "ICSI"
+    ],
+    "a": 1,
+    "e": "Embryos beyond 8 blastomeres are transferred into the uterus via Intra Uterine Transfer (IUT).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_008",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "ART",
+    "q": "In which ART procedure does fertilisation take place in vivo inside the fallopian tube?",
+    "o": [
+      "IVF",
+      "ICSI",
+      "GIFT",
+      "IUT"
+    ],
+    "a": 2,
+    "e": "GIFT transfers a donor ovum into the recipient’s fallopian tube, where fertilisation occurs naturally.",
+    "d": "m",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_009",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "STIs",
+    "q": "Which set contains only viral STIs that are NOT completely curable?",
+    "o": [
+      "Syphilis, Gonorrhoea, HIV",
+      "Hepatitis-B, Genital herpes, HIV",
+      "Chlamydiasis, Syphilis, Herpes",
+      "Trichomoniasis, HIV, Syphilis"
+    ],
+    "a": 1,
+    "e": "Hepatitis-B, genital herpes, and HIV infections are viral STIs that cannot be completely cured.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_010",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "ART",
+    "q": "Direct injection of a single sperm into the ovum cytoplasm in vitro is called:",
+    "o": [
+      "AI",
+      "ZIFT",
+      "ICSI",
+      "GIFT"
+    ],
+    "a": 2,
+    "e": "ICSI (Intra Cytoplasmic Sperm Injection) directly introduces a sperm into the egg.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_011",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "Contraceptives",
+    "q": "Copper ions released by Cu-T primarily act by:",
+    "o": [
+      "Killing the ovum",
+      "Suppressing sperm motility",
+      "Blocking LH surge",
+      "Thickening endometrium"
+    ],
+    "a": 1,
+    "e": "Cu ions reduce sperm motility and their fertilising capacity.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_012",
+    "s": "biology",
+    "c": "bio12_ch03",
+    "topic": "Amniocentesis",
+    "q": "Amniocentesis was legally banned in India primarily to prevent:",
+    "o": [
+      "Down’s syndrome testing",
+      "Haemophilia diagnosis",
+      "Female foeticide",
+      "Multiple pregnancies"
+    ],
+    "a": 2,
+    "e": "Misuse of amniocentesis for prenatal sex determination led to female foeticide.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 3"
+  },
+  {
+    "id": "pyq_b_013",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Mendelian Ratios",
+    "q": "In Snapdragon (Antirrhinum), incomplete dominance yields an F2 phenotypic ratio of:",
+    "o": [
+      "3 : 1",
+      "1 : 2 : 1",
+      "9 : 3 : 3 : 1",
+      "2 : 1"
+    ],
+    "a": 1,
+    "e": "Red (RR) : Pink (Rr) : White (rr) gives a 1:2:1 phenotypic ratio matching the genotypic ratio.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_014",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Multiple Allelism",
+    "q": "How many genotypes and phenotypes are possible in the human ABO blood group system?",
+    "o": [
+      "4 genotypes, 4 phenotypes",
+      "6 genotypes, 4 phenotypes",
+      "4 genotypes, 6 phenotypes",
+      "6 genotypes, 6 phenotypes"
+    ],
+    "a": 1,
+    "e": "Three alleles (IA, IB, i) produce 6 genotypes and 4 phenotypes (A, B, AB, O).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_015",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Test Cross",
+    "q": "A monohybrid test cross between a heterozygous tall pea plant (Tt) and dwarf plant (tt) gives:",
+    "o": [
+      "3 tall : 1 dwarf",
+      "1 tall : 1 dwarf",
+      "All tall",
+      "2 tall : 1 dwarf"
+    ],
+    "a": 1,
+    "e": "Tt × tt produces 50% Tt (tall) and 50% tt (dwarf), i.e. 1:1.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_016",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Sex Determination",
+    "q": "In birds, sex determination follows the:",
+    "o": [
+      "XX–XY male heterogamety",
+      "XX–XO male heterogamety",
+      "ZZ–ZW female heterogamety",
+      "Haplodiploidy"
+    ],
+    "a": 2,
+    "e": "Female birds are heterogametic (ZW) and males are homogametic (ZZ).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_017",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Genetic Disorders",
+    "q": "Sickle-cell anaemia is caused by substituting glutamic acid with which amino acid at position 6 of β-globin?",
+    "o": [
+      "Valine",
+      "Alanine",
+      "Glycine",
+      "Proline"
+    ],
+    "a": 0,
+    "e": "Point mutation GAG → GUG replaces glutamic acid with valine at the 6th position.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_018",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Chromosomal Disorders",
+    "q": "Which karyotype corresponds to Klinefelter’s syndrome?",
+    "o": [
+      "45, XO",
+      "47, XXY",
+      "47, +21",
+      "46, XY"
+    ],
+    "a": 1,
+    "e": "Klinefelter’s syndrome is caused by an extra X chromosome (47, XXY) resulting in sterile males with gynaecomastia.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_019",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Chromosomal Disorders",
+    "q": "Turner’s syndrome individuals have the karyotype:",
+    "o": [
+      "45, XO",
+      "47, XXX",
+      "47, XXY",
+      "47, +18"
+    ],
+    "a": 0,
+    "e": "Loss of one X chromosome (45, XO) produces sterile females with rudimentary ovaries.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_020",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Linkage",
+    "q": "Who used recombination frequencies to construct the first genetic linkage map of Drosophila?",
+    "o": [
+      "Gregor Mendel",
+      "Alfred Sturtevant",
+      "Walter Sutton",
+      "Hugo de Vries"
+    ],
+    "a": 1,
+    "e": "Morgan’s student Alfred Sturtevant mapped gene distances using % recombination.",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_021",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Linkage",
+    "q": "If two genes on the same chromosome are tightly linked, their recombination percentage will be:",
+    "o": [
+      "Very high (~50%)",
+      "Very low",
+      "Always 100%",
+      "Always 25%"
+    ],
+    "a": 1,
+    "e": "Tight linkage keeps parental allele combinations together, reducing recombination.",
+    "d": "m",
+    "type": "Competency",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_022",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Pleiotropy",
+    "q": "Phenylketonuria is a classic example of:",
+    "o": [
+      "Codominance",
+      "Pleiotropy",
+      "Incomplete dominance",
+      "Polyploidy"
+    ],
+    "a": 1,
+    "e": "A single gene mutation causes multiple phenotypic effects including mental retardation and reduced pigmentation.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_023",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Disorders",
+    "q": "Assertion (A): Thalassaemia is a quantitative problem. Reason (R): It results from reduced synthesis of one of the globin chains.",
+    "o": [
+      "Both A and R are true, R explains A",
+      "Both A and R are true, R does not explain A",
+      "A is true, R is false",
+      "A is false, R is true"
+    ],
+    "a": 0,
+    "e": "Unlike sickle-cell anaemia (qualitative), thalassaemia lowers the quantity of α or β globin chains synthesised.",
+    "d": "h",
+    "type": "Assertion-Reason",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_024",
+    "s": "biology",
+    "c": "bio12_ch04_mendel",
+    "topic": "Sex Determination",
+    "q": "In honey bees, male drones develop by parthenogenesis and have which ploidy?",
+    "o": [
+      "Diploid (2n = 32)",
+      "Haploid (n = 16)",
+      "Triploid (3n = 48)",
+      "Tetraploid (4n = 64)"
+    ],
+    "a": 1,
+    "e": "Drones develop from unfertilised eggs and are haploid (n = 16).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 4"
+  },
+  {
+    "id": "pyq_b_097",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following are positively charged basic proteins around which DNA wraps?",
+    "o": [
+      "Starch",
+      "Ethidium bromide",
+      "Colostrum",
+      "Histones"
+    ],
+    "a": 3,
+    "e": "Histones are positively charged basic proteins around which DNA wraps.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_101",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following contains roughly 200 bp of DNA wrapped around a histone octamer?",
+    "o": [
+      "Morula",
+      "Trophoblast",
+      "Heterochromatin",
+      "Nucleosome"
+    ],
+    "a": 3,
+    "e": "Nucleosome contains roughly 200 bp of DNA wrapped around a histone octamer.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_105",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following is loosely packed, lightly stained, transcriptionally active chromatin?",
+    "o": [
+      "Heterochromatin",
+      "Ribosome",
+      "Euchromatin",
+      "Acrosome"
+    ],
+    "a": 2,
+    "e": "Euchromatin is loosely packed, lightly stained, transcriptionally active chromatin.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_109",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following is densely packed, darkly stained, transcriptionally inactive chromatin?",
+    "o": [
+      "Acrosome",
+      "Morula",
+      "Bioreactor",
+      "Heterochromatin"
+    ],
+    "a": 3,
+    "e": "Heterochromatin is densely packed, darkly stained, transcriptionally inactive chromatin.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_113",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following joins Okazaki fragments on the lagging strand during replication?",
+    "o": [
+      "DNA helicase",
+      "Chitinase",
+      "DNA ligase",
+      "EcoRI"
+    ],
+    "a": 2,
+    "e": "DNA ligase joins Okazaki fragments on the lagging strand during replication.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_117",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following unwinds the double-stranded DNA helix at the replication fork?",
+    "o": [
+      "Cellulase",
+      "EcoRI",
+      "Pepsin",
+      "DNA helicase"
+    ],
+    "a": 3,
+    "e": "DNA helicase unwinds the double-stranded DNA helix at the replication fork.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_121",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following transcribes ribosomal RNAs (28S, 18S, 5.8S) in eukaryotes?",
+    "o": [
+      "RNA polymerase I",
+      "EcoRI",
+      "DNA helicase",
+      "Pepsin"
+    ],
+    "a": 0,
+    "e": "RNA polymerase I transcribes ribosomal RNAs (28S, 18S, 5.8S) in eukaryotes.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_125",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following transcribes hnRNA (precursor of mRNA) in eukaryotes?",
+    "o": [
+      "Chitinase",
+      "RNA polymerase II",
+      "DNA helicase",
+      "Cellulase"
+    ],
+    "a": 1,
+    "e": "RNA polymerase II transcribes hnRNA (precursor of mRNA) in eukaryotes.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_129",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following transcribes tRNA, 5srRNA, and snRNAs in eukaryotes?",
+    "o": [
+      "EcoRI",
+      "Pepsin",
+      "Cellulase",
+      "RNA polymerase III"
+    ],
+    "a": 3,
+    "e": "RNA polymerase III transcribes tRNA, 5srRNA, and snRNAs in eukaryotes.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_133",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following removes non-coding introns and joins coding exons in hnRNA?",
+    "o": [
+      "Splicing",
+      "Triple fusion",
+      "Polyembryony",
+      "Spooling"
+    ],
+    "a": 0,
+    "e": "Splicing removes non-coding introns and joins coding exons in hnRNA.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_137",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following adds methyl guanosine triphosphate to the 5′-end of hnRNA?",
+    "o": [
+      "Autogamy",
+      "Capping",
+      "Spooling",
+      "Syngamy"
+    ],
+    "a": 1,
+    "e": "Capping adds methyl guanosine triphosphate to the 5′-end of hnRNA.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_141",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following adds 200–300 adenylate residues at the 3′-end of hnRNA?",
+    "o": [
+      "Tailing",
+      "Xenogamy",
+      "Polyembryony",
+      "Triple fusion"
+    ],
+    "a": 0,
+    "e": "Tailing adds 200–300 adenylate residues at the 3′-end of hnRNA.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_145",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following acts as the cellular factory for protein synthesis?",
+    "o": [
+      "Euchromatin",
+      "Acrosome",
+      "Morula",
+      "Ribosome"
+    ],
+    "a": 3,
+    "e": "Ribosome acts as the cellular factory for protein synthesis.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_149",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following codes for beta-galactosidase to hydrolyse lactose?",
+    "o": [
+      "ori site",
+      "VNTR",
+      "lacZ gene",
+      "Selectable marker"
+    ],
+    "a": 2,
+    "e": "lacZ gene codes for beta-galactosidase to hydrolyse lactose.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_153",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following codes for permease increasing cell permeability to beta-galactosides?",
+    "o": [
+      "VNTR",
+      "lacA gene",
+      "ori site",
+      "lacY gene"
+    ],
+    "a": 3,
+    "e": "lacY gene codes for permease increasing cell permeability to beta-galactosides.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_157",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following codes for transacetylase in the lac operon?",
+    "o": [
+      "VNTR",
+      "lacA gene",
+      "lacZ gene",
+      "ori site"
+    ],
+    "a": 1,
+    "e": "lacA gene codes for transacetylase in the lac operon.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_161",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following serves both as initiator codon and codes for Methionine?",
+    "o": [
+      "UAA codon",
+      "UGA codon",
+      "UUU codon",
+      "AUG codon"
+    ],
+    "a": 3,
+    "e": "AUG codon serves both as initiator codon and codes for Methionine.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_165",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following acts as a stop codon terminating translation?",
+    "o": [
+      "AUG codon",
+      "UGA codon",
+      "UUU codon",
+      "UAA codon"
+    ],
+    "a": 3,
+    "e": "UAA codon acts as a stop codon terminating translation.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_169",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following acts as the inducer switching the lac operon ON?",
+    "o": [
+      "Lactose",
+      "Colostrum",
+      "Glycogen",
+      "Sporopollenin"
+    ],
+    "a": 0,
+    "e": "Lactose acts as the inducer switching the lac operon ON.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_173",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "Which of the following forms the basis of DNA fingerprinting polymorphism?",
+    "o": [
+      "lacY gene",
+      "VNTR",
+      "lacA gene",
+      "lacZ gene"
+    ],
+    "a": 1,
+    "e": "VNTR forms the basis of DNA fingerprinting polymorphism.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_177",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Histones?",
+    "o": [
+      "Are positively charged basic proteins around which dna wraps",
+      "Produces more than one embryo inside a single seed as in citrus",
+      "Is the first yellow milk rich in iga antibodies",
+      "Is fusion of one male gamete with the egg cell to form a zygote"
+    ],
+    "a": 0,
+    "e": "Histones are positively charged basic proteins around which DNA wraps.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_181",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Nucleosome?",
+    "o": [
+      "Differentiates into the embryo proper",
+      "Codes for beta-galactosidase to hydrolyse lactose",
+      "Contains roughly 200 bp of dna wrapped around a histone octamer",
+      "Guides the pollen tube into the synergid"
+    ],
+    "a": 2,
+    "e": "Nucleosome contains roughly 200 bp of DNA wrapped around a histone octamer.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_185",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Euchromatin?",
+    "o": [
+      "Injects recombinant dna directly into animal cell nuclei",
+      "Forms the basis of dna fingerprinting polymorphism",
+      "Is loosely packed, lightly stained, transcriptionally active chromatin",
+      "Removes anthers before dehiscence in bisexual flowers for hybridisation"
+    ],
+    "a": 2,
+    "e": "Euchromatin is loosely packed, lightly stained, transcriptionally active chromatin.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_189",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Heterochromatin?",
+    "o": [
+      "Contains enzymes that help sperm penetrate the ovum",
+      "Contains roughly 200 bp of dna wrapped around a histone octamer",
+      "Is densely packed, darkly stained, transcriptionally inactive chromatin",
+      "Differentiates into the embryo proper"
+    ],
+    "a": 2,
+    "e": "Heterochromatin is densely packed, darkly stained, transcriptionally inactive chromatin.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_193",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes DNA ligase?",
+    "o": [
+      "Is the residual persistent nucellus seen in black pepper and beet",
+      "Remains active at high temperatures during pcr extension",
+      "Is secreted by the ovary during the later phase of pregnancy",
+      "Joins okazaki fragments on the lagging strand during replication"
+    ],
+    "a": 3,
+    "e": "DNA ligase joins Okazaki fragments on the lagging strand during replication.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_197",
+    "s": "biology",
+    "c": "bio12_ch04",
+    "topic": "Ch 5 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes DNA helicase?",
+    "o": [
+      "Unwinds the double-stranded dna helix at the replication fork",
+      "Extracts separated dna bands from agarose gel",
+      "Is secreted by the ovary during the later phase of pregnancy",
+      "Is the first yellow milk rich in iga antibodies"
+    ],
+    "a": 0,
+    "e": "DNA helicase unwinds the double-stranded DNA helix at the replication fork.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 5"
+  },
+  {
+    "id": "pyq_b_025",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Origin of Life",
+    "q": "Which gas was ABSENT from S.L. Miller’s 1953 spark-discharge experiment?",
+    "o": [
+      "Methane (CH4)",
+      "Ammonia (NH3)",
+      "Free oxygen (O2)",
+      "Hydrogen (H2)"
+    ],
+    "a": 2,
+    "e": "Early Earth possessed a reducing atmosphere without free molecular oxygen.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_026",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Evidences",
+    "q": "Thorns of Bougainvillea and tendrils of Cucurbita are examples of:",
+    "o": [
+      "Analogous organs",
+      "Homologous organs",
+      "Vestigial organs",
+      "Atavism"
+    ],
+    "a": 1,
+    "e": "Both are modified stems with common ancestry, demonstrating divergent evolution.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_027",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Evidences",
+    "q": "Sweet potato (root modification) and potato (stem modification) illustrate:",
+    "o": [
+      "Divergent evolution",
+      "Convergent evolution",
+      "Adaptive radiation",
+      "Saltation"
+    ],
+    "a": 1,
+    "e": "Different anatomical origins performing the same storage function show analogous/convergent evolution.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_028",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Adaptive Radiation",
+    "q": "Darwin’s finches on the Galápagos Islands are a classic example of:",
+    "o": [
+      "Industrial melanism",
+      "Adaptive radiation",
+      "Founder effect only",
+      "Genetic bottleneck"
+    ],
+    "a": 1,
+    "e": "From a seed-eating ancestor, beaks diversified to exploit distinct ecological niches.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_029",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Hardy-Weinberg",
+    "q": "In a population in Hardy-Weinberg equilibrium, if recessive allele frequency q = 0.4, the frequency of heterozygotes (2pq) is:",
+    "o": [
+      "0.16",
+      "0.36",
+      "0.48",
+      "0.60"
+    ],
+    "a": 2,
+    "e": "p = 1 − 0.4 = 0.6; heterozygotes 2pq = 2 × 0.6 × 0.4 = 0.48.",
+    "d": "h",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_030",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Hardy-Weinberg",
+    "q": "Which of the following does NOT disturb Hardy-Weinberg equilibrium?",
+    "o": [
+      "Gene flow",
+      "Genetic drift",
+      "Random mating",
+      "Natural selection"
+    ],
+    "a": 2,
+    "e": "Random mating preserves equilibrium; gene flow, drift, mutation, recombination, and selection disturb it.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_031",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Mutation Theory",
+    "q": "The term “saltation” (single-step large mutation) was introduced by:",
+    "o": [
+      "Charles Darwin",
+      "Hugo de Vries",
+      "Lamarck",
+      "Oparin"
+    ],
+    "a": 1,
+    "e": "Hugo de Vries proposed mutation theory based on evening primrose studies.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_032",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Human Evolution",
+    "q": "Which extinct human ancestor had a cranial capacity of approximately 1400 cc?",
+    "o": [
+      "Homo habilis",
+      "Homo erectus",
+      "Neanderthal man",
+      "Australopithecus"
+    ],
+    "a": 2,
+    "e": "Neanderthal man lived near east and central Asia with a brain size of ~1400 cc.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_033",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Human Evolution",
+    "q": "The correct chronological sequence of cranial capacity increase is:",
+    "o": [
+      "H. erectus → H. habilis → Neanderthal",
+      "H. habilis → H. erectus → Neanderthal",
+      "Neanderthal → H. erectus → H. habilis",
+      "H. habilis → Neanderthal → H. erectus"
+    ],
+    "a": 1,
+    "e": "H. habilis (650–800 cc) → H. erectus (900 cc) → Neanderthal (1400 cc).",
+    "d": "e",
+    "type": "Statement",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_034",
+    "s": "biology",
+    "c": "bio12_ch06",
+    "topic": "Industrial Melanism",
+    "q": "During industrialisation in England, dark-winged peppered moths survived better because:",
+    "o": [
+      "Birds stopped eating moths",
+      "Lichens disappeared making tree trunks dark",
+      "Dark moths evolved resistance to soot",
+      "White moths migrated"
+    ],
+    "a": 1,
+    "e": "Soot killed pale lichens, camouflaging melanic moths on darkened bark.",
+    "d": "e",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 6"
+  },
+  {
+    "id": "pyq_b_035",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Diseases",
+    "q": "Which test confirms Typhoid fever caused by Salmonella typhi?",
+    "o": [
+      "ELISA",
+      "Widal test",
+      "Mantoux test",
+      "Schick test"
+    ],
+    "a": 1,
+    "e": "Typhoid is diagnosed using the Widal agglutination test.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_036",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Malaria",
+    "q": "The infective stage of Plasmodium transmitted by female Anopheles mosquito is:",
+    "o": [
+      "Gametocyte",
+      "Merozoite",
+      "Sporozoite",
+      "Trophozoite"
+    ],
+    "a": 2,
+    "e": "Sporozoites enter the human bloodstream when an infected female Anopheles bites.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_037",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Immunity",
+    "q": "Which antibody is most abundant in yellowish colostrum secreted after childbirth?",
+    "o": [
+      "IgG",
+      "IgA",
+      "IgE",
+      "IgM"
+    ],
+    "a": 1,
+    "e": "Colostrum is rich in IgA antibodies, conferring natural passive immunity to the newborn.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_038",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Immunity",
+    "q": "Which type of antibody mediates allergic reactions such as hay fever?",
+    "o": [
+      "IgA",
+      "IgG",
+      "IgE",
+      "IgM"
+    ],
+    "a": 2,
+    "e": "IgE binds to mast cells causing histamine and serotonin release during allergies.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_039",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Immunity",
+    "q": "Which immune response is primarily responsible for organ graft rejection?",
+    "o": [
+      "Humoral immunity (B-cells)",
+      "Cell-mediated immunity (T-cells)",
+      "Innate physical barrier",
+      "Passive immunity"
+    ],
+    "a": 1,
+    "e": "T-lymphocyte mediated cellular immunity distinguishes self from non-self tissues.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_040",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "AIDS",
+    "q": "HIV selectively infects and progressively depletes:",
+    "o": [
+      "Red blood cells",
+      "B-lymphocytes",
+      "Helper T-lymphocytes (TH)",
+      "Platelets"
+    ],
+    "a": 2,
+    "e": "Decline in helper T-cells severely weakens immunity, leading to opportunistic infections.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_041",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Immunity",
+    "q": "MALT (Mucosa-Associated Lymphoid Tissue) constitutes roughly what % of total lymphoid tissue?",
+    "o": [
+      "10%",
+      "25%",
+      "50%",
+      "75%"
+    ],
+    "a": 2,
+    "e": "MALT lining respiratory, digestive, and urogenital tracts forms ~50% of lymphoid tissue.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_042",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Cancer",
+    "q": "Normal cells show a property called contact inhibition, which is LOST in:",
+    "o": [
+      "RBCs",
+      "Cancer cells",
+      "Neurons",
+      "Platelets"
+    ],
+    "a": 1,
+    "e": "Malignant cancer cells lose contact inhibition and divide uncontrollably.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_043",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Immunity",
+    "q": "Interferons secreted by virus-infected cells belong to which barrier of innate immunity?",
+    "o": [
+      "Physical barrier",
+      "Physiological barrier",
+      "Cellular barrier",
+      "Cytokine barrier"
+    ],
+    "a": 3,
+    "e": "Interferons are cytokine proteins protecting neighbouring non-infected cells from viral infection.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_044",
+    "s": "biology",
+    "c": "bio12_ch07",
+    "topic": "Drugs",
+    "q": "Heroin (smack) is chemically obtained by acetylation of morphine extracted from:",
+    "o": [
+      "Cannabis sativa",
+      "Papaver somniferum",
+      "Erythroxylum coca",
+      "Atropa belladonna"
+    ],
+    "a": 1,
+    "e": "Opioids are derived from the latex of the poppy plant Papaver somniferum.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 7"
+  },
+  {
+    "id": "pyq_b_045",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Bioactive Molecules",
+    "q": "Cyclosporin A, an immunosuppressant used in organ transplants, is produced by:",
+    "o": [
+      "Monascus purpureus",
+      "Trichoderma polysporum",
+      "Aspergillus niger",
+      "Lactobacillus"
+    ],
+    "a": 1,
+    "e": "Fungus Trichoderma polysporum produces Cyclosporin A.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_046",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Bioactive Molecules",
+    "q": "Statins that competitively inhibit cholesterol synthesis are derived from:",
+    "o": [
+      "Monascus purpureus",
+      "Streptococcus",
+      "Penicillium notatum",
+      "Saccharomyces cerevisiae"
+    ],
+    "a": 0,
+    "e": "The yeast Monascus purpureus produces blood-cholesterol-lowering statins.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_047",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Household Microbes",
+    "q": "Large holes in Swiss cheese are produced by CO2 released by:",
+    "o": [
+      "Saccharomyces cerevisiae",
+      "Propionibacterium sharmanii",
+      "Lactobacillus acidophilus",
+      "Aspergillus niger"
+    ],
+    "a": 1,
+    "e": "Propionibacterium sharmanii produces abundant CO2 creating characteristic Swiss cheese holes.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_048",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Sewage Treatment",
+    "q": "Higher BOD (Biochemical Oxygen Demand) in a water sample indicates:",
+    "o": [
+      "Cleaner water",
+      "Lower organic waste",
+      "Greater polluting potential",
+      "Zero microbial activity"
+    ],
+    "a": 2,
+    "e": "More organic matter consumes more dissolved oxygen during microbial oxidation.",
+    "d": "e",
+    "type": "Competency",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_049",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Industrial Acids",
+    "q": "Which fungus is commercially used to produce citric acid?",
+    "o": [
+      "Acetobacter aceti",
+      "Aspergillus niger",
+      "Clostridium butylicum",
+      "Rhizobium"
+    ],
+    "a": 1,
+    "e": "Aspergillus niger yields citric acid; Acetobacter aceti yields acetic acid.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_050",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Biofertilisers",
+    "q": "Members of which genus form mycorrhiza and help plants absorb phosphorus?",
+    "o": [
+      "Azotobacter",
+      "Glomus",
+      "Nostoc",
+      "Anabaena"
+    ],
+    "a": 1,
+    "e": "Fungal symbiont Glomus increases phosphorus uptake and stress tolerance.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_051",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Biocontrol",
+    "q": "Nucleopolyhedrovirus (baculoviruses) are ideal for IPM because they are:",
+    "o": [
+      "Broad-spectrum chemical sprays",
+      "Species-specific narrow-spectrum insecticides",
+      "Toxic to birds and mammals",
+      "Nitrogen fixers"
+    ],
+    "a": 1,
+    "e": "They target specific insect pests without harming non-target organisms.",
+    "d": "h",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_052",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Enzymes",
+    "q": "Which enzyme is used as a “clot buster” for patients with myocardial infarction?",
+    "o": [
+      "Lipase",
+      "Pectinase",
+      "Streptokinase",
+      "Protease"
+    ],
+    "a": 2,
+    "e": "Genetically modified Streptococcus produces streptokinase to dissolve blood clots.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_053",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Biogas",
+    "q": "Methanobacterium found in cattle rumen produces biogas dominated by:",
+    "o": [
+      "O2",
+      "CH4 (methane)",
+      "N2",
+      "SO2"
+    ],
+    "a": 1,
+    "e": "Anaerobic methanogens produce methane-rich biogas along with CO2 and H2.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_054",
+    "s": "biology",
+    "c": "bio12_ch08",
+    "topic": "Household Microbes",
+    "q": "Conversion of milk to curd by Lactobacillus improves nutritional quality by increasing:",
+    "o": [
+      "Vitamin C",
+      "Vitamin B12",
+      "Vitamin D",
+      "Iron"
+    ],
+    "a": 1,
+    "e": "Lactic acid bacteria (LAB) enrich curd with Vitamin B12.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 8"
+  },
+  {
+    "id": "pyq_b_098",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following recognises and cuts the palindromic sequence 5′-GAATTC-3′?",
+    "o": [
+      "Cellulase",
+      "EcoRI",
+      "DNA helicase",
+      "DNA ligase"
+    ],
+    "a": 1,
+    "e": "EcoRI recognises and cuts the palindromic sequence 5′-GAATTC-3′.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_102",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following remains active at high temperatures during PCR extension?",
+    "o": [
+      "DNA ligase",
+      "Lysozyme",
+      "Cellulase",
+      "Taq polymerase"
+    ],
+    "a": 3,
+    "e": "Taq polymerase remains active at high temperatures during PCR extension.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_106",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following is used to break open fungal cell walls to release DNA?",
+    "o": [
+      "Chitinase",
+      "Cellulase",
+      "Taq polymerase",
+      "DNA ligase"
+    ],
+    "a": 0,
+    "e": "Chitinase is used to break open fungal cell walls to release DNA.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_110",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following is used to digest plant cell walls during DNA isolation?",
+    "o": [
+      "Chitinase",
+      "Cellulase",
+      "Taq polymerase",
+      "Lysozyme"
+    ],
+    "a": 1,
+    "e": "Cellulase is used to digest plant cell walls during DNA isolation.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_114",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following breaks bacterial cell walls to release cellular DNA?",
+    "o": [
+      "DNA ligase",
+      "DNA helicase",
+      "Lysozyme",
+      "Chitinase"
+    ],
+    "a": 2,
+    "e": "Lysozyme breaks bacterial cell walls to release cellular DNA.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_118",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following stains DNA fragments bright orange under UV light?",
+    "o": [
+      "Glycogen",
+      "Ethidium bromide",
+      "Chitin",
+      "Sporopollenin"
+    ],
+    "a": 1,
+    "e": "Ethidium bromide stains DNA fragments bright orange under UV light.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_122",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following extracts separated DNA bands from agarose gel?",
+    "o": [
+      "Triple fusion",
+      "Elution",
+      "Splicing",
+      "Apomixis"
+    ],
+    "a": 1,
+    "e": "Elution extracts separated DNA bands from agarose gel.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_126",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following initiates replication and controls plasmid copy number?",
+    "o": [
+      "ori site",
+      "VNTR",
+      "lacY gene",
+      "Selectable marker"
+    ],
+    "a": 0,
+    "e": "ori site initiates replication and controls plasmid copy number.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_130",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following helps identify and eliminate non-transformants?",
+    "o": [
+      "lacY gene",
+      "lacZ gene",
+      "Selectable marker",
+      "VNTR"
+    ],
+    "a": 2,
+    "e": "Selectable marker helps identify and eliminate non-transformants.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_134",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following injects recombinant DNA directly into animal cell nuclei?",
+    "o": [
+      "Polyembryony",
+      "Splicing",
+      "Micro-injection",
+      "Xenogamy"
+    ],
+    "a": 2,
+    "e": "Micro-injection injects recombinant DNA directly into animal cell nuclei.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_138",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following bombards plant cells with DNA-coated gold or tungsten particles?",
+    "o": [
+      "Splicing",
+      "Capping",
+      "Biolistics (gene gun)",
+      "Spooling"
+    ],
+    "a": 2,
+    "e": "Biolistics (gene gun) bombards plant cells with DNA-coated gold or tungsten particles.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_142",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following provides optimal growth conditions for large-scale protein culture?",
+    "o": [
+      "Bioreactor",
+      "Morula",
+      "Heterochromatin",
+      "Euchromatin"
+    ],
+    "a": 0,
+    "e": "Bioreactor provides optimal growth conditions for large-scale protein culture.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_146",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following includes separation and purification of the final product?",
+    "o": [
+      "Spooling",
+      "Apomixis",
+      "Capping",
+      "Downstream processing"
+    ],
+    "a": 3,
+    "e": "Downstream processing includes separation and purification of the final product.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_150",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following collects chilled-ethanol precipitated DNA on a glass rod?",
+    "o": [
+      "Triple fusion",
+      "Polyembryony",
+      "Spooling",
+      "Autogamy"
+    ],
+    "a": 2,
+    "e": "Spooling collects chilled-ethanol precipitated DNA on a glass rod.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_154",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which of the following serves as a natural Ti-plasmid vector for dicot plants?",
+    "o": [
+      "Leydig cells",
+      "Sertoli cells",
+      "Agrobacterium tumefaciens",
+      "Thrombocytes"
+    ],
+    "a": 2,
+    "e": "Agrobacterium tumefaciens serves as a natural Ti-plasmid vector for dicot plants.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_158",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes EcoRI?",
+    "o": [
+      "Recognises and cuts the palindromic sequence 5′-gaattc-3′",
+      "Help collect the ovum after ovulation at the infundibulum",
+      "Is the solid ball-like embryo with 8 to 16 blastomeres",
+      "Divides mitotically to form two male gametes"
+    ],
+    "a": 0,
+    "e": "EcoRI recognises and cuts the palindromic sequence 5′-GAATTC-3′.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_162",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Taq polymerase?",
+    "o": [
+      "Transcribes ribosomal rnas (28s, 18s, 5.8s) in eukaryotes",
+      "Provide nutrition to developing germ cells in seminiferous tubules",
+      "Secretes large amounts of progesterone to maintain endometrium",
+      "Remains active at high temperatures during pcr extension"
+    ],
+    "a": 3,
+    "e": "Taq polymerase remains active at high temperatures during PCR extension.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_166",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Chitinase?",
+    "o": [
+      "Is used to digest plant cell walls during dna isolation",
+      "Is used to break open fungal cell walls to release dna",
+      "Is the outer layer of the blastocyst that attaches to the endometrium",
+      "Is the solid ball-like embryo with 8 to 16 blastomeres"
+    ],
+    "a": 1,
+    "e": "Chitinase is used to break open fungal cell walls to release DNA.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_170",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Cellulase?",
+    "o": [
+      "Is used to digest plant cell walls during dna isolation",
+      "Adds 200–300 adenylate residues at the 3′-end of hnrna",
+      "Is the solid ball-like embryo with 8 to 16 blastomeres",
+      "Secrete testicular hormones called androgens"
+    ],
+    "a": 0,
+    "e": "Cellulase is used to digest plant cell walls during DNA isolation.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_174",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Lysozyme?",
+    "o": [
+      "Is fusion of one male gamete with the egg cell to form a zygote",
+      "Adds methyl guanosine triphosphate to the 5′-end of hnrna",
+      "Initiates replication and controls plasmid copy number",
+      "Breaks bacterial cell walls to release cellular dna"
+    ],
+    "a": 3,
+    "e": "Lysozyme breaks bacterial cell walls to release cellular DNA.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_178",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Ethidium bromide?",
+    "o": [
+      "Stains dna fragments bright orange under uv light",
+      "Is the larger food-storing cell inside a 2-celled pollen grain",
+      "Unwinds the double-stranded dna helix at the replication fork",
+      "Helps in dehiscence of the mature anther"
+    ],
+    "a": 0,
+    "e": "Ethidium bromide stains DNA fragments bright orange under UV light.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_182",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Elution?",
+    "o": [
+      "Secretes large amounts of progesterone to maintain endometrium",
+      "Extracts separated dna bands from agarose gel",
+      "Is loosely packed, lightly stained, transcriptionally active chromatin",
+      "Bombards plant cells with dna-coated gold or tungsten particles"
+    ],
+    "a": 1,
+    "e": "Elution extracts separated DNA bands from agarose gel.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_186",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes ori site?",
+    "o": [
+      "Contains roughly 200 bp of dna wrapped around a histone octamer",
+      "Initiates replication and controls plasmid copy number",
+      "Is used to break open fungal cell walls to release dna",
+      "Produces seeds without fertilisation in grasses and asteraceae"
+    ],
+    "a": 1,
+    "e": "ori site initiates replication and controls plasmid copy number.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_190",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Selectable marker?",
+    "o": [
+      "Stains dna fragments bright orange under uv light",
+      "Shows strong contractions during delivery of the baby",
+      "Helps identify and eliminate non-transformants",
+      "Is produced only during pregnancy by the placenta"
+    ],
+    "a": 2,
+    "e": "Selectable marker helps identify and eliminate non-transformants.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_194",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Micro-injection?",
+    "o": [
+      "Injects recombinant dna directly into animal cell nuclei",
+      "Codes for transacetylase in the lac operon",
+      "Nourishes developing pollen grains",
+      "Transfers pollen between flowers on two genetically different plants"
+    ],
+    "a": 0,
+    "e": "Micro-injection injects recombinant DNA directly into animal cell nuclei.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_198",
+    "s": "biology",
+    "c": "bio12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "In Class 12 Biology, which statement correctly describes Biolistics (gene gun)?",
+    "o": [
+      "Is loosely packed, lightly stained, transcriptionally active chromatin",
+      "Acts as the inducer switching the lac operon on",
+      "Forms the triploid primary endosperm nucleus (3n)",
+      "Bombards plant cells with dna-coated gold or tungsten particles"
+    ],
+    "a": 3,
+    "e": "Biolistics (gene gun) bombards plant cells with DNA-coated gold or tungsten particles.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Biology Ch 9"
+  },
+  {
+    "id": "pyq_b_055",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Bt Crops",
+    "q": "Which cry genes control cotton bollworms?",
+    "o": [
+      "cryIAb only",
+      "cryIAc and cryIIAb",
+      "cryIAa only",
+      "cryIIAc only"
+    ],
+    "a": 1,
+    "e": "cryIAc and cryIIAb target cotton bollworms; cryIAb controls corn borer.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_056",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Bt Crops",
+    "q": "The inactive Bt protoxin gets converted into active toxin inside the insect gut due to:",
+    "o": [
+      "Acidic pH",
+      "Alkaline pH",
+      "High temperature",
+      "Presence of O2"
+    ],
+    "a": 1,
+    "e": "Alkaline pH of the insect midgut solubilises the toxin crystals.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_057",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "RNAi",
+    "q": "RNA interference (RNAi) in tobacco protects roots against which nematode?",
+    "o": [
+      "Ascaris",
+      "Meloidegyne incognitia",
+      "Wuchereria",
+      "Taenia"
+    ],
+    "a": 1,
+    "e": "dsRNA silences specific mRNA of Meloidegyne incognitia.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_058",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Humulin",
+    "q": "Mature functional human insulin differs from pro-insulin because it lacks:",
+    "o": [
+      "A-chain",
+      "B-chain",
+      "C-peptide",
+      "Disulphide bonds"
+    ],
+    "a": 2,
+    "e": "C-peptide is removed during maturation leaving A and B chains linked by disulphide bridges.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_059",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Gene Therapy",
+    "q": "The first clinical gene therapy (1990) treated a 4-year-old girl deficient in:",
+    "o": [
+      "Insulin",
+      "ADA enzyme",
+      "Haemoglobin",
+      "Growth hormone"
+    ],
+    "a": 1,
+    "e": "Adenosine deaminase (ADA) deficiency was treated using retroviral cDNA transfer.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_060",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Transgenic Animals",
+    "q": "Over 95% of all existing transgenic animals are:",
+    "o": [
+      "Rabbits",
+      "Pigs",
+      "Mice",
+      "Cows"
+    ],
+    "a": 2,
+    "e": "Transgenic mice are widely used for vaccine safety and toxicity testing.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_061",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Transgenic Animals",
+    "q": "The first transgenic cow Rosie produced milk enriched with:",
+    "o": [
+      "Vitamin A",
+      "Human α-lactalbumin",
+      "Insulin",
+      "Collagen"
+    ],
+    "a": 1,
+    "e": "Rosie’s milk contained 2.4 g/L of human alpha-lactalbumin.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_062",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Bioethics",
+    "q": "Which Indian committee validates GM research and safety of introducing GM organisms?",
+    "o": [
+      "ICMR",
+      "GEAC",
+      "CSIR",
+      "CBSE"
+    ],
+    "a": 1,
+    "e": "Genetic Engineering Approval Committee (GEAC) oversees GM biosafety in India.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_063",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Molecular Diagnosis",
+    "q": "Which technique detects very low concentrations of HIV DNA using primers?",
+    "o": [
+      "Widal test",
+      "PCR",
+      "Gram staining",
+      "Autoclaving"
+    ],
+    "a": 1,
+    "e": "PCR amplifies trace pathogen nucleic acids before antibodies appear.",
+    "d": "m",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_064",
+    "s": "biology",
+    "c": "bio12_ch10",
+    "topic": "Biofortification",
+    "q": "Golden Rice is genetically engineered to be rich in:",
+    "o": [
+      "Vitamin C",
+      "Beta-carotene (pro-vitamin A)",
+      "Calcium",
+      "Vitamin D"
+    ],
+    "a": 1,
+    "e": "Beta-carotene gives Golden Rice its yellow colour and combats Vitamin A deficiency.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 10"
+  },
+  {
+    "id": "pyq_b_065",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Growth Models",
+    "q": "The Verhulst-Pearl logistic growth equation is:",
+    "o": [
+      "dN/dt = rN",
+      "dN/dt = rN[(K − N)/K]",
+      "dN/dt = K − N",
+      "N = B + I − D − E"
+    ],
+    "a": 1,
+    "e": "Logistic growth incorporates carrying capacity K yielding a sigmoid S-shaped curve.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_066",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Interactions",
+    "q": "An orchid growing as an epiphyte on a mango branch is an example of:",
+    "o": [
+      "Mutualism (+,+)",
+      "Commensalism (+,0)",
+      "Parasitism (+,−)",
+      "Amensalism (−,0)"
+    ],
+    "a": 1,
+    "e": "The orchid gains support while the mango tree is unaffected.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_067",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Interactions",
+    "q": "Mediterranean orchid Ophrys employs “sexual deceit” with male bees to achieve:",
+    "o": [
+      "Protection",
+      "Pollination",
+      "Nutrition",
+      "Seed dispersal"
+    ],
+    "a": 1,
+    "e": "One petal mimics the female bee, triggering pseudocopulation and pollen transfer.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_068",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Competition",
+    "q": "Two closely related species competing for the exact same limiting resource cannot coexist indefinitely. This is:",
+    "o": [
+      "Allen’s rule",
+      "Gause’s Competitive Exclusion Principle",
+      "Bergmann’s rule",
+      "Lindeman’s law"
+    ],
+    "a": 1,
+    "e": "Gause stated the competitively inferior species is eventually eliminated.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_069",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Age Pyramids",
+    "q": "A bell-shaped age pyramid indicates a population that is:",
+    "o": [
+      "Expanding rapidly",
+      "Stable",
+      "Declining",
+      "Extinct"
+    ],
+    "a": 1,
+    "e": "Pre-reproductive and reproductive age groups are roughly equal in a stable population.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_070",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Interactions",
+    "q": "In amensalism, the interaction signs for the two species are:",
+    "o": [
+      "(+, +)",
+      "(+, 0)",
+      "(−, 0)",
+      "(−, −)"
+    ],
+    "a": 2,
+    "e": "One species is harmed (−) while the other remains unaffected (0).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_071",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Population Density",
+    "q": "Population density change formula is N(t+1) = N(t) + [(B + I) − (D + E)]. Here “I” stands for:",
+    "o": [
+      "Interaction",
+      "Immigration",
+      "Inhibition",
+      "Incubation"
+    ],
+    "a": 1,
+    "e": "B = Natality, I = Immigration, D = Mortality, E = Emigration.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_072",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Interactions",
+    "q": "Cuckoo (koel) laying eggs in a crow’s nest is called:",
+    "o": [
+      "Mutualism",
+      "Brood parasitism",
+      "Commensalism",
+      "Predation"
+    ],
+    "a": 1,
+    "e": "The host crow incubates the parasitic koel’s eggs resembling its own.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_073",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Resource Partitioning",
+    "q": "MacArthur demonstrated that 5 closely related species of warblers coexisted via:",
+    "o": [
+      "Elimination",
+      "Resource partitioning",
+      "Parasitism",
+      "Migration"
+    ],
+    "a": 1,
+    "e": "They avoided competition by changing foraging activities and times on the same tree.",
+    "d": "m",
+    "type": "Competency",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_074",
+    "s": "biology",
+    "c": "bio12_ch11",
+    "topic": "Interactions",
+    "q": "Which interaction shows (+, +) benefit for both fig tree and fig wasp?",
+    "o": [
+      "Commensalism",
+      "Mutualism",
+      "Competition",
+      "Amensalism"
+    ],
+    "a": 1,
+    "e": "The wasp pollinates the fig and lays eggs inside the fruit.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 11"
+  },
+  {
+    "id": "pyq_b_075",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Productivity",
+    "q": "If GPP = 800 kcal m⁻² yr⁻¹ and respiratory loss R = 300 kcal m⁻² yr⁻¹, then NPP equals:",
+    "o": [
+      "1100 kcal",
+      "500 kcal",
+      "240 kcal",
+      "300 kcal"
+    ],
+    "a": 1,
+    "e": "NPP = GPP − R = 800 − 300 = 500 kcal m⁻² yr⁻¹.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_076",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Pyramids",
+    "q": "Which ecological pyramid is ALWAYS upright?",
+    "o": [
+      "Pyramid of number",
+      "Pyramid of biomass",
+      "Pyramid of energy",
+      "All three"
+    ],
+    "a": 2,
+    "e": "Energy is lost as heat at every trophic transfer, so energy always decreases upward.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_077",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Decomposition",
+    "q": "The correct sequence of decomposition steps is:",
+    "o": [
+      "Leaching → Fragmentation → Catabolism → Humification → Mineralisation",
+      "Fragmentation → Leaching → Catabolism → Humification → Mineralisation",
+      "Fragmentation → Catabolism → Leaching → Mineralisation → Humification",
+      "Catabolism → Fragmentation → Leaching → Humification → Mineralisation"
+    ],
+    "a": 1,
+    "e": "Detritivores fragment detritus first, followed by leaching, bacterial/fungal catabolism, humification, and mineralisation.",
+    "d": "m",
+    "type": "Statement",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_078",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Energy Flow",
+    "q": "Plants capture roughly what percentage of Photosynthetically Active Radiation (PAR)?",
+    "o": [
+      "2–10%",
+      "20–30%",
+      "45–50%",
+      "75–85%"
+    ],
+    "a": 0,
+    "e": "Only 2–10% of PAR sustains the entire living world.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_079",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Food Chains",
+    "q": "If producers contain 10,000 J of energy, how much reaches the tertiary consumer by the 10% law?",
+    "o": [
+      "1,000 J",
+      "100 J",
+      "10 J",
+      "1 J"
+    ],
+    "a": 2,
+    "e": "Producers (10,000) → Primary (1,000) → Secondary (100) → Tertiary (10 J).",
+    "d": "h",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_080",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Pyramids",
+    "q": "An inverted pyramid of biomass is typically observed in:",
+    "o": [
+      "Grassland",
+      "Forest",
+      "Marine/aquatic ecosystem",
+      "Desert"
+    ],
+    "a": 2,
+    "e": "Phytoplankton standing crop biomass is far smaller than that of fishes supported.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_081",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Decomposition",
+    "q": "Decomposition is SLOWEST when detritus is rich in:",
+    "o": [
+      "Nitrogen",
+      "Water-soluble sugars",
+      "Lignin and chitin",
+      "Proteins"
+    ],
+    "a": 2,
+    "e": "Lignin and chitin resist rapid enzymatic breakdown.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_082",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Food Chains",
+    "q": "Which food chain is the major conduit for energy flow in aquatic ecosystems?",
+    "o": [
+      "Detritus food chain (DFC)",
+      "Grazing food chain (GFC)",
+      "Parasitic food chain",
+      "Saprophytic chain"
+    ],
+    "a": 1,
+    "e": "In aquatic ecosystems, GFC dominates; in terrestrial ecosystems, DFC dominates.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_083",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Decomposition",
+    "q": "Dark, amorphous, colloidal substance resistant to microbial action is called:",
+    "o": [
+      "Detritus",
+      "Humus",
+      "Peat",
+      "Leachate"
+    ],
+    "a": 1,
+    "e": "Humus decomposes extremely slowly and serves as a nutrient reservoir.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_084",
+    "s": "biology",
+    "c": "bio12_ch12",
+    "topic": "Productivity",
+    "q": "Total annual net primary productivity of the whole biosphere is approximately:",
+    "o": [
+      "55 billion tons",
+      "115 billion tons",
+      "170 billion tons",
+      "250 billion tons"
+    ],
+    "a": 2,
+    "e": "Total dry weight NPP is ~170 billion tons, of which oceans contribute ~55 billion tons.",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 12"
+  },
+  {
+    "id": "pyq_b_085",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Species-Area",
+    "q": "Alexander von Humboldt’s species-area relationship on a log-log plot is:",
+    "o": [
+      "log S = log C + Z log A",
+      "S = C + Z A",
+      "log S = Z − C log A",
+      "A = C S^Z"
+    ],
+    "a": 0,
+    "e": "Logarithmic transformation converts S = C A^Z into a straight line.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_086",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Conservation",
+    "q": "Which of the following is an EX-SITU conservation strategy?",
+    "o": [
+      "National park",
+      "Sacred grove",
+      "Cryopreservation",
+      "Biosphere reserve"
+    ],
+    "a": 2,
+    "e": "Cryopreservation stores gametes/seeds at −196 °C outside their natural habitat.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_087",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Evil Quartet",
+    "q": "The single most important cause driving species extinction today is:",
+    "o": [
+      "Alien species",
+      "Habitat loss and fragmentation",
+      "Co-extinction",
+      "Over-exploitation"
+    ],
+    "a": 1,
+    "e": "Loss of habitats like tropical rainforests is the leading driver of extinction.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_088",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Alien Species",
+    "q": "Which alien fish species caused extinction of 200+ cichlid species in Lake Victoria?",
+    "o": [
+      "Tilapia",
+      "Nile perch",
+      "Rohu",
+      "Catla"
+    ],
+    "a": 1,
+    "e": "Introduction of Nile perch devastated native cichlid fish diversity.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_089",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Hotspots",
+    "q": "Which region is NOT one of India’s three biodiversity hotspots?",
+    "o": [
+      "Western Ghats & Sri Lanka",
+      "Indo-Burma",
+      "Himalaya",
+      "Thar Desert"
+    ],
+    "a": 3,
+    "e": "India’s 3 hotspots are Western Ghats & Sri Lanka, Indo-Burma, and Himalaya.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_090",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Hypotheses",
+    "q": "Paul Ehrlich’s Rivet Popper Hypothesis compares ecosystem species to:",
+    "o": [
+      "Fuel in an airplane",
+      "Rivets of an airplane",
+      "Passengers in a train",
+      "Bricks in a wall"
+    ],
+    "a": 1,
+    "e": "Losing key rivets (keystone species) critically threatens ecosystem stability.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_091",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Endemism",
+    "q": "Species confined to a specific region and found nowhere else on Earth show:",
+    "o": [
+      "Cosmopolitanism",
+      "Endemism",
+      "Polyploidy",
+      "Mutualism"
+    ],
+    "a": 1,
+    "e": "Endemism is a key criterion for identifying biodiversity hotspots.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_092",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Species-Area",
+    "q": "For very large areas like entire continents, the regression slope Z lies in the range:",
+    "o": [
+      "0.01 to 0.05",
+      "0.1 to 0.2",
+      "0.6 to 1.2",
+      "2.0 to 3.0"
+    ],
+    "a": 2,
+    "e": "While Z = 0.1–0.2 for smaller regions, entire continents yield steeper slopes (0.6–1.2).",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_093",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Amazon",
+    "q": "The Amazon rainforest is called the “lungs of the planet” because it produces roughly what % of Earth’s O2?",
+    "o": [
+      "5%",
+      "20%",
+      "50%",
+      "75%"
+    ],
+    "a": 1,
+    "e": "The Amazon produces approximately 20% of Earth’s total atmospheric oxygen.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  },
+  {
+    "id": "pyq_b_094",
+    "s": "biology",
+    "c": "bio12_ch13",
+    "topic": "Summits",
+    "q": "The Historic Earth Summit on Biological Diversity was held in 1992 at:",
+    "o": [
+      "Johannesburg",
+      "Rio de Janeiro",
+      "Kyoto",
+      "Paris"
+    ],
+    "a": 1,
+    "e": "Rio de Janeiro hosted the 1992 Earth Summit; Johannesburg hosted the 2002 World Summit.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Bio Ch 13"
+  }
+]

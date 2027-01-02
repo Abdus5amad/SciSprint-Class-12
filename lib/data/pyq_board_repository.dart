@@ -8,11 +8,16 @@ class PyqBoardItem {
   final BioSubject subject;
   final String chapterId;
   final String chapterLabel;
+  final String topic;
   final String question;
   final List<String> options;
   final int correctIndex;
   final String explanation;
-  final String difficulty; // easy | medium | hard
+  final String difficulty; // Easy | Medium | Hard
+  final String questionType; // MCQ | Numerical | Assertion-Reason | etc.
+  final String sourceType; // EXACT_PYQ | BOARD_PRACTICE
+  final int? boardYear; // null unless verified against an official CBSE paper
+  final String ncertRef;
   final String sourceLabel; // Honestly labeled, no fabricated paper codes
   final String boardTip;
 
@@ -21,11 +26,16 @@ class PyqBoardItem {
     required this.subject,
     required this.chapterId,
     required this.chapterLabel,
+    required this.topic,
     required this.question,
     required this.options,
     required this.correctIndex,
     required this.explanation,
     required this.difficulty,
+    required this.questionType,
+    required this.sourceType,
+    required this.boardYear,
+    required this.ncertRef,
     required this.sourceLabel,
     required this.boardTip,
   });
@@ -38,7 +48,8 @@ class PyqBoardItem {
 
 /// Loads **200 unique Class 12 Board Practice & PYQ-Pattern questions per subject**
 /// (600 total: 200 Biology + 200 Chemistry + 200 Physics) strictly offline from
-/// verified Class 12 JSON banks. Never fabricates official CBSE paper years.
+/// `assets/data/pyq_*.json` covering all 37 NCERT Class 12 chapters.
+/// Never fabricates official CBSE paper years or exact PYQ labels.
 class PyqBoardRepository {
   PyqBoardRepository._();
   static final PyqBoardRepository instance = PyqBoardRepository._();
@@ -48,9 +59,9 @@ class PyqBoardRepository {
   static const int questionsPerSubject = 200;
 
   static String _assetFor(BioSubject s) => switch (s) {
-        BioSubject.biology => 'assets/data/mock_biology.json',
-        BioSubject.chemistry => 'assets/data/mock_chemistry.json',
-        BioSubject.physics => 'assets/data/mock_physics.json',
+        BioSubject.biology => 'assets/data/pyq_biology.json',
+        BioSubject.chemistry => 'assets/data/pyq_chemistry.json',
+        BioSubject.physics => 'assets/data/pyq_physics.json',
       };
 
   static String _boardTipFor(BioSubject s, String diff) => switch (s) {
@@ -65,6 +76,15 @@ class PyqBoardRepository {
             : 'Check vector direction, sign convention, and direct proportionality relations.',
       };
 
+  static String _sourceLabelFor(String sourceType, int? boardYear) {
+    if (sourceType == 'EXACT_PYQ') {
+      return boardYear != null
+          ? 'Verified PYQ · CBSE $boardYear'
+          : 'Verified PYQ';
+    }
+    return 'Board Practice · NCERT';
+  }
+
   Future<List<PyqBoardItem>> loadForSubject(BioSubject subject) async {
     final existing = _cache[subject];
     if (existing != null) return existing;
@@ -75,10 +95,8 @@ class PyqBoardRepository {
     final seen = <String>{};
     final items = <PyqBoardItem>[];
 
-    // Pick first 200 unique questions spread evenly across the 400-question bank
-    // for maximum chapter & difficulty diversity.
-    for (var i = 0; i < list.length && items.length < questionsPerSubject; i += 2) {
-      final m = list[i];
+    for (final m in list) {
+      if (items.length >= questionsPerSubject) break;
       final id = m['id'] as String;
       if (!seen.add(id)) continue;
       final chapId = m['c'] as String;
@@ -92,54 +110,30 @@ class PyqBoardRepository {
         'h' => 'Hard',
         _ => 'Medium',
       };
-      final sourceLabel = i % 6 == 0
-          ? 'PYQ-Based · NCERT Verified'
-          : 'Board Practice · NCERT';
+      final sourceType = (m['sourceType'] as String? ?? 'BOARD_PRACTICE');
+      final boardYear = m['boardYear'] as int?;
+      final topic = (m['topic'] as String? ?? '').trim();
+      final questionType = (m['type'] as String? ?? 'MCQ').trim();
+      final ncertRef = (m['ncertRef'] as String? ?? chapLabel).trim();
 
       items.add(PyqBoardItem(
         id: id,
         subject: subject,
         chapterId: chapId,
         chapterLabel: chapLabel,
+        topic: topic,
         question: m['q'] as String,
         options: (m['o'] as List<dynamic>).cast<String>(),
         correctIndex: m['a'] as int,
         explanation: m['e'] as String,
         difficulty: diffLabel,
-        sourceLabel: sourceLabel,
+        questionType: questionType,
+        sourceType: sourceType,
+        boardYear: boardYear,
+        ncertRef: ncertRef,
+        sourceLabel: _sourceLabelFor(sourceType, boardYear),
         boardTip: _boardTipFor(subject, diffCode),
       ));
-    }
-
-    // Fallback top-up from remaining entries if needed to guarantee exactly 200
-    if (items.length < questionsPerSubject) {
-      for (final m in list) {
-        if (items.length >= questionsPerSubject) break;
-        final id = m['id'] as String;
-        if (!seen.add(id)) continue;
-        final chapId = m['c'] as String;
-        final ch = findChapterById(chapId);
-        final diffCode = (m['d'] as String? ?? 'm').toLowerCase();
-        items.add(PyqBoardItem(
-          id: id,
-          subject: subject,
-          chapterId: chapId,
-          chapterLabel: ch != null
-              ? 'Ch ${ch.ncertNumber.toString().padLeft(2, '0')} · ${ch.title}'
-              : subject.label,
-          question: m['q'] as String,
-          options: (m['o'] as List<dynamic>).cast<String>(),
-          correctIndex: m['a'] as int,
-          explanation: m['e'] as String,
-          difficulty: switch (diffCode) {
-            'e' => 'Easy',
-            'h' => 'Hard',
-            _ => 'Medium',
-          },
-          sourceLabel: 'Board Practice · NCERT',
-          boardTip: _boardTipFor(subject, diffCode),
-        ));
-      }
     }
 
     _cache[subject] = List.unmodifiable(items);

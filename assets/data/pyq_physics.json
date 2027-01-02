@@ -1,0 +1,4002 @@
+[
+  {
+    "id": "pyq_p_089",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Physics concept gives inverse-square force between two stationary point charges?",
+    "o": [
+      "Gauss’s Law",
+      "Kirchhoff’s Loop Rule",
+      "Coulomb’s Law",
+      "Kirchhoff’s Junction Rule"
+    ],
+    "a": 2,
+    "e": "Coulomb’s Law gives inverse-square force between two stationary point charges.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_092",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Physics concept states total closed-surface flux equals q_enclosed / ε₀?",
+    "o": [
+      "Snell’s Law",
+      "Ohm’s Law",
+      "Kirchhoff’s Junction Rule",
+      "Gauss’s Law"
+    ],
+    "a": 3,
+    "e": "Gauss’s Law states total closed-surface flux equals q_enclosed / ε₀.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_095",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Physics concept has SI unit N·m²/C (or V·m)?",
+    "o": [
+      "Farad",
+      "Electric flux",
+      "Weber",
+      "Dioptre (D)"
+    ],
+    "a": 1,
+    "e": "Electric flux has SI unit N·m²/C (or V·m).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_098",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Physics concept is directed from negative charge (−q) to positive charge (+q)?",
+    "o": [
+      "Permittivity",
+      "Conductance",
+      "Electric dipole moment",
+      "Drift velocity"
+    ],
+    "a": 2,
+    "e": "Electric dipole moment is directed from negative charge (−q) to positive charge (+q).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_101",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Which Physics concept keeps E = 0 inside a hollow conducting cavity?",
+    "o": [
+      "Polarisation",
+      "Diffraction",
+      "Total Internal Reflection",
+      "Electrostatic shielding"
+    ],
+    "a": 3,
+    "e": "Electrostatic shielding keeps E = 0 inside a hollow conducting cavity.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_104",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Select the accurate statement describing Coulomb’s Law:",
+    "o": [
+      "States n₁ sin i = n₂ sin r at a refracting boundary",
+      "Has si unit n·m²/c (or v·m)",
+      "Gives inverse-square force between two stationary point charges",
+      "Is directed from negative charge (−q) to positive charge (+q)"
+    ],
+    "a": 2,
+    "e": "Coulomb’s Law: gives inverse-square force between two stationary point charges.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_107",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Select the accurate statement describing Gauss’s Law:",
+    "o": [
+      "States total closed-surface flux equals q_enclosed / ε₀",
+      "States n₁ sin i = n₂ sin r at a refracting boundary",
+      "Increases with temperature in metals but drops in semiconductors",
+      "Diverges parallel light rays and has negative power"
+    ],
+    "a": 0,
+    "e": "Gauss’s Law: states total closed-surface flux equals q_enclosed / ε₀.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_110",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Select the accurate statement describing Electric flux:",
+    "o": [
+      "Diverges parallel light rays and has negative power",
+      "Has si unit n·m²/c (or v·m)",
+      "Gives inverse-square force between two stationary point charges",
+      "Transmits light signals via repeated total internal reflection"
+    ],
+    "a": 1,
+    "e": "Electric flux: has SI unit N·m²/C (or V·m).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_113",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Select the accurate statement describing Electric dipole moment:",
+    "o": [
+      "Converges parallel light rays and has positive power",
+      "Gives inverse-square force between two stationary point charges",
+      "Is directed from negative charge (−q) to positive charge (+q)",
+      "Diverges parallel light rays and has negative power"
+    ],
+    "a": 2,
+    "e": "Electric dipole moment: is directed from negative charge (−q) to positive charge (+q).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_116",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Select the accurate statement describing Electrostatic shielding:",
+    "o": [
+      "Has si unit n·m²/c (or v·m)",
+      "States total closed-surface flux equals q_enclosed / ε₀",
+      "Increases with temperature in metals but drops in semiconductors",
+      "Keeps e = 0 inside a hollow conducting cavity"
+    ],
+    "a": 3,
+    "e": "Electrostatic shielding: keeps E = 0 inside a hollow conducting cavity.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_119",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 2 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "10 N·m²/C",
+      "20 N·m²/C",
+      "5 N·m²/C",
+      "35 N·m²/C"
+    ],
+    "a": 0,
+    "e": "Φ = E·A·cos 60° = 10 × 2 × 0.5 = 10 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_122",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 3 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "15 N·m²/C",
+      "7 N·m²/C",
+      "40 N·m²/C",
+      "30 N·m²/C"
+    ],
+    "a": 0,
+    "e": "Φ = E·A·cos 60° = 10 × 3 × 0.5 = 15 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_125",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 4 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "10 N·m²/C",
+      "20 N·m²/C",
+      "40 N·m²/C",
+      "45 N·m²/C"
+    ],
+    "a": 1,
+    "e": "Φ = E·A·cos 60° = 10 × 4 × 0.5 = 20 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_128",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 5 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "50 N·m²/C",
+      "12 N·m²/C",
+      "40 N·m²/C",
+      "25 N·m²/C"
+    ],
+    "a": 3,
+    "e": "Φ = E·A·cos 60° = 10 × 5 × 0.5 = 25 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_131",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 6 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "60 N·m²/C",
+      "55 N·m²/C",
+      "15 N·m²/C",
+      "30 N·m²/C"
+    ],
+    "a": 3,
+    "e": "Φ = E·A·cos 60° = 10 × 6 × 0.5 = 30 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_134",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 8 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "40 N·m²/C",
+      "20 N·m²/C",
+      "65 N·m²/C",
+      "80 N·m²/C"
+    ],
+    "a": 0,
+    "e": "Φ = E·A·cos 60° = 10 × 8 × 0.5 = 40 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_137",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 10 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "25 N·m²/C",
+      "100 N·m²/C",
+      "50 N·m²/C",
+      "75 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 10 × 10 × 0.5 = 50 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_140",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 12 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "85 N·m²/C",
+      "120 N·m²/C",
+      "60 N·m²/C",
+      "30 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 10 × 12 × 0.5 = 60 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_143",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 15 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "150 N·m²/C",
+      "100 N·m²/C",
+      "37 N·m²/C",
+      "75 N·m²/C"
+    ],
+    "a": 3,
+    "e": "Φ = E·A·cos 60° = 10 × 15 × 0.5 = 75 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_146",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 20 m² in a uniform field E = 10 N/C when the area vector makes 60° with E.",
+    "o": [
+      "50 N·m²/C",
+      "100 N·m²/C",
+      "200 N·m²/C",
+      "125 N·m²/C"
+    ],
+    "a": 1,
+    "e": "Φ = E·A·cos 60° = 10 × 20 × 0.5 = 100 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_149",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 2 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "20 N·m²/C",
+      "10 N·m²/C",
+      "45 N·m²/C",
+      "40 N·m²/C"
+    ],
+    "a": 0,
+    "e": "Φ = E·A·cos 60° = 20 × 2 × 0.5 = 20 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_152",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 3 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "30 N·m²/C",
+      "60 N·m²/C",
+      "15 N·m²/C",
+      "55 N·m²/C"
+    ],
+    "a": 0,
+    "e": "Φ = E·A·cos 60° = 20 × 3 × 0.5 = 30 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_155",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 4 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "40 N·m²/C",
+      "65 N·m²/C",
+      "20 N·m²/C",
+      "80 N·m²/C"
+    ],
+    "a": 0,
+    "e": "Φ = E·A·cos 60° = 20 × 4 × 0.5 = 40 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_158",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 5 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "75 N·m²/C",
+      "25 N·m²/C",
+      "50 N·m²/C",
+      "100 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 20 × 5 × 0.5 = 50 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_161",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 6 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "120 N·m²/C",
+      "30 N·m²/C",
+      "60 N·m²/C",
+      "85 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 20 × 6 × 0.5 = 60 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_164",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 8 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "160 N·m²/C",
+      "80 N·m²/C",
+      "105 N·m²/C",
+      "40 N·m²/C"
+    ],
+    "a": 1,
+    "e": "Φ = E·A·cos 60° = 20 × 8 × 0.5 = 80 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_167",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 10 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "100 N·m²/C",
+      "125 N·m²/C",
+      "200 N·m²/C",
+      "50 N·m²/C"
+    ],
+    "a": 0,
+    "e": "Φ = E·A·cos 60° = 20 × 10 × 0.5 = 100 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_170",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 12 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "240 N·m²/C",
+      "145 N·m²/C",
+      "120 N·m²/C",
+      "60 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 20 × 12 × 0.5 = 120 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_173",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 15 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "75 N·m²/C",
+      "300 N·m²/C",
+      "150 N·m²/C",
+      "175 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 20 × 15 × 0.5 = 150 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_176",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 20 m² in a uniform field E = 20 N/C when the area vector makes 60° with E.",
+    "o": [
+      "100 N·m²/C",
+      "400 N·m²/C",
+      "200 N·m²/C",
+      "225 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 20 × 20 × 0.5 = 200 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_179",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 2 m² in a uniform field E = 30 N/C when the area vector makes 60° with E.",
+    "o": [
+      "55 N·m²/C",
+      "15 N·m²/C",
+      "60 N·m²/C",
+      "30 N·m²/C"
+    ],
+    "a": 3,
+    "e": "Φ = E·A·cos 60° = 30 × 2 × 0.5 = 30 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_182",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 3 m² in a uniform field E = 30 N/C when the area vector makes 60° with E.",
+    "o": [
+      "90 N·m²/C",
+      "45 N·m²/C",
+      "22 N·m²/C",
+      "70 N·m²/C"
+    ],
+    "a": 1,
+    "e": "Φ = E·A·cos 60° = 30 × 3 × 0.5 = 45 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_185",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 4 m² in a uniform field E = 30 N/C when the area vector makes 60° with E.",
+    "o": [
+      "85 N·m²/C",
+      "60 N·m²/C",
+      "30 N·m²/C",
+      "120 N·m²/C"
+    ],
+    "a": 1,
+    "e": "Φ = E·A·cos 60° = 30 × 4 × 0.5 = 60 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_188",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 5 m² in a uniform field E = 30 N/C when the area vector makes 60° with E.",
+    "o": [
+      "150 N·m²/C",
+      "37 N·m²/C",
+      "75 N·m²/C",
+      "100 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 30 × 5 × 0.5 = 75 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_191",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 6 m² in a uniform field E = 30 N/C when the area vector makes 60° with E.",
+    "o": [
+      "180 N·m²/C",
+      "45 N·m²/C",
+      "115 N·m²/C",
+      "90 N·m²/C"
+    ],
+    "a": 3,
+    "e": "Φ = E·A·cos 60° = 30 × 6 × 0.5 = 90 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_194",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 8 m² in a uniform field E = 30 N/C when the area vector makes 60° with E.",
+    "o": [
+      "145 N·m²/C",
+      "240 N·m²/C",
+      "120 N·m²/C",
+      "60 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 30 × 8 × 0.5 = 120 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_197",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 10 m² in a uniform field E = 30 N/C when the area vector makes 60° with E.",
+    "o": [
+      "150 N·m²/C",
+      "300 N·m²/C",
+      "75 N·m²/C",
+      "175 N·m²/C"
+    ],
+    "a": 0,
+    "e": "Φ = E·A·cos 60° = 30 × 10 × 0.5 = 150 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_200",
+    "s": "physics",
+    "c": "phy12_ch01",
+    "topic": "Ch 1 Core Concept",
+    "q": "Find the electric flux through a plane surface of area 12 m² in a uniform field E = 30 N/C when the area vector makes 60° with E.",
+    "o": [
+      "360 N·m²/C",
+      "205 N·m²/C",
+      "180 N·m²/C",
+      "90 N·m²/C"
+    ],
+    "a": 2,
+    "e": "Φ = E·A·cos 60° = 30 × 12 × 0.5 = 180 N·m²/C.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 1"
+  },
+  {
+    "id": "pyq_p_001",
+    "s": "physics",
+    "c": "phy12_ch02",
+    "topic": "Dipole Potential",
+    "q": "Electrostatic potential on the equatorial plane of an electric dipole is:",
+    "o": [
+      "kp/r²",
+      "2kp/r²",
+      "Zero",
+      "Infinite"
+    ],
+    "a": 2,
+    "e": "V = kp cos(90°)/r² = 0.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 2"
+  },
+  {
+    "id": "pyq_p_002",
+    "s": "physics",
+    "c": "phy12_ch02",
+    "topic": "Field-Potential",
+    "q": "The mathematical relation between electric field E and potential V is:",
+    "o": [
+      "E = dV/dr",
+      "E = −dV/dr",
+      "E = V·r",
+      "E = V/r²"
+    ],
+    "a": 1,
+    "e": "Field points in the direction of steepest potential decrease.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 2"
+  },
+  {
+    "id": "pyq_p_003",
+    "s": "physics",
+    "c": "phy12_ch02",
+    "topic": "Equipotential",
+    "q": "Work done in moving a 5 C charge by 10 cm along an equipotential surface is:",
+    "o": [
+      "50 J",
+      "0.5 J",
+      "Zero",
+      "5 J"
+    ],
+    "a": 2,
+    "e": "ΔV = 0 on an equipotential surface, so W = qΔV = 0.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 2"
+  },
+  {
+    "id": "pyq_p_004",
+    "s": "physics",
+    "c": "phy12_ch02",
+    "topic": "Capacitors",
+    "q": "Two 6 μF capacitors connected in series give an equivalent capacitance of:",
+    "o": [
+      "12 μF",
+      "6 μF",
+      "3 μF",
+      "1.5 μF"
+    ],
+    "a": 2,
+    "e": "1/Ceq = 1/6 + 1/6 = 2/6 → Ceq = 3 μF.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 2"
+  },
+  {
+    "id": "pyq_p_005",
+    "s": "physics",
+    "c": "phy12_ch02",
+    "topic": "Energy",
+    "q": "Energy density stored in vacuum with electric field E is:",
+    "o": [
+      "ε₀ E²",
+      "½ ε₀ E²",
+      "½ E² / ε₀",
+      "2 ε₀ E²"
+    ],
+    "a": 1,
+    "e": "Energy per unit volume u = ½ ε₀ E².",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 2"
+  },
+  {
+    "id": "pyq_p_006",
+    "s": "physics",
+    "c": "phy12_ch02",
+    "topic": "Dielectric",
+    "q": "A dielectric slab (K = 4) is inserted into a charged isolated capacitor. Its potential V becomes:",
+    "o": [
+      "4V",
+      "V",
+      "V / 4",
+      "V / 2"
+    ],
+    "a": 2,
+    "e": "With battery disconnected, Q is constant so V′ = Q/(KC) = V/4.",
+    "d": "h",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 2"
+  },
+  {
+    "id": "pyq_p_007",
+    "s": "physics",
+    "c": "phy12_ch02",
+    "topic": "Units",
+    "q": "SI unit of capacitance (Farad) is equivalent to:",
+    "o": [
+      "C / J",
+      "C / V",
+      "V / C",
+      "J / C"
+    ],
+    "a": 1,
+    "e": "C = Q / V → 1 F = 1 C / V.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 2"
+  },
+  {
+    "id": "pyq_p_008",
+    "s": "physics",
+    "c": "phy12_ch02",
+    "topic": "Dielectric",
+    "q": "If battery stays CONNECTED while inserting dielectric K, stored energy U becomes:",
+    "o": [
+      "U / K",
+      "U",
+      "K U",
+      "K² U"
+    ],
+    "a": 2,
+    "e": "V stays constant and C becomes KC, so U′ = ½(KC)V² = KU.",
+    "d": "h",
+    "type": "Competency",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 2"
+  },
+  {
+    "id": "pyq_p_090",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Which Physics concept expresses conservation of electric charge?",
+    "o": [
+      "Kirchhoff’s Loop Rule",
+      "Kirchhoff’s Junction Rule",
+      "Coulomb’s Law",
+      "Ohm’s Law"
+    ],
+    "a": 1,
+    "e": "Kirchhoff’s Junction Rule expresses conservation of electric charge.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_093",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Which Physics concept expresses conservation of electrical energy?",
+    "o": [
+      "Coulomb’s Law",
+      "Gauss’s Law",
+      "Kirchhoff’s Loop Rule",
+      "Kirchhoff’s Junction Rule"
+    ],
+    "a": 2,
+    "e": "Kirchhoff’s Loop Rule expresses conservation of electrical energy.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_096",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Which Physics concept balances when P/Q = R/S with zero galvanometer current?",
+    "o": [
+      "Concave lens",
+      "Optical fibre",
+      "Wheatstone Bridge",
+      "Convex lens"
+    ],
+    "a": 2,
+    "e": "Wheatstone Bridge balances when P/Q = R/S with zero galvanometer current.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_099",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Which Physics concept is the slow average electron velocity under an applied field?",
+    "o": [
+      "Resistivity (ρ)",
+      "Permittivity",
+      "Drift velocity",
+      "Conductance"
+    ],
+    "a": 2,
+    "e": "Drift velocity is the slow average electron velocity under an applied field.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_102",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Which Physics concept increases with temperature in metals but drops in semiconductors?",
+    "o": [
+      "Conductance",
+      "Drift velocity",
+      "Permittivity",
+      "Resistivity (ρ)"
+    ],
+    "a": 3,
+    "e": "Resistivity (ρ) increases with temperature in metals but drops in semiconductors.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_105",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Select the accurate statement describing Kirchhoff’s Junction Rule:",
+    "o": [
+      "Diverges parallel light rays and has negative power",
+      "Gives inverse-square force between two stationary point charges",
+      "States total closed-surface flux equals q_enclosed / ε₀",
+      "Expresses conservation of electric charge"
+    ],
+    "a": 3,
+    "e": "Kirchhoff’s Junction Rule: expresses conservation of electric charge.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_108",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Select the accurate statement describing Kirchhoff’s Loop Rule:",
+    "o": [
+      "Transmits light signals via repeated total internal reflection",
+      "Expresses conservation of electrical energy",
+      "Has si unit n·m²/c (or v·m)",
+      "Diverges parallel light rays and has negative power"
+    ],
+    "a": 1,
+    "e": "Kirchhoff’s Loop Rule: expresses conservation of electrical energy.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_111",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Select the accurate statement describing Wheatstone Bridge:",
+    "o": [
+      "Balances when p/q = r/s with zero galvanometer current",
+      "Is directed from negative charge (−q) to positive charge (+q)",
+      "Keeps e = 0 inside a hollow conducting cavity",
+      "Gives inverse-square force between two stationary point charges"
+    ],
+    "a": 0,
+    "e": "Wheatstone Bridge: balances when P/Q = R/S with zero galvanometer current.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_114",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Select the accurate statement describing Drift velocity:",
+    "o": [
+      "Expresses conservation of electric charge",
+      "Is the slow average electron velocity under an applied field",
+      "States n₁ sin i = n₂ sin r at a refracting boundary",
+      "Keeps e = 0 inside a hollow conducting cavity"
+    ],
+    "a": 1,
+    "e": "Drift velocity: is the slow average electron velocity under an applied field.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_117",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "Select the accurate statement describing Resistivity (ρ):",
+    "o": [
+      "Is directed from negative charge (−q) to positive charge (+q)",
+      "Increases with temperature in metals but drops in semiconductors",
+      "Transmits light signals via repeated total internal reflection",
+      "Converges parallel light rays and has positive power"
+    ],
+    "a": 1,
+    "e": "Resistivity (ρ): increases with temperature in metals but drops in semiconductors.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_120",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 2 Ω. Find the current I.",
+    "o": [
+      "6.00 A",
+      "1.50 A",
+      "8.00 A",
+      "3.00 A"
+    ],
+    "a": 3,
+    "e": "By Ohm's Law, I = V / R = 6 / 2 = 3.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_123",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 3 Ω. Find the current I.",
+    "o": [
+      "1.00 A",
+      "2.00 A",
+      "9.00 A",
+      "4.00 A"
+    ],
+    "a": 1,
+    "e": "By Ohm's Law, I = V / R = 6 / 3 = 2.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_126",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 4 Ω. Find the current I.",
+    "o": [
+      "3.00 A",
+      "1.50 A",
+      "0.75 A",
+      "10.00 A"
+    ],
+    "a": 1,
+    "e": "By Ohm's Law, I = V / R = 6 / 4 = 1.50 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_129",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 5 Ω. Find the current I.",
+    "o": [
+      "0.60 A",
+      "2.40 A",
+      "11.00 A",
+      "1.20 A"
+    ],
+    "a": 3,
+    "e": "By Ohm's Law, I = V / R = 6 / 5 = 1.20 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_132",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 6 Ω. Find the current I.",
+    "o": [
+      "12.00 A",
+      "0.50 A",
+      "1.00 A",
+      "2.00 A"
+    ],
+    "a": 2,
+    "e": "By Ohm's Law, I = V / R = 6 / 6 = 1.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_135",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 8 Ω. Find the current I.",
+    "o": [
+      "14.00 A",
+      "0.38 A",
+      "1.50 A",
+      "0.75 A"
+    ],
+    "a": 3,
+    "e": "By Ohm's Law, I = V / R = 6 / 8 = 0.75 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_138",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 10 Ω. Find the current I.",
+    "o": [
+      "0.30 A",
+      "16.00 A",
+      "0.60 A",
+      "1.20 A"
+    ],
+    "a": 2,
+    "e": "By Ohm's Law, I = V / R = 6 / 10 = 0.60 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_141",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 12 Ω. Find the current I.",
+    "o": [
+      "0.50 A",
+      "18.00 A",
+      "0.25 A",
+      "1.00 A"
+    ],
+    "a": 0,
+    "e": "By Ohm's Law, I = V / R = 6 / 12 = 0.50 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_144",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 15 Ω. Find the current I.",
+    "o": [
+      "0.20 A",
+      "21.00 A",
+      "0.80 A",
+      "0.40 A"
+    ],
+    "a": 3,
+    "e": "By Ohm's Law, I = V / R = 6 / 15 = 0.40 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_147",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 6 V is applied across a resistor of 20 Ω. Find the current I.",
+    "o": [
+      "0.15 A",
+      "0.30 A",
+      "0.60 A",
+      "26.00 A"
+    ],
+    "a": 1,
+    "e": "By Ohm's Law, I = V / R = 6 / 20 = 0.30 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_150",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 2 Ω. Find the current I.",
+    "o": [
+      "14.00 A",
+      "3.00 A",
+      "12.00 A",
+      "6.00 A"
+    ],
+    "a": 3,
+    "e": "By Ohm's Law, I = V / R = 12 / 2 = 6.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_153",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 3 Ω. Find the current I.",
+    "o": [
+      "8.00 A",
+      "4.00 A",
+      "15.00 A",
+      "2.00 A"
+    ],
+    "a": 1,
+    "e": "By Ohm's Law, I = V / R = 12 / 3 = 4.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_156",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 4 Ω. Find the current I.",
+    "o": [
+      "6.00 A",
+      "3.00 A",
+      "16.00 A",
+      "1.50 A"
+    ],
+    "a": 1,
+    "e": "By Ohm's Law, I = V / R = 12 / 4 = 3.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_159",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 5 Ω. Find the current I.",
+    "o": [
+      "4.80 A",
+      "17.00 A",
+      "1.20 A",
+      "2.40 A"
+    ],
+    "a": 3,
+    "e": "By Ohm's Law, I = V / R = 12 / 5 = 2.40 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_162",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 6 Ω. Find the current I.",
+    "o": [
+      "2.00 A",
+      "18.00 A",
+      "4.00 A",
+      "1.00 A"
+    ],
+    "a": 0,
+    "e": "By Ohm's Law, I = V / R = 12 / 6 = 2.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_165",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 8 Ω. Find the current I.",
+    "o": [
+      "1.50 A",
+      "0.75 A",
+      "20.00 A",
+      "3.00 A"
+    ],
+    "a": 0,
+    "e": "By Ohm's Law, I = V / R = 12 / 8 = 1.50 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_168",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 10 Ω. Find the current I.",
+    "o": [
+      "1.20 A",
+      "22.00 A",
+      "0.60 A",
+      "2.40 A"
+    ],
+    "a": 0,
+    "e": "By Ohm's Law, I = V / R = 12 / 10 = 1.20 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_171",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 12 Ω. Find the current I.",
+    "o": [
+      "1.00 A",
+      "0.50 A",
+      "2.00 A",
+      "24.00 A"
+    ],
+    "a": 0,
+    "e": "By Ohm's Law, I = V / R = 12 / 12 = 1.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_174",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 15 Ω. Find the current I.",
+    "o": [
+      "0.80 A",
+      "0.40 A",
+      "27.00 A",
+      "1.60 A"
+    ],
+    "a": 0,
+    "e": "By Ohm's Law, I = V / R = 12 / 15 = 0.80 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_177",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 12 V is applied across a resistor of 20 Ω. Find the current I.",
+    "o": [
+      "0.30 A",
+      "32.00 A",
+      "0.60 A",
+      "1.20 A"
+    ],
+    "a": 2,
+    "e": "By Ohm's Law, I = V / R = 12 / 20 = 0.60 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_180",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 18 V is applied across a resistor of 2 Ω. Find the current I.",
+    "o": [
+      "20.00 A",
+      "9.00 A",
+      "4.50 A",
+      "18.00 A"
+    ],
+    "a": 1,
+    "e": "By Ohm's Law, I = V / R = 18 / 2 = 9.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_183",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 18 V is applied across a resistor of 3 Ω. Find the current I.",
+    "o": [
+      "12.00 A",
+      "6.00 A",
+      "21.00 A",
+      "3.00 A"
+    ],
+    "a": 1,
+    "e": "By Ohm's Law, I = V / R = 18 / 3 = 6.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_186",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 18 V is applied across a resistor of 4 Ω. Find the current I.",
+    "o": [
+      "4.50 A",
+      "22.00 A",
+      "2.25 A",
+      "9.00 A"
+    ],
+    "a": 0,
+    "e": "By Ohm's Law, I = V / R = 18 / 4 = 4.50 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_189",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 18 V is applied across a resistor of 5 Ω. Find the current I.",
+    "o": [
+      "23.00 A",
+      "3.60 A",
+      "1.80 A",
+      "7.20 A"
+    ],
+    "a": 1,
+    "e": "By Ohm's Law, I = V / R = 18 / 5 = 3.60 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_192",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 18 V is applied across a resistor of 6 Ω. Find the current I.",
+    "o": [
+      "3.00 A",
+      "6.00 A",
+      "24.00 A",
+      "1.50 A"
+    ],
+    "a": 0,
+    "e": "By Ohm's Law, I = V / R = 18 / 6 = 3.00 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_195",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 18 V is applied across a resistor of 8 Ω. Find the current I.",
+    "o": [
+      "1.12 A",
+      "4.50 A",
+      "26.00 A",
+      "2.25 A"
+    ],
+    "a": 3,
+    "e": "By Ohm's Law, I = V / R = 18 / 8 = 2.25 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_198",
+    "s": "physics",
+    "c": "phy12_ch03",
+    "topic": "Ch 3 Core Concept",
+    "q": "A potential difference of 18 V is applied across a resistor of 10 Ω. Find the current I.",
+    "o": [
+      "28.00 A",
+      "0.90 A",
+      "3.60 A",
+      "1.80 A"
+    ],
+    "a": 3,
+    "e": "By Ohm's Law, I = V / R = 18 / 10 = 1.80 A.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 3"
+  },
+  {
+    "id": "pyq_p_009",
+    "s": "physics",
+    "c": "phy12_ch04",
+    "topic": "Lorentz Force",
+    "q": "Work done by a uniform magnetic field on a moving charged particle is always:",
+    "o": [
+      "q v B",
+      "Zero",
+      "½ m v²",
+      "q v B d"
+    ],
+    "a": 1,
+    "e": "Magnetic force F = q(v × B) is always perpendicular to velocity v.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 4"
+  },
+  {
+    "id": "pyq_p_010",
+    "s": "physics",
+    "c": "phy12_ch04",
+    "topic": "Solenoid",
+    "q": "Magnetic field inside a long ideal solenoid carrying current I with n turns/m is:",
+    "o": [
+      "μ₀ I / (2R)",
+      "μ₀ n I",
+      "μ₀ I / (2πr)",
+      "½ μ₀ n I"
+    ],
+    "a": 1,
+    "e": "Ampere’s law gives uniform interior field B = μ₀ n I.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 4"
+  },
+  {
+    "id": "pyq_p_011",
+    "s": "physics",
+    "c": "phy12_ch04",
+    "topic": "Parallel Wires",
+    "q": "Two parallel wires carrying currents in the SAME direction:",
+    "o": [
+      "Repel each other",
+      "Attract each other",
+      "Exert zero force",
+      "Rotate"
+    ],
+    "a": 1,
+    "e": "Parallel currents attract; antiparallel currents repel.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 4"
+  },
+  {
+    "id": "pyq_p_012",
+    "s": "physics",
+    "c": "phy12_ch04",
+    "topic": "Galvanometer",
+    "q": "To convert a galvanometer into an ammeter, connect:",
+    "o": [
+      "Low resistance in parallel",
+      "High resistance in series",
+      "Low resistance in series",
+      "High resistance in parallel"
+    ],
+    "a": 0,
+    "e": "A small shunt resistor S in parallel diverts excess current.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 4"
+  },
+  {
+    "id": "pyq_p_013",
+    "s": "physics",
+    "c": "phy12_ch04",
+    "topic": "Galvanometer",
+    "q": "To convert a galvanometer into a voltmeter, connect:",
+    "o": [
+      "Low resistance in parallel",
+      "High resistance in series",
+      "Inductor in series",
+      "Capacitor in parallel"
+    ],
+    "a": 1,
+    "e": "High series resistance limits current and increases voltage range.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 4"
+  },
+  {
+    "id": "pyq_p_014",
+    "s": "physics",
+    "c": "phy12_ch04",
+    "topic": "Circular Path",
+    "q": "Cyclotron frequency f = qB / (2πm) is independent of:",
+    "o": [
+      "Magnetic field B",
+      "Charge q",
+      "Speed/radius of particle",
+      "Mass m"
+    ],
+    "a": 2,
+    "e": "Faster particles trace larger circles in the exact same time period.",
+    "d": "m",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 4"
+  },
+  {
+    "id": "pyq_p_015",
+    "s": "physics",
+    "c": "phy12_ch04",
+    "topic": "Biot-Savart",
+    "q": "Magnetic field at the centre of a circular loop of radius R and current I is:",
+    "o": [
+      "μ₀ I / (2R)",
+      "μ₀ I / (4πR)",
+      "μ₀ I / R",
+      "2μ₀ I / R"
+    ],
+    "a": 0,
+    "e": "Integrating Biot-Savart law around 2πR yields B = μ₀ I / (2R).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 4"
+  },
+  {
+    "id": "pyq_p_016",
+    "s": "physics",
+    "c": "phy12_ch04",
+    "topic": "Ideal Meter",
+    "q": "Resistance of an ideal ammeter and ideal voltmeter are respectively:",
+    "o": [
+      "∞ and 0",
+      "0 and ∞",
+      "0 and 0",
+      "∞ and ∞"
+    ],
+    "a": 1,
+    "e": "Ideal ammeter has 0 Ω; ideal voltmeter has infinite resistance.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 4"
+  },
+  {
+    "id": "pyq_p_017",
+    "s": "physics",
+    "c": "phy12_ch05",
+    "topic": "Susceptibility",
+    "q": "Magnetic susceptibility χ is NEGATIVE for:",
+    "o": [
+      "Diamagnetic",
+      "Paramagnetic",
+      "Ferromagnetic",
+      "Superparamagnetic"
+    ],
+    "a": 0,
+    "e": "Diamagnetic materials weakly oppose the external field (χ < 0).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 5"
+  },
+  {
+    "id": "pyq_p_018",
+    "s": "physics",
+    "c": "phy12_ch05",
+    "topic": "Gauss Law",
+    "q": "Gauss’s law for magnetism states ∮ B · dA = 0 because:",
+    "o": [
+      "B is always zero",
+      "Magnetic monopoles do not exist",
+      "Field lines are straight",
+      "Charge is conserved"
+    ],
+    "a": 1,
+    "e": "Every north pole pairs with a south pole, forming closed loops.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 5"
+  },
+  {
+    "id": "pyq_p_019",
+    "s": "physics",
+    "c": "phy12_ch05",
+    "topic": "Curie Law",
+    "q": "Curie’s law for paramagnetic susceptibility states:",
+    "o": [
+      "χ ∝ T",
+      "χ = C / T",
+      "χ = C T²",
+      "χ independent of T"
+    ],
+    "a": 1,
+    "e": "Thermal agitation opposes dipole alignment as T rises.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 5"
+  },
+  {
+    "id": "pyq_p_020",
+    "s": "physics",
+    "c": "phy12_ch05",
+    "topic": "Permeability",
+    "q": "Relation between relative permeability μr and susceptibility χ is:",
+    "o": [
+      "μr = 1 − χ",
+      "μr = 1 + χ",
+      "μr = χ²",
+      "μr = 1 / χ"
+    ],
+    "a": 1,
+    "e": "From B = μ₀(H + M) = μ₀(1 + χ)H, we get μr = 1 + χ.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 5"
+  },
+  {
+    "id": "pyq_p_021",
+    "s": "physics",
+    "c": "phy12_ch05",
+    "topic": "Materials",
+    "q": "Above the Curie temperature, a ferromagnetic substance becomes:",
+    "o": [
+      "Diamagnetic",
+      "Paramagnetic",
+      "Superconductor",
+      "Insulator"
+    ],
+    "a": 1,
+    "e": "Thermal energy breaks domain alignment.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 5"
+  },
+  {
+    "id": "pyq_p_022",
+    "s": "physics",
+    "c": "phy12_ch05",
+    "topic": "Superconductor",
+    "q": "For a perfect diamagnetic superconductor, χ equals:",
+    "o": [
+      "0",
+      "−1",
+      "+1",
+      "∞"
+    ],
+    "a": 1,
+    "e": "Complete expulsion of flux (Meissner effect) gives χ = −1 and μr = 0.",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 5"
+  },
+  {
+    "id": "pyq_p_023",
+    "s": "physics",
+    "c": "phy12_ch05",
+    "topic": "Units",
+    "q": "SI unit of magnetic dipole moment is:",
+    "o": [
+      "A·m",
+      "A·m²",
+      "T·m",
+      "Wb/m"
+    ],
+    "a": 1,
+    "e": "From m = I·A, SI unit is A·m² (or J/T).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 5"
+  },
+  {
+    "id": "pyq_p_024",
+    "s": "physics",
+    "c": "phy12_ch05",
+    "topic": "Examples",
+    "q": "Which set contains only ferromagnetic materials?",
+    "o": [
+      "Cu, Bi, Al",
+      "Fe, Co, Ni",
+      "Al, Na, O2",
+      "Si, Ge, C"
+    ],
+    "a": 1,
+    "e": "Iron, cobalt, and nickel form strong magnetic domains.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 5"
+  },
+  {
+    "id": "pyq_p_025",
+    "s": "physics",
+    "c": "phy12_ch06",
+    "topic": "Lenz Law",
+    "q": "Lenz’s law is a direct consequence of conservation of:",
+    "o": [
+      "Charge",
+      "Momentum",
+      "Energy",
+      "Mass"
+    ],
+    "a": 2,
+    "e": "Mechanical work done against opposing magnetic force becomes electrical energy.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 6"
+  },
+  {
+    "id": "pyq_p_026",
+    "s": "physics",
+    "c": "phy12_ch06",
+    "topic": "Faraday",
+    "q": "A 100-turn coil experiences a flux change of 0.04 Wb in 0.2 s. Induced EMF magnitude is:",
+    "o": [
+      "2 V",
+      "10 V",
+      "20 V",
+      "40 V"
+    ],
+    "a": 2,
+    "e": "|e| = N ΔΦ/Δt = 100 × 0.04 / 0.2 = 20 V.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 6"
+  },
+  {
+    "id": "pyq_p_027",
+    "s": "physics",
+    "c": "phy12_ch06",
+    "topic": "Motional EMF",
+    "q": "A rod of length l moves perpendicular to uniform B at speed v. Induced EMF is:",
+    "o": [
+      "B l / v",
+      "B l v",
+      "½ B l v",
+      "B l² v"
+    ],
+    "a": 1,
+    "e": "e = B l v.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 6"
+  },
+  {
+    "id": "pyq_p_028",
+    "s": "physics",
+    "c": "phy12_ch06",
+    "topic": "Inductor Energy",
+    "q": "Energy stored in an inductor L carrying current I is:",
+    "o": [
+      "L I",
+      "½ L I²",
+      "L² I",
+      "½ L² I"
+    ],
+    "a": 1,
+    "e": "U = ½ L I².",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 6"
+  },
+  {
+    "id": "pyq_p_029",
+    "s": "physics",
+    "c": "phy12_ch06",
+    "topic": "Units",
+    "q": "SI unit of self-inductance and mutual inductance is:",
+    "o": [
+      "Weber",
+      "Tesla",
+      "Henry",
+      "Farad"
+    ],
+    "a": 2,
+    "e": "1 Henry (H) = 1 Wb / A.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 6"
+  },
+  {
+    "id": "pyq_p_030",
+    "s": "physics",
+    "c": "phy12_ch06",
+    "topic": "Rotating Rod",
+    "q": "EMF induced across a rod of length l rotating at angular velocity ω in perpendicular B is:",
+    "o": [
+      "B ω l",
+      "½ B ω l²",
+      "B ω l²",
+      "2 B ω l²"
+    ],
+    "a": 1,
+    "e": "Integrating v = ωx from 0 to l yields ½ B ω l².",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 6"
+  },
+  {
+    "id": "pyq_p_031",
+    "s": "physics",
+    "c": "phy12_ch06",
+    "topic": "Flux",
+    "q": "SI unit of magnetic flux is:",
+    "o": [
+      "Tesla",
+      "Weber",
+      "Henry",
+      "Gauss"
+    ],
+    "a": 1,
+    "e": "ΦB = B·A has unit Weber (T·m²).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 6"
+  },
+  {
+    "id": "pyq_p_032",
+    "s": "physics",
+    "c": "phy12_ch06",
+    "topic": "Motional EMF",
+    "q": "A conducting rod moves parallel to magnetic field lines. Induced EMF is:",
+    "o": [
+      "Maximum",
+      "Zero",
+      "B l v",
+      "Half max"
+    ],
+    "a": 1,
+    "e": "When v ∥ B, v × B = 0 so zero EMF is induced.",
+    "d": "e",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 6"
+  },
+  {
+    "id": "pyq_p_033",
+    "s": "physics",
+    "c": "phy12_ch07",
+    "topic": "Resonance",
+    "q": "At resonance in a series LCR circuit, the power factor cosφ equals:",
+    "o": [
+      "0",
+      "0.5",
+      "1",
+      "∞"
+    ],
+    "a": 2,
+    "e": "At resonance XL = XC, so Z = R and cosφ = R/Z = 1.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 7"
+  },
+  {
+    "id": "pyq_p_034",
+    "s": "physics",
+    "c": "phy12_ch07",
+    "topic": "RMS",
+    "q": "Peak voltage of 220 V RMS Indian domestic AC supply is approximately:",
+    "o": [
+      "155 V",
+      "220 V",
+      "311 V",
+      "440 V"
+    ],
+    "a": 2,
+    "e": "V₀ = V_rms × √2 = 220 × 1.414 ≈ 311 V.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 7"
+  },
+  {
+    "id": "pyq_p_035",
+    "s": "physics",
+    "c": "phy12_ch07",
+    "topic": "Resonance",
+    "q": "Resonant angular frequency ω₀ of a series LCR circuit is:",
+    "o": [
+      "√(LC)",
+      "1 / √(LC)",
+      "L / C",
+      "R / L"
+    ],
+    "a": 1,
+    "e": "Setting ωL = 1/(ωC) yields ω₀ = 1/√(LC).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 7"
+  },
+  {
+    "id": "pyq_p_036",
+    "s": "physics",
+    "c": "phy12_ch07",
+    "topic": "Power",
+    "q": "Average power consumed by a pure inductor or pure capacitor in an AC cycle is:",
+    "o": [
+      "V_rms I_rms",
+      "½ V_rms I_rms",
+      "Zero",
+      "Infinite"
+    ],
+    "a": 2,
+    "e": "Phase difference φ = 90°, so cosφ = 0 (wattless current).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 7"
+  },
+  {
+    "id": "pyq_p_037",
+    "s": "physics",
+    "c": "phy12_ch07",
+    "topic": "Transformer",
+    "q": "A transformer CANNOT work on DC because:",
+    "o": [
+      "DC has high voltage",
+      "Steady DC gives dΦ/dt = 0",
+      "Coils melt",
+      "DC reverses too fast"
+    ],
+    "a": 1,
+    "e": "Mutual induction requires continuously changing magnetic flux.",
+    "d": "e",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 7"
+  },
+  {
+    "id": "pyq_p_038",
+    "s": "physics",
+    "c": "phy12_ch07",
+    "topic": "Transformer",
+    "q": "In an ideal step-up transformer (Ns > Np):",
+    "o": [
+      "Vs < Vp and Is > Ip",
+      "Vs > Vp and Is < Ip",
+      "Vs > Vp and Is > Ip",
+      "Vs = Vp"
+    ],
+    "a": 1,
+    "e": "Power is conserved: stepping voltage up steps current down.",
+    "d": "m",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 7"
+  },
+  {
+    "id": "pyq_p_039",
+    "s": "physics",
+    "c": "phy12_ch07",
+    "topic": "Losses",
+    "q": "Eddy current losses in a transformer core are minimised by using:",
+    "o": [
+      "Solid iron block",
+      "Laminated soft iron sheets",
+      "Copper core",
+      "Plastic core"
+    ],
+    "a": 1,
+    "e": "Thin insulated laminations break closed eddy-current paths.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 7"
+  },
+  {
+    "id": "pyq_p_040",
+    "s": "physics",
+    "c": "phy12_ch07",
+    "topic": "Q-Factor",
+    "q": "Quality factor Q of a series LCR circuit at resonance is:",
+    "o": [
+      "(1/R)√(L/C)",
+      "R√(L/C)",
+      "1/(LC)",
+      "ω₀ R / L"
+    ],
+    "a": 0,
+    "e": "Smaller resistance R gives a sharper resonance peak.",
+    "d": "h",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 7"
+  },
+  {
+    "id": "pyq_p_041",
+    "s": "physics",
+    "c": "phy12_ch08",
+    "topic": "Spectrum",
+    "q": "Which EM wave has the HIGHEST frequency?",
+    "o": [
+      "Microwaves",
+      "Infrared",
+      "X-rays",
+      "Gamma rays"
+    ],
+    "a": 3,
+    "e": "Gamma rays have the shortest wavelength and highest frequency.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 8"
+  },
+  {
+    "id": "pyq_p_042",
+    "s": "physics",
+    "c": "phy12_ch08",
+    "topic": "Maxwell",
+    "q": "Displacement current Id equals:",
+    "o": [
+      "μ₀ dΦB/dt",
+      "ε₀ dΦE/dt",
+      "E / B",
+      "1 / √(μ₀ ε₀)"
+    ],
+    "a": 1,
+    "e": "Id = ε₀ (dΦE / dt).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 8"
+  },
+  {
+    "id": "pyq_p_043",
+    "s": "physics",
+    "c": "phy12_ch08",
+    "topic": "Speed",
+    "q": "Speed of EM waves in vacuum is given by:",
+    "o": [
+      "√(μ₀ ε₀)",
+      "1 / √(μ₀ ε₀)",
+      "μ₀ / ε₀",
+      "ε₀ / μ₀"
+    ],
+    "a": 1,
+    "e": "c = 1/√(μ₀ ε₀) = 3 × 10⁸ m/s.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 8"
+  },
+  {
+    "id": "pyq_p_044",
+    "s": "physics",
+    "c": "phy12_ch08",
+    "topic": "Ratio",
+    "q": "If peak electric field E₀ = 300 V/m, the peak magnetic field B₀ is:",
+    "o": [
+      "10⁻⁶ T",
+      "10⁻⁸ T",
+      "9 × 10¹⁰ T",
+      "3 × 10⁻⁶ T"
+    ],
+    "a": 0,
+    "e": "B₀ = E₀ / c = 300 / (3 × 10⁸) = 10⁻⁶ T.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 8"
+  },
+  {
+    "id": "pyq_p_045",
+    "s": "physics",
+    "c": "phy12_ch08",
+    "topic": "Direction",
+    "q": "Direction of propagation of an EM wave is given by:",
+    "o": [
+      "E · B",
+      "E × B",
+      "B × E",
+      "E + B"
+    ],
+    "a": 1,
+    "e": "Transverse EM waves propagate along E × B.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 8"
+  },
+  {
+    "id": "pyq_p_046",
+    "s": "physics",
+    "c": "phy12_ch08",
+    "topic": "Uses",
+    "q": "Which EM wave is absorbed by the ozone layer and used in LASIK eye surgery?",
+    "o": [
+      "Microwaves",
+      "Infrared",
+      "Ultraviolet (UV)",
+      "Radio waves"
+    ],
+    "a": 2,
+    "e": "Short-wavelength UV is used for water purification and LASIK.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 8"
+  },
+  {
+    "id": "pyq_p_047",
+    "s": "physics",
+    "c": "phy12_ch08",
+    "topic": "Uses",
+    "q": "Microwave ovens heat food by matching the resonant frequency of:",
+    "o": [
+      "Fat molecules",
+      "Water molecules",
+      "Sugar crystals",
+      "Salt ions"
+    ],
+    "a": 1,
+    "e": "Energy transfers directly to polar water molecules.",
+    "d": "e",
+    "type": "Application",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 8"
+  },
+  {
+    "id": "pyq_p_048",
+    "s": "physics",
+    "c": "phy12_ch08",
+    "topic": "Nature",
+    "q": "EM waves are NOT deflected by electric or magnetic fields because they:",
+    "o": [
+      "Travel fast",
+      "Are electrically neutral",
+      "Are longitudinal",
+      "Have huge mass"
+    ],
+    "a": 1,
+    "e": "Photons carry zero electric charge.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 8"
+  },
+  {
+    "id": "pyq_p_091",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which Physics concept requires denser→rarer medium and i > critical angle?",
+    "o": [
+      "Polarisation",
+      "Interference",
+      "Total Internal Reflection",
+      "Electrostatic shielding"
+    ],
+    "a": 2,
+    "e": "Total Internal Reflection requires denser→rarer medium and i > critical angle.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_094",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which Physics concept is the SI unit of lens power (1/f in metres)?",
+    "o": [
+      "Dioptre (D)",
+      "Weber",
+      "Tesla",
+      "Electric flux"
+    ],
+    "a": 0,
+    "e": "Dioptre (D) is the SI unit of lens power (1/f in metres).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_097",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which Physics concept transmits light signals via repeated Total Internal Reflection?",
+    "o": [
+      "Convex lens",
+      "Concave lens",
+      "Optical fibre",
+      "Solenoid"
+    ],
+    "a": 2,
+    "e": "Optical fibre transmits light signals via repeated Total Internal Reflection.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_100",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which Physics concept states n₁ sin i = n₂ sin r at a refracting boundary?",
+    "o": [
+      "Ohm’s Law",
+      "Snell’s Law",
+      "Kirchhoff’s Loop Rule",
+      "Kirchhoff’s Junction Rule"
+    ],
+    "a": 1,
+    "e": "Snell’s Law states n₁ sin i = n₂ sin r at a refracting boundary.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_103",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which Physics concept converges parallel light rays and has positive power?",
+    "o": [
+      "Solenoid",
+      "Wheatstone Bridge",
+      "Convex lens",
+      "Concave lens"
+    ],
+    "a": 2,
+    "e": "Convex lens converges parallel light rays and has positive power.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_106",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Which Physics concept diverges parallel light rays and has negative power?",
+    "o": [
+      "Optical fibre",
+      "Convex lens",
+      "Solenoid",
+      "Concave lens"
+    ],
+    "a": 3,
+    "e": "Concave lens diverges parallel light rays and has negative power.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_109",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Select the accurate statement describing Total Internal Reflection:",
+    "o": [
+      "Requires denser→rarer medium and i > critical angle",
+      "Keeps e = 0 inside a hollow conducting cavity",
+      "Is the si unit of lens power (1/f in metres)",
+      "Increases with temperature in metals but drops in semiconductors"
+    ],
+    "a": 0,
+    "e": "Total Internal Reflection: requires denser→rarer medium and i > critical angle.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_112",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Select the accurate statement describing Dioptre (D):",
+    "o": [
+      "Expresses conservation of electrical energy",
+      "Is the si unit of lens power (1/f in metres)",
+      "Balances when p/q = r/s with zero galvanometer current",
+      "Is directed from negative charge (−q) to positive charge (+q)"
+    ],
+    "a": 1,
+    "e": "Dioptre (D): is the SI unit of lens power (1/f in metres).",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_115",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Select the accurate statement describing Optical fibre:",
+    "o": [
+      "Is the slow average electron velocity under an applied field",
+      "Requires denser→rarer medium and i > critical angle",
+      "Keeps e = 0 inside a hollow conducting cavity",
+      "Transmits light signals via repeated total internal reflection"
+    ],
+    "a": 3,
+    "e": "Optical fibre: transmits light signals via repeated Total Internal Reflection.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_118",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Select the accurate statement describing Snell’s Law:",
+    "o": [
+      "States n₁ sin i = n₂ sin r at a refracting boundary",
+      "Has si unit n·m²/c (or v·m)",
+      "Converges parallel light rays and has positive power",
+      "Expresses conservation of electric charge"
+    ],
+    "a": 0,
+    "e": "Snell’s Law: states n₁ sin i = n₂ sin r at a refracting boundary.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_121",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Select the accurate statement describing Convex lens:",
+    "o": [
+      "Diverges parallel light rays and has negative power",
+      "Converges parallel light rays and has positive power",
+      "Is directed from negative charge (−q) to positive charge (+q)",
+      "Requires denser→rarer medium and i > critical angle"
+    ],
+    "a": 1,
+    "e": "Convex lens: converges parallel light rays and has positive power.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_124",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Select the accurate statement describing Concave lens:",
+    "o": [
+      "Keeps e = 0 inside a hollow conducting cavity",
+      "Diverges parallel light rays and has negative power",
+      "Balances when p/q = r/s with zero galvanometer current",
+      "States total closed-surface flux equals q_enclosed / ε₀"
+    ],
+    "a": 1,
+    "e": "Concave lens: diverges parallel light rays and has negative power.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_127",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +10 cm.",
+    "o": [
+      "+10.00 D",
+      "-10.00 D",
+      "+5.00 D",
+      "+20.00 D"
+    ],
+    "a": 0,
+    "e": "P = 100 / f(cm) = 100 / (10) = +10.00 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_130",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +11 cm.",
+    "o": [
+      "-9.09 D",
+      "+9.09 D",
+      "+18.18 D",
+      "+4.55 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (11) = +9.09 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_133",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +12 cm.",
+    "o": [
+      "+8.33 D",
+      "+4.17 D",
+      "+16.67 D",
+      "-8.33 D"
+    ],
+    "a": 0,
+    "e": "P = 100 / f(cm) = 100 / (12) = +8.33 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_136",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +13 cm.",
+    "o": [
+      "-7.69 D",
+      "+15.38 D",
+      "+3.85 D",
+      "+7.69 D"
+    ],
+    "a": 3,
+    "e": "P = 100 / f(cm) = 100 / (13) = +7.69 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_139",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +14 cm.",
+    "o": [
+      "-7.14 D",
+      "+3.57 D",
+      "+7.14 D",
+      "+14.29 D"
+    ],
+    "a": 2,
+    "e": "P = 100 / f(cm) = 100 / (14) = +7.14 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_142",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +15 cm.",
+    "o": [
+      "-6.67 D",
+      "+13.33 D",
+      "+6.67 D",
+      "+3.33 D"
+    ],
+    "a": 2,
+    "e": "P = 100 / f(cm) = 100 / (15) = +6.67 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_145",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +16 cm.",
+    "o": [
+      "+3.12 D",
+      "+12.50 D",
+      "+6.25 D",
+      "-6.25 D"
+    ],
+    "a": 2,
+    "e": "P = 100 / f(cm) = 100 / (16) = +6.25 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_148",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +17 cm.",
+    "o": [
+      "+2.94 D",
+      "-5.88 D",
+      "+5.88 D",
+      "+11.76 D"
+    ],
+    "a": 2,
+    "e": "P = 100 / f(cm) = 100 / (17) = +5.88 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_151",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +18 cm.",
+    "o": [
+      "+5.56 D",
+      "+2.78 D",
+      "+11.11 D",
+      "-5.56 D"
+    ],
+    "a": 0,
+    "e": "P = 100 / f(cm) = 100 / (18) = +5.56 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_154",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +19 cm.",
+    "o": [
+      "+2.63 D",
+      "+10.53 D",
+      "+5.26 D",
+      "-5.26 D"
+    ],
+    "a": 2,
+    "e": "P = 100 / f(cm) = 100 / (19) = +5.26 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_157",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +20 cm.",
+    "o": [
+      "+10.00 D",
+      "+5.00 D",
+      "-5.00 D",
+      "+2.50 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (20) = +5.00 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_160",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +21 cm.",
+    "o": [
+      "+2.38 D",
+      "+4.76 D",
+      "+9.52 D",
+      "-4.76 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (21) = +4.76 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_163",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +22 cm.",
+    "o": [
+      "+2.27 D",
+      "+4.55 D",
+      "-4.55 D",
+      "+9.09 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (22) = +4.55 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_166",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +23 cm.",
+    "o": [
+      "-4.35 D",
+      "+4.35 D",
+      "+8.70 D",
+      "+2.17 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (23) = +4.35 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_169",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +24 cm.",
+    "o": [
+      "-4.17 D",
+      "+4.17 D",
+      "+2.08 D",
+      "+8.33 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (24) = +4.17 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_172",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +25 cm.",
+    "o": [
+      "+4.00 D",
+      "+2.00 D",
+      "+8.00 D",
+      "-4.00 D"
+    ],
+    "a": 0,
+    "e": "P = 100 / f(cm) = 100 / (25) = +4.00 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_175",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +26 cm.",
+    "o": [
+      "+1.92 D",
+      "+3.85 D",
+      "+7.69 D",
+      "-3.85 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (26) = +3.85 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_178",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +27 cm.",
+    "o": [
+      "-3.70 D",
+      "+3.70 D",
+      "+7.41 D",
+      "+1.85 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (27) = +3.70 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_181",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +28 cm.",
+    "o": [
+      "+7.14 D",
+      "+1.79 D",
+      "+3.57 D",
+      "-3.57 D"
+    ],
+    "a": 2,
+    "e": "P = 100 / f(cm) = 100 / (28) = +3.57 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_184",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +29 cm.",
+    "o": [
+      "+6.90 D",
+      "+1.72 D",
+      "+3.45 D",
+      "-3.45 D"
+    ],
+    "a": 2,
+    "e": "P = 100 / f(cm) = 100 / (29) = +3.45 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_187",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +30 cm.",
+    "o": [
+      "+1.67 D",
+      "+3.33 D",
+      "+6.67 D",
+      "-3.33 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (30) = +3.33 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_190",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +31 cm.",
+    "o": [
+      "+1.61 D",
+      "+6.45 D",
+      "+3.23 D",
+      "-3.23 D"
+    ],
+    "a": 2,
+    "e": "P = 100 / f(cm) = 100 / (31) = +3.23 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_193",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +32 cm.",
+    "o": [
+      "+6.25 D",
+      "+3.12 D",
+      "-3.12 D",
+      "+1.56 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (32) = +3.12 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_196",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +33 cm.",
+    "o": [
+      "+3.03 D",
+      "+6.06 D",
+      "+1.52 D",
+      "-3.03 D"
+    ],
+    "a": 0,
+    "e": "P = 100 / f(cm) = 100 / (33) = +3.03 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_199",
+    "s": "physics",
+    "c": "phy12_ch09",
+    "topic": "Ch 9 Core Concept",
+    "q": "Calculate the power of a convex lens having focal length f = +34 cm.",
+    "o": [
+      "+1.47 D",
+      "+2.94 D",
+      "-2.94 D",
+      "+5.88 D"
+    ],
+    "a": 1,
+    "e": "P = 100 / f(cm) = 100 / (34) = +2.94 D.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Physics Ch 9"
+  },
+  {
+    "id": "pyq_p_049",
+    "s": "physics",
+    "c": "phy12_ch10",
+    "topic": "YDSE",
+    "q": "If a YDSE setup is immersed in water (n = 4/3), the fringe width β becomes:",
+    "o": [
+      "4β / 3",
+      "3β / 4",
+      "β",
+      "9β / 16"
+    ],
+    "a": 1,
+    "e": "Since λ′ = λ/n, fringe width β′ = β/n = 3β/4.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 10"
+  },
+  {
+    "id": "pyq_p_050",
+    "s": "physics",
+    "c": "phy12_ch10",
+    "topic": "Polarisation",
+    "q": "Malus’s law states transmitted intensity is:",
+    "o": [
+      "I = I₀ sin²θ",
+      "I = I₀ cos²θ",
+      "I = I₀ cosθ",
+      "I = I₀ / θ"
+    ],
+    "a": 1,
+    "e": "I = I₀ cos²θ.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 10"
+  },
+  {
+    "id": "pyq_p_051",
+    "s": "physics",
+    "c": "phy12_ch10",
+    "topic": "Nature",
+    "q": "Which phenomenon proves light waves are transverse?",
+    "o": [
+      "Interference",
+      "Diffraction",
+      "Polarisation",
+      "Reflection"
+    ],
+    "a": 2,
+    "e": "Longitudinal waves like sound cannot be polarised.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 10"
+  },
+  {
+    "id": "pyq_p_052",
+    "s": "physics",
+    "c": "phy12_ch10",
+    "topic": "Diffraction",
+    "q": "Width of the central maximum in single-slit diffraction is:",
+    "o": [
+      "λD / a",
+      "2λD / a",
+      "λD / (2a)",
+      "4λD / a"
+    ],
+    "a": 1,
+    "e": "Central maximum is twice as wide as any secondary maximum.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 10"
+  },
+  {
+    "id": "pyq_p_053",
+    "s": "physics",
+    "c": "phy12_ch10",
+    "topic": "Refraction",
+    "q": "When light enters glass from air, which quantity remains UNCHANGED?",
+    "o": [
+      "Speed",
+      "Wavelength",
+      "Frequency",
+      "Direction"
+    ],
+    "a": 2,
+    "e": "Frequency depends strictly on the light source.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 10"
+  },
+  {
+    "id": "pyq_p_054",
+    "s": "physics",
+    "c": "phy12_ch10",
+    "topic": "YDSE",
+    "q": "Constructive interference requires a path difference of:",
+    "o": [
+      "(2n+1)λ/2",
+      "nλ",
+      "nλ/4",
+      "(2n+1)λ"
+    ],
+    "a": 1,
+    "e": "Phase difference φ = 2nπ corresponds to path difference nλ.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 10"
+  },
+  {
+    "id": "pyq_p_055",
+    "s": "physics",
+    "c": "phy12_ch10",
+    "topic": "Brewster",
+    "q": "Brewster’s law relates refractive index n and polarising angle ip as:",
+    "o": [
+      "n = sin(ip)",
+      "n = cos(ip)",
+      "n = tan(ip)",
+      "n = 1/sin(ip)"
+    ],
+    "a": 2,
+    "e": "Reflected and refracted rays are perpendicular at Brewster angle.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 10"
+  },
+  {
+    "id": "pyq_p_056",
+    "s": "physics",
+    "c": "phy12_ch10",
+    "topic": "Intensity",
+    "q": "Two coherent waves of equal intensity I₀ interfere constructively. Resultant intensity is:",
+    "o": [
+      "I₀",
+      "2 I₀",
+      "4 I₀",
+      "√2 I₀"
+    ],
+    "a": 2,
+    "e": "I = 4 I₀ cos²(0) = 4 I₀.",
+    "d": "h",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 10"
+  },
+  {
+    "id": "pyq_p_057",
+    "s": "physics",
+    "c": "phy12_ch11",
+    "topic": "Photoelectric",
+    "q": "The slope of stopping potential (V₀) vs frequency (ν) graph equals:",
+    "o": [
+      "h",
+      "h / e",
+      "e / h",
+      "Φ₀ / e"
+    ],
+    "a": 1,
+    "e": "From V₀ = (h/e)ν − Φ₀/e, slope is universal constant h/e.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 11"
+  },
+  {
+    "id": "pyq_p_058",
+    "s": "physics",
+    "c": "phy12_ch11",
+    "topic": "de Broglie",
+    "q": "de Broglie wavelength of an electron accelerated through 100 V is:",
+    "o": [
+      "0.012 nm",
+      "0.123 nm",
+      "1.23 nm",
+      "12.3 nm"
+    ],
+    "a": 1,
+    "e": "λ = 1.227 / √100 = 0.1227 nm ≈ 0.123 nm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 11"
+  },
+  {
+    "id": "pyq_p_059",
+    "s": "physics",
+    "c": "phy12_ch11",
+    "topic": "Intensity",
+    "q": "Increasing the intensity of incident light (above ν₀) increases:",
+    "o": [
+      "Maximum KE",
+      "Stopping potential",
+      "Photoelectric current",
+      "Work function"
+    ],
+    "a": 2,
+    "e": "More photons per second eject more photoelectrons per second.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 11"
+  },
+  {
+    "id": "pyq_p_060",
+    "s": "physics",
+    "c": "phy12_ch11",
+    "topic": "Threshold",
+    "q": "Below threshold frequency ν₀, even extremely bright light produces:",
+    "o": [
+      "High current",
+      "Zero photoelectrons",
+      "Delayed emission",
+      "Higher voltage"
+    ],
+    "a": 1,
+    "e": "Single photons lack energy ≥ Φ₀ to liberate electrons.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 11"
+  },
+  {
+    "id": "pyq_p_061",
+    "s": "physics",
+    "c": "phy12_ch11",
+    "topic": "Photon",
+    "q": "Rest mass of a photon is:",
+    "o": [
+      "9.1 × 10⁻³¹ kg",
+      "1.67 × 10⁻²⁷ kg",
+      "Zero",
+      "h / c"
+    ],
+    "a": 2,
+    "e": "Photons exist only travelling at speed c with zero rest mass.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 11"
+  },
+  {
+    "id": "pyq_p_062",
+    "s": "physics",
+    "c": "phy12_ch11",
+    "topic": "de Broglie",
+    "q": "An electron and a proton have the same kinetic energy. Which has longer de Broglie wavelength?",
+    "o": [
+      "Proton",
+      "Electron",
+      "Both equal",
+      "Depends on charge"
+    ],
+    "a": 1,
+    "e": "λ = h/√(2mK) — smaller mass m gives longer wavelength.",
+    "d": "m",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 11"
+  },
+  {
+    "id": "pyq_p_063",
+    "s": "physics",
+    "c": "phy12_ch11",
+    "topic": "Energy",
+    "q": "Energy of a photon of wavelength 620 nm is approximately:",
+    "o": [
+      "1 eV",
+      "2 eV",
+      "3 eV",
+      "4 eV"
+    ],
+    "a": 1,
+    "e": "E ≈ 1240 / 620 = 2 eV.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 11"
+  },
+  {
+    "id": "pyq_p_064",
+    "s": "physics",
+    "c": "phy12_ch11",
+    "topic": "Einstein",
+    "q": "Einstein’s photoelectric equation is:",
+    "o": [
+      "Kmax = hν + Φ₀",
+      "Kmax = hν − Φ₀",
+      "Kmax = Φ₀ − hν",
+      "Kmax = hν / Φ₀"
+    ],
+    "a": 1,
+    "e": "Photon energy supplies work function Φ₀ plus max KE.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 11"
+  },
+  {
+    "id": "pyq_p_065",
+    "s": "physics",
+    "c": "phy12_ch12",
+    "topic": "Spectrum",
+    "q": "Which hydrogen spectral series lies in the VISIBLE region?",
+    "o": [
+      "Lyman",
+      "Balmer",
+      "Paschen",
+      "Brackett"
+    ],
+    "a": 1,
+    "e": "Transitions ending at n = 2 emit visible Balmer photons.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 12"
+  },
+  {
+    "id": "pyq_p_066",
+    "s": "physics",
+    "c": "phy12_ch12",
+    "topic": "Bohr Energy",
+    "q": "Energy of an electron in the n = 2 orbit of hydrogen is:",
+    "o": [
+      "−13.6 eV",
+      "−3.4 eV",
+      "−1.51 eV",
+      "−0.85 eV"
+    ],
+    "a": 1,
+    "e": "E2 = −13.6 / 2² = −3.4 eV.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 12"
+  },
+  {
+    "id": "pyq_p_067",
+    "s": "physics",
+    "c": "phy12_ch12",
+    "topic": "Angular Momentum",
+    "q": "Bohr’s quantised angular momentum condition is:",
+    "o": [
+      "L = n h",
+      "L = n h / (2π)",
+      "L = 2π n / h",
+      "L = h / (2πn)"
+    ],
+    "a": 1,
+    "e": "L = mvr = n h / (2π).",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 12"
+  },
+  {
+    "id": "pyq_p_068",
+    "s": "physics",
+    "c": "phy12_ch12",
+    "topic": "Energy Ratio",
+    "q": "For any Bohr orbit, ratio of kinetic energy (KE) to potential energy (PE) is:",
+    "o": [
+      "−1 : 2",
+      "1 : 2",
+      "−2 : 1",
+      "1 : 1"
+    ],
+    "a": 0,
+    "e": "KE = −E and PE = 2E → KE : PE = −1 : 2.",
+    "d": "m",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 12"
+  },
+  {
+    "id": "pyq_p_069",
+    "s": "physics",
+    "c": "phy12_ch12",
+    "topic": "Radius",
+    "q": "If Bohr radius of n = 1 orbit is a₀, radius of n = 3 orbit is:",
+    "o": [
+      "3 a₀",
+      "6 a₀",
+      "9 a₀",
+      "27 a₀"
+    ],
+    "a": 2,
+    "e": "rn ∝ n², so r3 = 9 a₀.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 12"
+  },
+  {
+    "id": "pyq_p_070",
+    "s": "physics",
+    "c": "phy12_ch12",
+    "topic": "Lines",
+    "q": "Maximum number of emission spectral lines from n = 4 down to ground state is:",
+    "o": [
+      "3",
+      "4",
+      "6",
+      "10"
+    ],
+    "a": 2,
+    "e": "n(n − 1)/2 = 4 × 3 / 2 = 6 lines.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 12"
+  },
+  {
+    "id": "pyq_p_071",
+    "s": "physics",
+    "c": "phy12_ch12",
+    "topic": "Spectrum",
+    "q": "The Lyman series of hydrogen lies in the:",
+    "o": [
+      "Infrared",
+      "Visible",
+      "Ultraviolet (UV)",
+      "Microwave"
+    ],
+    "a": 2,
+    "e": "Transitions ending at n = 1 emit high-energy UV photons.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 12"
+  },
+  {
+    "id": "pyq_p_072",
+    "s": "physics",
+    "c": "phy12_ch12",
+    "topic": "Ionisation",
+    "q": "Ionisation energy of a hydrogen atom in ground state is:",
+    "o": [
+      "+3.4 eV",
+      "+13.6 eV",
+      "−13.6 eV",
+      "+27.2 eV"
+    ],
+    "a": 1,
+    "e": "Required to lift the electron from −13.6 eV to 0 eV.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 12"
+  },
+  {
+    "id": "pyq_p_073",
+    "s": "physics",
+    "c": "phy12_ch13",
+    "topic": "Density",
+    "q": "Ratio of nuclear densities of two nuclei with mass numbers 8 and 27 is:",
+    "o": [
+      "2 : 3",
+      "8 : 27",
+      "1 : 1",
+      "4 : 9"
+    ],
+    "a": 2,
+    "e": "Nuclear density is independent of mass number A.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 13"
+  },
+  {
+    "id": "pyq_p_074",
+    "s": "physics",
+    "c": "phy12_ch13",
+    "topic": "Radius",
+    "q": "Ratio of nuclear radii of nuclei with A = 8 and A = 27 is:",
+    "o": [
+      "1 : 1",
+      "2 : 3",
+      "4 : 9",
+      "8 : 27"
+    ],
+    "a": 1,
+    "e": "R1/R2 = (8/27)^(1/3) = 2/3.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 13"
+  },
+  {
+    "id": "pyq_p_075",
+    "s": "physics",
+    "c": "phy12_ch13",
+    "topic": "AMU",
+    "q": "Energy equivalent of 1 atomic mass unit (1 u) is approximately:",
+    "o": [
+      "13.6 eV",
+      "93.15 MeV",
+      "931.5 MeV",
+      "1.6 MeV"
+    ],
+    "a": 2,
+    "e": "1 u ≈ 931.5 MeV/c².",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 13"
+  },
+  {
+    "id": "pyq_p_076",
+    "s": "physics",
+    "c": "phy12_ch13",
+    "topic": "Stability",
+    "q": "Which nucleus lies at the peak of the binding energy per nucleon curve?",
+    "o": [
+      "⁴He",
+      "¹²C",
+      "⁵⁶Fe",
+      "²³⁵U"
+    ],
+    "a": 2,
+    "e": "Iron-56 has BE/A ≈ 8.75 MeV/nucleon.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 13"
+  },
+  {
+    "id": "pyq_p_077",
+    "s": "physics",
+    "c": "phy12_ch13",
+    "topic": "Forces",
+    "q": "The strong nuclear force is:",
+    "o": [
+      "Long-range",
+      "Charge-dependent",
+      "Short-range and charge-independent",
+      "Weakest force"
+    ],
+    "a": 2,
+    "e": "Acts equally on p-p, p-n, and n-n within ~2 fm.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 13"
+  },
+  {
+    "id": "pyq_p_078",
+    "s": "physics",
+    "c": "phy12_ch13",
+    "topic": "Fusion",
+    "q": "The primary source of energy inside the Sun and stars is:",
+    "o": [
+      "Nuclear fission",
+      "Nuclear fusion",
+      "Chemical burning",
+      "Radioactive decay"
+    ],
+    "a": 1,
+    "e": "Thermonuclear fusion of hydrogen into helium releases massive energy.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 13"
+  },
+  {
+    "id": "pyq_p_079",
+    "s": "physics",
+    "c": "phy12_ch13",
+    "topic": "Isobars",
+    "q": "Nuclei with the same mass number A but different atomic numbers Z are called:",
+    "o": [
+      "Isotopes",
+      "Isobars",
+      "Isotones",
+      "Isomers"
+    ],
+    "a": 1,
+    "e": "Example: ¹⁴C and ¹⁴N.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 13"
+  },
+  {
+    "id": "pyq_p_080",
+    "s": "physics",
+    "c": "phy12_ch13",
+    "topic": "Binding Energy",
+    "q": "If mass defect of a nucleus is 0.02 u, its total binding energy is:",
+    "o": [
+      "1.86 MeV",
+      "9.31 MeV",
+      "18.63 MeV",
+      "186.3 MeV"
+    ],
+    "a": 2,
+    "e": "BE = 0.02 × 931.5 = 18.63 MeV.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 13"
+  },
+  {
+    "id": "pyq_p_081",
+    "s": "physics",
+    "c": "phy12_ch14",
+    "topic": "Doping",
+    "q": "Which dopant creates a p-type semiconductor in pure silicon?",
+    "o": [
+      "Phosphorus",
+      "Arsenic",
+      "Boron",
+      "Antimony"
+    ],
+    "a": 2,
+    "e": "Trivalent boron (Group 13) creates holes as majority carriers.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 14"
+  },
+  {
+    "id": "pyq_p_082",
+    "s": "physics",
+    "c": "phy12_ch14",
+    "topic": "Band Gap",
+    "q": "Approximate forbidden energy band gap Eg of silicon (Si) is:",
+    "o": [
+      "0.3 eV",
+      "0.7 eV",
+      "1.1 eV",
+      "5.5 eV"
+    ],
+    "a": 2,
+    "e": "Si = 1.1 eV; Ge = 0.7 eV.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 14"
+  },
+  {
+    "id": "pyq_p_083",
+    "s": "physics",
+    "c": "phy12_ch14",
+    "topic": "Rectifier",
+    "q": "If input AC frequency is 50 Hz, output ripple frequency of a full-wave rectifier is:",
+    "o": [
+      "25 Hz",
+      "50 Hz",
+      "100 Hz",
+      "200 Hz"
+    ],
+    "a": 2,
+    "e": "Full-wave rectifier conducts both half-cycles → f_out = 2f = 100 Hz.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 14"
+  },
+  {
+    "id": "pyq_p_084",
+    "s": "physics",
+    "c": "phy12_ch14",
+    "topic": "Charge",
+    "q": "Net electric charge on an n-type semiconductor crystal is:",
+    "o": [
+      "Negative",
+      "Positive",
+      "Zero (neutral)",
+      "Depends on voltage"
+    ],
+    "a": 2,
+    "e": "Donor atoms add equal positive nuclear and negative electron charges.",
+    "d": "e",
+    "type": "Conceptual",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 14"
+  },
+  {
+    "id": "pyq_p_085",
+    "s": "physics",
+    "c": "phy12_ch14",
+    "topic": "Biasing",
+    "q": "Under forward bias, the width of the p-n junction depletion region:",
+    "o": [
+      "Increases",
+      "Decreases",
+      "Remains constant",
+      "Becomes infinite"
+    ],
+    "a": 1,
+    "e": "Applied voltage opposes barrier potential, narrowing the depletion zone.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 14"
+  },
+  {
+    "id": "pyq_p_086",
+    "s": "physics",
+    "c": "phy12_ch14",
+    "topic": "Temperature",
+    "q": "When temperature increases, resistance of a pure semiconductor:",
+    "o": [
+      "Increases",
+      "Decreases",
+      "Remains constant",
+      "Drops to zero"
+    ],
+    "a": 1,
+    "e": "More covalent bonds break creating extra electron-hole pairs.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 14"
+  },
+  {
+    "id": "pyq_p_087",
+    "s": "physics",
+    "c": "phy12_ch14",
+    "topic": "Mass Action",
+    "q": "For any semiconductor in thermal equilibrium, the mass-action law states:",
+    "o": [
+      "ne + nh = ni",
+      "ne · nh = ni²",
+      "ne / nh = ni",
+      "ne − nh = ni"
+    ],
+    "a": 1,
+    "e": "Product of electron and hole concentrations equals ni².",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 14"
+  },
+  {
+    "id": "pyq_p_088",
+    "s": "physics",
+    "c": "phy12_ch14",
+    "topic": "Rectifier",
+    "q": "Number of diodes used in a centre-tap full-wave rectifier is:",
+    "o": [
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "a": 1,
+    "e": "Two diodes conduct alternately during positive and negative half-cycles.",
+    "d": "e",
+    "type": "MCQ",
+    "sourceType": "BOARD_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Phy Ch 14"
+  }
+]
