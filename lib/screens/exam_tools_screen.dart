@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/biology_chapters.dart';
+import '../data/diagram_lab_catalog.dart';
 import '../data/exam_tools_data.dart';
 import '../models/bio_models.dart';
 import '../theme/app_theme.dart';
-import '../widgets/bio_diagram.dart';
 import '../widgets/subject_selector.dart';
+import 'simulation_player_screen.dart';
 
 class FormulaBankScreen extends StatefulWidget {
   const FormulaBankScreen({super.key});
@@ -151,55 +152,207 @@ class DiagramLabScreen extends StatefulWidget {
 
 class _DiagramLabScreenState extends State<DiagramLabScreen> {
   BioSubject _subject = BioSubject.biology;
+  String _query = '';
+  String _category = 'All';
 
   @override
   Widget build(BuildContext context) {
-    final topics = topicsForSubject(_subject)
-        .where((t) => t.diagram != null)
-        .toList();
+    final accent = _subject.color;
+    final allSubj = simulationsForSubject(_subject);
+    final categories = <String>{'All', ...allSubj.map((e) => e.category)}.toList();
+    final q = _query.trim().toLowerCase();
+    final sims = allSubj.where((s) {
+      if (_category != 'All' && s.category != _category) return false;
+      if (q.isNotEmpty) {
+        return s.title.toLowerCase().contains(q) ||
+            s.chapterTitle.toLowerCase().contains(q) ||
+            s.category.toLowerCase().contains(q);
+      }
+      return true;
+    }).toList(growable: false);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Diagram Lab')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          SubjectSelectorBar(
-            selected: _subject,
-            onChanged: (s) => setState(() => _subject = s),
-          ),
-          const SizedBox(height: 14),
-          if (topics.isEmpty)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    Icon(_subject.icon, color: _subject.color, size: 36),
-                    const SizedBox(height: 10),
-                    Text(
-                      'No verified ${_subject.label} NCERT vector diagrams imported yet.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Only verified syllabus diagrams are displayed here. Open Formula Bank for ${_subject.label} equations and concepts.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
+      appBar: AppBar(title: const Text('Interactive Diagram Lab')),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final cols = constraints.maxWidth >= 330 ? 2 : 1;
+          return CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SubjectSelectorBar(
+                        selected: _subject,
+                        onChanged: (s) => setState(() {
+                          _subject = s;
+                          _category = 'All';
+                        }),
+                      ),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [accent.withValues(alpha: 0.22), BioColors.surfaceDark],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: accent.withValues(alpha: 0.35)),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(Icons.play_circle_filled_rounded, color: accent, size: 22),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                '${allSubj.length} Interactive ${_subject.label} Simulations · Zoom, Animate & Explore',
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        onChanged: (v) => setState(() => _query = v),
+                        decoration: InputDecoration(
+                          hintText: 'Search ${_subject.label} simulations or chapters...',
+                          prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                          isDense: true,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        height: 34,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          children: [
+                            for (final c in categories)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 6),
+                                child: ChoiceChip(
+                                  label: Text(c, style: const TextStyle(fontSize: 11)),
+                                  selected: _category == c,
+                                  showCheckmark: false,
+                                  visualDensity: VisualDensity.compact,
+                                  onSelected: (_) => setState(() => _category = c),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            )
-          else
-            ...topics.map((t) => Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: BioDiagramCard(
-                    type: t.diagram!,
-                    caption: t.diagramCaption,
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 28),
+                sliver: SliverGrid.builder(
+                  itemCount: sims.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: cols,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    mainAxisExtent: cols == 2 ? 206 : 184,
                   ),
-                )),
-        ],
+                  itemBuilder: (ctx, idx) {
+                    final sim = sims[idx];
+                    return RepaintBoundary(
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(20),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => SimulationPlayerScreen(spec: sim),
+                          ),
+                        ),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: BioColors.surfaceDark,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: accent.withValues(alpha: 0.28)),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Live vector mini-preview
+                              Container(
+                                height: 102,
+                                width: double.infinity,
+                                color: const Color(0xFF0B0E13),
+                                child: CustomPaint(
+                                  painter: buildSimulationPainter(
+                                    spec: sim,
+                                    t: 0.45,
+                                    showLabels: false,
+                                    sliderValues: {for (final s in sim.sliders) s.key: s.initial},
+                                    toggleValues: {for (final t in sim.toggles) t.key: t.initial},
+                                    mode: sim.modeChoices.isNotEmpty ? sim.modeChoices.first : '',
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(11, 8, 11, 10),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                            decoration: BoxDecoration(
+                                              color: accent.withValues(alpha: 0.16),
+                                              borderRadius: BorderRadius.circular(6),
+                                            ),
+                                            child: Text(
+                                              'CH ${sim.ncertChapter.toString().padLeft(2, '0')}',
+                                              style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: accent),
+                                            ),
+                                          ),
+                                          const Spacer(),
+                                          Icon(
+                                            sim.hasAnimation ? Icons.play_arrow_rounded : Icons.touch_app_rounded,
+                                            size: 16,
+                                            color: accent,
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 5),
+                                      Expanded(
+                                        child: Text(
+                                          sim.title,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(fontSize: 12.6, fontWeight: FontWeight.w800, height: 1.22),
+                                        ),
+                                      ),
+                                      Text(
+                                        sim.category,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(fontSize: 10, color: BioColors.textSecondaryDark, fontWeight: FontWeight.w600),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
