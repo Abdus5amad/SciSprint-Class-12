@@ -62,6 +62,8 @@ class PyqBoardRepository {
   static final PyqBoardRepository instance = PyqBoardRepository._();
 
   final Map<BioSubject, List<PyqBoardItem>> _cache = {};
+  final Map<BioSubject, Map<String, List<PyqBoardItem>>> _byChapter = {};
+  final Map<BioSubject, Map<String, List<String>>> _topicsByChapter = {};
 
   static const int questionsPerSubject = 500;
 
@@ -104,6 +106,8 @@ class PyqBoardRepository {
 
     final seen = <String>{};
     final items = <PyqBoardItem>[];
+    final chapMap = <String, List<PyqBoardItem>>{};
+    final topicSetMap = <String, Set<String>>{};
 
     for (final m in list) {
       if (items.length >= questionsPerSubject) break;
@@ -126,7 +130,7 @@ class PyqBoardRepository {
       final questionType = (m['type'] as String? ?? 'MCQ').trim();
       final ncertRef = (m['ncertRef'] as String? ?? chapLabel).trim();
 
-      items.add(PyqBoardItem(
+      final item = PyqBoardItem(
         id: id,
         subject: subject,
         chapterId: chapId,
@@ -145,11 +149,33 @@ class PyqBoardRepository {
         ncertRef: ncertRef,
         sourceLabel: _sourceLabelFor(sourceType, boardYear),
         boardTip: _boardTipFor(subject, diffCode),
-      ));
+      );
+      items.add(item);
+      (chapMap[chapId] ??= []).add(item);
+      if (topic.isNotEmpty) {
+        (topicSetMap[chapId] ??= <String>{}).add(topic);
+      }
     }
 
     _cache[subject] = List.unmodifiable(items);
+    _byChapter[subject] = Map.unmodifiable({
+      for (final e in chapMap.entries) e.key: List.unmodifiable(e.value),
+    });
+    _topicsByChapter[subject] = Map.unmodifiable({
+      for (final e in topicSetMap.entries)
+        e.key: List.unmodifiable(e.value.toList()..sort()),
+    });
     return _cache[subject]!;
+  }
+
+  /// O(1) lookup for questions belonging to [chapterId] once [subject] is loaded.
+  List<PyqBoardItem> getChapterItems(BioSubject subject, String chapterId) {
+    return _byChapter[subject]?[chapterId] ?? const <PyqBoardItem>[];
+  }
+
+  /// O(1) lookup for distinct verified topics inside [chapterId].
+  List<String> getTopicsForChapter(BioSubject subject, String chapterId) {
+    return _topicsByChapter[subject]?[chapterId] ?? const <String>[];
   }
 
   /// Returns only questions belonging to [chapterId] for [subject].
@@ -157,7 +183,7 @@ class PyqBoardRepository {
     BioSubject subject,
     String chapterId,
   ) async {
-    final all = await loadForSubject(subject);
-    return all.where((it) => it.chapterId == chapterId).toList(growable: false);
+    await loadForSubject(subject);
+    return getChapterItems(subject, chapterId);
   }
 }

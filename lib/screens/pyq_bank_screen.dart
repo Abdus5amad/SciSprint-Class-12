@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import '../data/biology_chapters.dart';
 import '../data/pyq_board_repository.dart';
@@ -10,17 +11,21 @@ import '../widgets/tactile_components.dart';
 import 'omr_exam_screen.dart';
 import 'pyq_exam_screen.dart';
 
-/// Phase 2 **PYQ & Board Practice** screen (600 unique offline Class 12 PCB
-/// questions: 200 Biology + 200 Chemistry + 200 Physics).
+/// Phase 2 **PYQ & Board Practice** screen (1,500 unique offline Class 12 PCB
+/// questions: 500 Biology + 500 Chemistry + 500 Physics).
 ///
 /// Features:
 /// - Unified `Biology | Chemistry | Physics` selector (green / cyan / purple)
-/// - Live persisted subject dashboard (`BANK | TRIED | CORRECT | ACCURACY`)
-/// - Chapter-wise navigation across all 37 applicable NCERT Class 12 chapters
-/// - Single search bar & single filter strip (`All / Easy / Medium / Hard / Saved`)
-/// - Paginated `ListView.builder` (25 cards per page) for smooth 60/120Hz scrolling
-/// - Practice Mode (instant feedback + explanations) & timed Board Exam Mode
-/// - Direct shortcut to `OmrHubScreen`
+/// - Live persisted subject dashboard (`500 BANK | TRIED | CORRECT | ACCURACY`)
+/// - Chapter-wise hub across all 37 applicable NCERT Class 12 chapters with
+///   live attempted, correct, accuracy %, and progress bar
+/// - Topic-wise filtering inside every chapter using verified Phase 1 topics
+/// - Single debounced search bar (questions, topics, chapters), difficulty
+///   filter (`All / Easy / Medium / Hard / Saved`), and source filter
+///   (`All Sources / Verified PYQ / NCERT Practice / Board Practice`)
+/// - O(1) chapter indexing + memoized filter cache + 25-item pagination for
+///   smooth 60/120Hz scrolling
+/// - Practice Mode, timed Board Exam Mode, and direct `OmrHubScreen` access
 class PyqBankScreen extends StatefulWidget {
   final BioSubject initialSubject;
   final AppState? appState;
@@ -40,20 +45,29 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
 
   final TextEditingController _searchCtrl = TextEditingController();
   final ScrollController _scrollCtrl = ScrollController();
+  Timer? _searchDebounce;
 
   late BioSubject _subject;
   List<PyqBoardItem> _items = const [];
   bool _loading = true;
   String? _loadError;
 
-  // Navigation: null = chapter hub, '__all__' = all 200 Qs, else chapterId
+  // Navigation: null = chapter hub, '__all__' = all 500 Qs, else chapterId
   String? _selectedChapterId;
 
   // Single filter state
   String _query = '';
   String _difficulty = 'All';
+  String _sourceFilter = 'All'; // All | EXACT_PYQ | NCERT_PRACTICE | BOARD_PRACTICE
+  String _topicFilter = 'All'; // All | specific topic name
   bool _savedOnly = false;
   int _visibleLimit = _pageSize;
+
+  // Memoized filter results to avoid re-scanning 500 items on unrelated rebuilds
+  List<PyqBoardItem> _cachedFiltered = const [];
+  List<String> _cachedTopics = const [];
+  Map<String, int> _cachedTopicCounts = const {};
+  bool _filterDirty = true;
 
   // Explanation toggle state (session UI) & fallback local state if appState==null
   final Set<String> _revealed = {};
@@ -71,6 +85,7 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     widget.appState?.removeListener(_onStateChanged);
     _scrollCtrl.removeListener(_onScroll);
     _searchCtrl.dispose();
@@ -79,20 +94,34 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
   }
 
   void _onStateChanged() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    if (_savedOnly) _filterDirty = true;
+    setState(() {});
   }
 
   void _onScroll() {
     if (_selectedChapterId == null || !_scrollCtrl.hasClients) return;
     final pos = _scrollCtrl.position;
     if (pos.pixels >= pos.maxScrollExtent - 380) {
-      final total = _filteredItems().length;
+      final total = _cachedFiltered.length;
       if (_visibleLimit < total) {
         setState(() {
           _visibleLimit = (_visibleLimit + _pageSize).clamp(0, total);
         });
       }
     }
+  }
+
+  void _onSearchChanged(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 160), () {
+      if (!mounted) return;
+      setState(() {
+        _query = value;
+        _visibleLimit = _pageSize;
+        _filterDirty = true;
+      });
+    });
   }
 
   Future<void> _load(BioSubject subject) async {
@@ -106,9 +135,10 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
       setState(() {
         _items = loaded;
         _loading = false;
+        _filterDirty = true;
       });
       if (_scrollCtrl.hasClients) _scrollCtrl.jumpTo(0);
-    } catch (e) {
+    } catch (_) {
       if (!mounted || subject != _subject) return;
       setState(() {
         _loading = false;
@@ -117,39 +147,38 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
     }
   }
 
+  void _resetFilters({String? nextChapter}) {
+    _searchDebounce?.cancel();
+    _selectedChapterId = nextChapter;
+    _query = '';
+    _difficulty = 'All';
+    _sourceFilter = 'All';
+    _topicFilter = 'All';
+    _savedOnly = false;
+    _visibleLimit = _pageSize;
+    _filterDirty = true;
+    _searchCtrl.clear();
+  }
+
   void _onSubjectChanged(BioSubject next) {
     if (next == _subject) return;
     setState(() {
       _subject = next;
-      _selectedChapterId = null;
-      _query = '';
-      _difficulty = 'All';
-      _savedOnly = false;
-      _visibleLimit = _pageSize;
-      _searchCtrl.clear();
+      _resetFilters(nextChapter: null);
     });
     _load(next);
   }
 
   void _openChapter(String chapterKey) {
     setState(() {
-      _selectedChapterId = chapterKey;
-      _query = '';
-      _difficulty = 'All';
-      _savedOnly = false;
-      _visibleLimit = _pageSize;
-      _searchCtrl.clear();
+      _resetFilters(nextChapter: chapterKey);
     });
     if (_scrollCtrl.hasClients) _scrollCtrl.jumpTo(0);
   }
 
   void _backToChapters() {
     setState(() {
-      _selectedChapterId = null;
-      _query = '';
-      _difficulty = 'All';
-      _savedOnly = false;
-      _searchCtrl.clear();
+      _resetFilters(nextChapter: null);
     });
     if (_scrollCtrl.hasClients) _scrollCtrl.jumpTo(0);
   }
@@ -170,9 +199,11 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
     final s = widget.appState;
     if (s != null) {
       s.toggleQuestionBookmark(qid);
+      if (_savedOnly) _filterDirty = true;
     } else {
       setState(() {
         if (!_localBookmarks.add(qid)) _localBookmarks.remove(qid);
+        if (_savedOnly) _filterDirty = true;
       });
     }
   }
@@ -196,12 +227,11 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
   }
 
   void _resetCurrentScope() {
-    final targetIds = _selectedChapterId == null || _selectedChapterId == '__all__'
-        ? _items.map((e) => e.id).toList()
-        : _items
-            .where((e) => e.chapterId == _selectedChapterId)
-            .map((e) => e.id)
-            .toList();
+    final targetItems = _selectedChapterId == null || _selectedChapterId == '__all__'
+        ? _items
+        : PyqBoardRepository.instance
+            .getChapterItems(_subject, _selectedChapterId!);
+    final targetIds = targetItems.map((e) => e.id).toList(growable: false);
     final s = widget.appState;
     if (s != null) {
       s.resetPyqForIds(targetIds);
@@ -217,17 +247,41 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
     });
   }
 
-  List<PyqBoardItem> _scopeItems() {
-    final chap = _selectedChapterId;
-    if (chap == null || chap == '__all__') return _items;
-    return _items.where((it) => it.chapterId == chap).toList(growable: false);
-  }
+  void _recomputeCacheIfNeeded() {
+    if (!_filterDirty) return;
+    _filterDirty = false;
 
-  List<PyqBoardItem> _filteredItems() {
-    final scope = _scopeItems();
+    final chap = _selectedChapterId;
+    if (chap == null) {
+      _cachedFiltered = const [];
+      _cachedTopics = const [];
+      _cachedTopicCounts = const {};
+      return;
+    }
+
+    final scope = chap == '__all__'
+        ? _items
+        : PyqBoardRepository.instance.getChapterItems(_subject, chap);
+
+    if (chap != '__all__') {
+      final counts = <String, int>{};
+      for (final it in scope) {
+        if (it.topic.isNotEmpty) {
+          counts[it.topic] = (counts[it.topic] ?? 0) + 1;
+        }
+      }
+      _cachedTopics = PyqBoardRepository.instance.getTopicsForChapter(_subject, chap);
+      _cachedTopicCounts = counts;
+    } else {
+      _cachedTopics = const [];
+      _cachedTopicCounts = const {};
+    }
+
     final q = _query.trim().toLowerCase();
-    return scope.where((it) {
+    _cachedFiltered = scope.where((it) {
+      if (_topicFilter != 'All' && it.topic != _topicFilter) return false;
       if (_difficulty != 'All' && it.difficulty != _difficulty) return false;
+      if (_sourceFilter != 'All' && it.sourceType != _sourceFilter) return false;
       if (_savedOnly && !_isBookmarked(it.id)) return false;
       if (q.isNotEmpty) {
         return it.question.toLowerCase().contains(q) ||
@@ -240,7 +294,9 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
 
   void _launchBoardExam({required List<PyqBoardItem> pool, required String title}) {
     if (pool.isEmpty) return;
-    final examQs = pool.length > 25 ? pool.take(25).toList() : List<PyqBoardItem>.from(pool);
+    final examQs = pool.length > 25
+        ? pool.take(25).toList(growable: false)
+        : List<PyqBoardItem>.from(pool);
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => PyqExamScreen(
@@ -258,18 +314,19 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final accent = _subject.color;
 
+    _recomputeCacheIfNeeded();
+
     // Live subject-wide stats from persisted state
     final subjAttempted =
         _items.where((it) => _pickedFor(it.id) != null).length;
-    final subjCorrect = _items
-        .where((it) => _pickedFor(it.id) == it.correctIndex)
-        .length;
+    final subjCorrect =
+        _items.where((it) => _pickedFor(it.id) == it.correctIndex).length;
     final accPct =
         subjAttempted == 0 ? 0 : ((subjCorrect / subjAttempted) * 100).round();
     final savedCount = _items.where((it) => _isBookmarked(it.id)).length;
 
     final inChapterHub = _selectedChapterId == null;
-    final filtered = inChapterHub ? const <PyqBoardItem>[] : _filteredItems();
+    final filtered = _cachedFiltered;
     final shownCount =
         filtered.length < _visibleLimit ? filtered.length : _visibleLimit;
 
@@ -411,7 +468,7 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Quick Action Row: Board Exam + All 200 + OMR
+              // Quick Action Row: Board Exam + All 500 Qs
               Row(
                 children: [
                   Expanded(
@@ -579,15 +636,23 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
         }
 
         final ch = chapters[idx - 1];
-        final chItems = _items
-            .where((it) => it.chapterId == ch.id)
-            .toList(growable: false);
+        // O(1) chapter index lookup
+        final chItems =
+            PyqBoardRepository.instance.getChapterItems(_subject, ch.id);
+        final topicCount =
+            PyqBoardRepository.instance.getTopicsForChapter(_subject, ch.id).length;
         final total = chItems.length;
-        final attempted =
-            chItems.where((it) => _pickedFor(it.id) != null).length;
-        final correct =
-            chItems.where((it) => _pickedFor(it.id) == it.correctIndex).length;
-        final pct = total == 0 ? 0 : ((attempted / total) * 100).round();
+        int attempted = 0;
+        int correct = 0;
+        for (final it in chItems) {
+          final pick = _pickedFor(it.id);
+          if (pick != null) {
+            attempted++;
+            if (pick == it.correctIndex) correct++;
+          }
+        }
+        final accPct =
+            attempted == 0 ? 0 : ((correct / attempted) * 100).round();
 
         return RepaintBoundary(
           child: Padding(
@@ -651,21 +716,27 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        Text(
-                          '$total Qs  ·  $attempted Tried  ·  $correct Correct',
-                          style: const TextStyle(
-                            fontSize: 11.2,
-                            fontWeight: FontWeight.w600,
-                            color: BioColors.textSecondaryDark,
+                        Expanded(
+                          child: Text(
+                            '$total Qs · $topicCount Topics · $attempted Tried · $correct Correct',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 10.8,
+                              fontWeight: FontWeight.w600,
+                              color: BioColors.textSecondaryDark,
+                            ),
                           ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         Text(
-                          '$pct%',
+                          '$accPct% acc',
                           style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 11.2,
                             fontWeight: FontWeight.w900,
-                            color: accent,
+                            color: attempted > 0
+                                ? accent
+                                : BioColors.textSecondaryDark,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
                         ),
@@ -708,6 +779,13 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
         ? 'Ch ${chap.ncertNumber.toString().padLeft(2, '0')} · ${chap.title}'
         : 'All ${_subject.label} Questions';
 
+    final sourceOptions = const <(String, String)>[
+      ('All', 'All Sources'),
+      ('EXACT_PYQ', 'Verified PYQ'),
+      ('NCERT_PRACTICE', 'NCERT Practice'),
+      ('BOARD_PRACTICE', 'Board Practice'),
+    ];
+
     return Column(
       children: [
         Padding(
@@ -719,7 +797,8 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                 children: [
                   ActionChip(
                     avatar: const Icon(Icons.apps_rounded, size: 15),
-                    label: const Text('Chapters', style: TextStyle(fontSize: 11)),
+                    label:
+                        const Text('Chapters', style: TextStyle(fontSize: 11)),
                     visualDensity: VisualDensity.compact,
                     onPressed: _backToChapters,
                   ),
@@ -750,32 +829,31 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                     icon: const Icon(Icons.timer_outlined, size: 16),
                     label: const Text(
                       'Exam',
-                      style:
-                          TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
+                      style: TextStyle(
+                          fontSize: 11.5, fontWeight: FontWeight.w800),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
-              // SINGLE search bar
+              // SINGLE debounced search bar
               TextField(
                 controller: _searchCtrl,
-                onChanged: (v) => setState(() {
-                  _query = v;
-                  _visibleLimit = _pageSize;
-                }),
+                onChanged: _onSearchChanged,
                 decoration: InputDecoration(
                   hintText:
                       'Search ${_subject.label} questions, topics, chapters...',
                   prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                  suffixIcon: _query.isNotEmpty
+                  suffixIcon: _searchCtrl.text.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear_rounded, size: 18),
                           onPressed: () {
+                            _searchDebounce?.cancel();
                             _searchCtrl.clear();
                             setState(() {
                               _query = '';
                               _visibleLimit = _pageSize;
+                              _filterDirty = true;
                             });
                           },
                         )
@@ -785,10 +863,57 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 ),
               ),
-              const SizedBox(height: 8),
-              // SINGLE filter strip
+              // TOPIC-WISE FILTER CHIPS (shown when inside a chapter)
+              if (_cachedTopics.length > 1) ...[
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 34,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: const Text(
+                            'All Topics',
+                            style: TextStyle(fontSize: 11),
+                          ),
+                          selected: _topicFilter == 'All',
+                          showCheckmark: false,
+                          visualDensity: VisualDensity.compact,
+                          onSelected: (_) => setState(() {
+                            _topicFilter = 'All';
+                            _visibleLimit = _pageSize;
+                            _filterDirty = true;
+                          }),
+                        ),
+                      ),
+                      for (final t in _cachedTopics)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: ChoiceChip(
+                            label: Text(
+                              '$t (${_cachedTopicCounts[t] ?? 0})',
+                              style: const TextStyle(fontSize: 11),
+                            ),
+                            selected: _topicFilter == t,
+                            showCheckmark: false,
+                            visualDensity: VisualDensity.compact,
+                            onSelected: (_) => setState(() {
+                              _topicFilter = t;
+                              _visibleLimit = _pageSize;
+                              _filterDirty = true;
+                            }),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 6),
+              // SINGLE difficulty + saved filter strip
               SizedBox(
-                height: 36,
+                height: 34,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
@@ -796,13 +921,14 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                       Padding(
                         padding: const EdgeInsets.only(right: 6),
                         child: ChoiceChip(
-                          label: Text(d, style: const TextStyle(fontSize: 11.5)),
+                          label: Text(d, style: const TextStyle(fontSize: 11)),
                           selected: _difficulty == d,
                           showCheckmark: false,
                           visualDensity: VisualDensity.compact,
                           onSelected: (_) => setState(() {
                             _difficulty = d;
                             _visibleLimit = _pageSize;
+                            _filterDirty = true;
                           }),
                         ),
                       ),
@@ -811,12 +937,12 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                         _savedOnly
                             ? Icons.bookmark_rounded
                             : Icons.bookmark_border_rounded,
-                        size: 15,
+                        size: 14,
                         color: _savedOnly ? accent : null,
                       ),
                       label: Text(
                         'Saved ($savedCount)',
-                        style: const TextStyle(fontSize: 11.5),
+                        style: const TextStyle(fontSize: 11),
                       ),
                       selected: _savedOnly,
                       showCheckmark: false,
@@ -824,8 +950,37 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                       onSelected: (v) => setState(() {
                         _savedOnly = v;
                         _visibleLimit = _pageSize;
+                        _filterDirty = true;
                       }),
                     ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
+              // SINGLE source category filter strip
+              SizedBox(
+                height: 32,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (final entry in sourceOptions)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: Text(
+                            entry.$2,
+                            style: const TextStyle(fontSize: 10.5),
+                          ),
+                          selected: _sourceFilter == entry.$1,
+                          showCheckmark: false,
+                          visualDensity: VisualDensity.compact,
+                          onSelected: (_) => setState(() {
+                            _sourceFilter = entry.$1;
+                            _visibleLimit = _pageSize;
+                            _filterDirty = true;
+                          }),
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -835,7 +990,7 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                   Text(
                     'Showing $shownCount of ${filtered.length} questions',
                     style: TextStyle(
-                      fontSize: 11.2,
+                      fontSize: 11,
                       fontWeight: FontWeight.w700,
                       color: isDark
                           ? BioColors.textSecondaryDark
@@ -861,11 +1016,14 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
           child: filtered.isEmpty
               ? Center(
                   child: Text(
-                    _savedOnly
-                        ? 'No bookmarked questions in this view.'
-                        : 'No matching questions found.',
+                    _sourceFilter == 'EXACT_PYQ'
+                        ? 'No verified CBSE PDF papers imported yet.\nSwitch to NCERT Practice or Board Practice.'
+                        : (_savedOnly
+                            ? 'No bookmarked questions in this view.'
+                            : 'No matching questions found.'),
+                    textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 13.5,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -918,12 +1076,13 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
                       onNextQuestion: idx < shownCount - 1
                           ? () {
                               if (_scrollCtrl.hasClients) {
-                                final target = (_scrollCtrl.offset + 340)
-                                    .clamp(0.0,
-                                        _scrollCtrl.position.maxScrollExtent);
+                                final target = (_scrollCtrl.offset + 340).clamp(
+                                  0.0,
+                                  _scrollCtrl.position.maxScrollExtent,
+                                );
                                 _scrollCtrl.animateTo(
                                   target,
-                                  duration: const Duration(milliseconds: 240),
+                                  duration: const Duration(milliseconds: 220),
                                   curve: Curves.easeOutCubic,
                                 );
                               }
