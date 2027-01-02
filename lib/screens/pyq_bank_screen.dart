@@ -451,6 +451,54 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
     );
   }
 
+  IconData _chapterIconFor(BioSubject s, int ncertNum) {
+    return switch (s) {
+      BioSubject.biology => switch (ncertNum) {
+          1 => Icons.local_florist_rounded,
+          2 => Icons.favorite_outline_rounded,
+          3 => Icons.health_and_safety_outlined,
+          4 => Icons.account_tree_outlined,
+          5 => Icons.biotech_rounded,
+          6 => Icons.timeline_rounded,
+          7 => Icons.shield_outlined,
+          8 => Icons.bubble_chart_outlined,
+          9 => Icons.science_outlined,
+          10 => Icons.vaccines_outlined,
+          11 => Icons.groups_outlined,
+          12 => Icons.eco_outlined,
+          _ => Icons.public_rounded,
+        },
+      BioSubject.chemistry => switch (ncertNum) {
+          1 => Icons.water_drop_outlined,
+          2 => Icons.battery_charging_full_rounded,
+          3 => Icons.speed_rounded,
+          4 => Icons.hexagon_outlined,
+          5 => Icons.hub_outlined,
+          6 => Icons.blur_circular_rounded,
+          7 => Icons.local_bar_outlined,
+          8 => Icons.science_rounded,
+          9 => Icons.grain_rounded,
+          _ => Icons.medication_outlined,
+        },
+      BioSubject.physics => switch (ncertNum) {
+          1 => Icons.electric_bolt_rounded,
+          2 => Icons.bolt_outlined,
+          3 => Icons.power_outlined,
+          4 => Icons.compass_calibration_outlined,
+          5 => Icons.explore_outlined,
+          6 => Icons.loop_rounded,
+          7 => Icons.graphic_eq_rounded,
+          8 => Icons.wifi_tethering_rounded,
+          9 => Icons.visibility_outlined,
+          10 => Icons.waves_rounded,
+          11 => Icons.wb_sunny_outlined,
+          12 => Icons.scatter_plot_outlined,
+          13 => Icons.radio_button_checked_rounded,
+          _ => Icons.memory_rounded,
+        },
+    };
+  }
+
   Widget _buildChapterHub(
     BuildContext context,
     Color accent,
@@ -459,306 +507,403 @@ class _PyqBankScreenState extends State<PyqBankScreen> {
   ) {
     final chapters = chaptersForSubject(_subject);
 
-    return ListView.builder(
-      controller: _scrollCtrl,
-      padding: const EdgeInsets.fromLTRB(14, 0, 14, 28),
-      itemCount: chapters.length + 1,
-      itemBuilder: (ctx, idx) {
-        if (idx == 0) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Quick Action Row: Board Exam + All 500 Qs
-              Row(
-                children: [
-                  Expanded(
-                    child: TactileScale(
-                      onTap: () => _launchBoardExam(
-                        pool: _items,
-                        title: '${_subject.label} Board Exam',
-                      ),
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: accent.withValues(alpha: 0.45),
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.timer_outlined, color: accent, size: 20),
-                            const SizedBox(width: 8),
-                            const Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Board Exam',
-                                    style: TextStyle(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Timed · No reveal',
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      color: BioColors.textSecondaryDark,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TactileScale(
-                      onTap: () => _openChapter('__all__'),
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? BioColors.surfaceDark
-                              : BioColors.surfaceLight,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: isDark
-                                ? BioColors.borderDark
-                                : BioColors.borderLight,
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.list_alt_rounded,
-                                color: accent, size: 20),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'All ${_items.length} Qs',
-                                    style: const TextStyle(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  Text(
-                                    '$savedCount bookmarked',
-                                    style: const TextStyle(
-                                      fontSize: 10,
-                                      color: BioColors.textSecondaryDark,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              if (widget.appState != null) ...[
-                const SizedBox(height: 8),
-                TactileScale(
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => OmrHubScreen(appState: widget.appState!),
-                    ),
-                  ),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 13, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? BioColors.surfaceDark
-                          : BioColors.surfaceLight,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: isDark
-                            ? BioColors.borderDark
-                            : BioColors.borderLight,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.grid_on_rounded, color: accent, size: 18),
-                        const SizedBox(width: 10),
-                        const Expanded(
-                          child: Text(
-                            'OMR Bubble Sheet Practice',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        const Icon(Icons.chevron_right_rounded, size: 18),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-              const SizedBox(height: 14),
-              Row(
-                children: [
-                  Text(
-                    'CHAPTERS (${chapters.length})',
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.7,
-                      color: BioColors.textSecondaryDark,
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    'NCERT Class 12 · Offline',
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w700,
-                      color: accent,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-            ],
-          );
-        }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final crossAxisCount = constraints.maxWidth >= 330 ? 2 : 1;
+        final cardExtent = crossAxisCount == 2 ? 166.0 : 138.0;
 
-        final ch = chapters[idx - 1];
-        // O(1) chapter index lookup
-        final chItems =
-            PyqBoardRepository.instance.getChapterItems(_subject, ch.id);
-        final topicCount =
-            PyqBoardRepository.instance.getTopicsForChapter(_subject, ch.id).length;
-        final total = chItems.length;
-        int attempted = 0;
-        int correct = 0;
-        for (final it in chItems) {
-          final pick = _pickedFor(it.id);
-          if (pick != null) {
-            attempted++;
-            if (pick == it.correctIndex) correct++;
-          }
-        }
-        final accPct =
-            attempted == 0 ? 0 : ((correct / attempted) * 100).round();
-
-        return RepaintBoundary(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: TactileScale(
-              onTap: () => _openChapter(ch.id),
-              child: Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color:
-                      isDark ? BioColors.surfaceDark : BioColors.surfaceLight,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: attempted > 0
-                        ? accent.withValues(alpha: 0.45)
-                        : (isDark
-                            ? BioColors.borderDark
-                            : BioColors.borderLight),
-                  ),
-                ),
+        return CustomScrollView(
+          controller: _scrollCtrl,
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+              sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Compact Quick Action Row: Board Exam + All 500 Qs
                     Row(
                       children: [
-                        Container(
+                        Expanded(
+                          child: TactileScale(
+                            onTap: () => _launchBoardExam(
+                              pool: _items,
+                              title: '${_subject.label} Board Exam',
+                            ),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 11),
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    accent.withValues(alpha: isDark ? 0.22 : 0.14),
+                                    accent.withValues(alpha: isDark ? 0.08 : 0.05),
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: accent.withValues(alpha: 0.35),
+                                  width: 0.9,
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(6),
+                                    decoration: BoxDecoration(
+                                      color: accent.withValues(alpha: 0.18),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Icon(Icons.timer_outlined,
+                                        color: accent, size: 17),
+                                  ),
+                                  const SizedBox(width: 9),
+                                  const Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Board Exam',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 12.2,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        Text(
+                                          'Timed · No reveal',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 9.8,
+                                            color: BioColors.textSecondaryDark,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: TactileScale(
+                            onTap: () => _openChapter('__all__'),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 11),
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? BioColors.surfaceDark
+                                    : BioColors.surfaceLight,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: isDark
+                                      ? BioColors.borderDark
+                                      : BioColors.borderLight,
+                                  width: 0.9,
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(6),
+                                    decoration: BoxDecoration(
+                                      color: accent.withValues(alpha: 0.14),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Icon(Icons.list_alt_rounded,
+                                        color: accent, size: 17),
+                                  ),
+                                  const SizedBox(width: 9),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'All ${_items.length} Qs',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 12.2,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        Text(
+                                          '$savedCount bookmarked',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 9.8,
+                                            color: BioColors.textSecondaryDark,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (widget.appState != null) ...[
+                      const SizedBox(height: 8),
+                      TactileScale(
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                OmrHubScreen(appState: widget.appState!),
+                          ),
+                        ),
+                        child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 3),
+                              horizontal: 13, vertical: 10),
                           decoration: BoxDecoration(
-                            color: accent.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(7),
-                          ),
-                          child: Text(
-                            'CH ${ch.ncertNumber.toString().padLeft(2, '0')}',
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w900,
-                              color: accent,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures()
-                              ],
+                            color: isDark
+                                ? BioColors.surfaceDark
+                                : BioColors.surfaceLight,
+                            borderRadius: BorderRadius.circular(15),
+                            border: Border.all(
+                              color: isDark
+                                  ? BioColors.borderDark
+                                  : BioColors.borderLight,
+                              width: 0.9,
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            ch.title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 13.8,
-                              fontWeight: FontWeight.w800,
-                            ),
+                          child: Row(
+                            children: [
+                              Icon(Icons.grid_on_rounded,
+                                  color: accent, size: 18),
+                              const SizedBox(width: 10),
+                              const Expanded(
+                                child: Text(
+                                  'OMR Bubble Sheet Practice',
+                                  style: TextStyle(
+                                    fontSize: 12.4,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              const Icon(Icons.chevron_right_rounded, size: 18),
+                            ],
                           ),
                         ),
-                        const SizedBox(width: 6),
-                        const Icon(Icons.chevron_right_rounded, size: 19),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
+                      ),
+                    ],
+                    const SizedBox(height: 14),
                     Row(
                       children: [
-                        Expanded(
-                          child: Text(
-                            '$total Qs · $topicCount Topics · $attempted Tried · $correct Correct',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 10.8,
-                              fontWeight: FontWeight.w600,
-                              color: BioColors.textSecondaryDark,
-                            ),
+                        Text(
+                          '${_subject.label.toUpperCase()} CHAPTERS (${chapters.length})',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.7,
+                            color: BioColors.textSecondaryDark,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const Spacer(),
                         Text(
-                          '$accPct% acc',
+                          'NCERT Class 12 · Offline',
                           style: TextStyle(
-                            fontSize: 11.2,
-                            fontWeight: FontWeight.w900,
-                            color: attempted > 0
-                                ? accent
-                                : BioColors.textSecondaryDark,
-                            fontFeatures: const [FontFeature.tabularFigures()],
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            color: accent,
                           ),
                         ),
                       ],
-                    ),
-                    const SizedBox(height: 6),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(99),
-                      child: LinearProgressIndicator(
-                        value: total == 0 ? 0 : attempted / total,
-                        minHeight: 5,
-                        backgroundColor: isDark
-                            ? BioColors.surfaceElevatedDark
-                            : const Color(0xFFE5E7EB),
-                        color: accent,
-                      ),
                     ),
                   ],
                 ),
               ),
             ),
-          ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 28),
+              sliver: SliverGrid.builder(
+                itemCount: chapters.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                  mainAxisExtent: cardExtent,
+                ),
+                itemBuilder: (ctx, idx) {
+                  final ch = chapters[idx];
+                  // O(1) chapter index lookup
+                  final chItems = PyqBoardRepository.instance
+                      .getChapterItems(_subject, ch.id);
+                  final total = chItems.length;
+                  int attempted = 0;
+                  int correct = 0;
+                  for (final it in chItems) {
+                    final pick = _pickedFor(it.id);
+                    if (pick != null) {
+                      attempted++;
+                      if (pick == it.correctIndex) correct++;
+                    }
+                  }
+                  final completionPct =
+                      total == 0 ? 0 : ((attempted / total) * 100).round();
+
+                  return RepaintBoundary(
+                    child: TactileScale(
+                      onTap: () => _openChapter(ch.id),
+                      child: Container(
+                        padding: const EdgeInsets.all(13),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              accent.withValues(
+                                alpha: isDark
+                                    ? (attempted > 0 ? 0.14 : 0.06)
+                                    : (attempted > 0 ? 0.10 : 0.04),
+                              ),
+                              isDark
+                                  ? BioColors.surfaceDark
+                                  : BioColors.surfaceLight,
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: attempted > 0
+                                ? accent.withValues(alpha: 0.45)
+                                : (isDark
+                                    ? BioColors.borderDark
+                                        .withValues(alpha: 0.7)
+                                    : BioColors.borderLight),
+                            width: attempted > 0 ? 1.1 : 0.8,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black
+                                  .withValues(alpha: isDark ? 0.28 : 0.06),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Top row: CH badge + subject-specific icon
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 7, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: accent.withValues(alpha: 0.16),
+                                    borderRadius: BorderRadius.circular(7),
+                                  ),
+                                  child: Text(
+                                    'CH ${ch.ncertNumber.toString().padLeft(2, '0')}',
+                                    style: TextStyle(
+                                      fontSize: 9.8,
+                                      fontWeight: FontWeight.w900,
+                                      color: accent,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                const Spacer(),
+                                Container(
+                                  width: 28,
+                                  height: 28,
+                                  decoration: BoxDecoration(
+                                    color: accent.withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(9),
+                                  ),
+                                  child: Icon(
+                                    _chapterIconFor(_subject, ch.ncertNumber),
+                                    size: 16,
+                                    color: accent,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 9),
+                            // Full readable chapter title
+                            Expanded(
+                              child: Text(
+                                ch.title,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12.6,
+                                  height: 1.24,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            // Question count + tried / correct
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    '$total Qs · $attempted/$total · ✓$correct',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w600,
+                                      color: BioColors.textSecondaryDark,
+                                      fontFeatures: [
+                                        FontFeature.tabularFigures(),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '$completionPct%',
+                                  style: TextStyle(
+                                    fontSize: 10.6,
+                                    fontWeight: FontWeight.w900,
+                                    color: attempted > 0
+                                        ? accent
+                                        : BioColors.textSecondaryDark,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 5),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(99),
+                              child: LinearProgressIndicator(
+                                value: total == 0 ? 0 : attempted / total,
+                                minHeight: 4.5,
+                                backgroundColor: isDark
+                                    ? BioColors.surfaceElevatedDark
+                                    : const Color(0xFFE5E7EB),
+                                color: accent,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
         );
       },
     );
