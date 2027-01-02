@@ -3998,5 +3998,6005 @@
     "sourceType": "BOARD_PRACTICE",
     "boardYear": null,
     "ncertRef": "Class 12 Chem Ch 10"
+  },
+  {
+    "id": "pyq_c_ext_001",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "First-Order Kinetics",
+    "type": "Numerical",
+    "d": "h",
+    "q": "A first-order reaction is 75% complete in 32 minutes. How long does it take for 50% completion?",
+    "o": [
+      "8 minutes",
+      "16 minutes",
+      "24 minutes",
+      "12 minutes"
+    ],
+    "a": 1,
+    "e": "For a first-order reaction, t75% = 2 × t50%. Therefore t50% = 32 / 2 = 16 minutes.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3 · Integrated Rate Equations"
+  },
+  {
+    "id": "pyq_c_ext_002",
+    "s": "chemistry",
+    "c": "chem12_ch03",
+    "topic": "Zero-Order Rate Constant",
+    "type": "MCQ",
+    "d": "e",
+    "q": "The SI unit of the rate constant k for a zero-order reaction is:",
+    "o": [
+      "s⁻¹",
+      "mol L⁻¹ s⁻¹",
+      "L mol⁻¹ s⁻¹",
+      "L² mol⁻² s⁻¹"
+    ],
+    "a": 1,
+    "e": "For zero-order reaction, Rate = k[R]⁰ = k, so k has the same unit as rate: mol L⁻¹ s⁻¹.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 3 · Order of a Reaction"
+  },
+  {
+    "id": "pyq_c_ext_003",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Lanthanoid Contraction",
+    "type": "Assertion-Reason",
+    "d": "h",
+    "q": "Assertion (A): Zr (4d) and Hf (5d) have almost identical atomic radii.\nReason (R): Poor shielding by 4f electrons causes lanthanoid contraction.",
+    "o": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is not the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "a": 0,
+    "e": "Poor shielding of nuclear charge by 4f electrons steadily shrinks radii across lanthanoids, making 4d and 5d pairs like Zr and Hf nearly equal in size.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4 · Lanthanoids"
+  },
+  {
+    "id": "pyq_c_ext_004",
+    "s": "chemistry",
+    "c": "chem12_ch04",
+    "topic": "Magnetic Moment",
+    "type": "Numerical",
+    "d": "m",
+    "q": "What is the spin-only magnetic moment of Fe²⁺ ion (atomic number 26)?",
+    "o": [
+      "3.87 BM",
+      "4.90 BM",
+      "5.92 BM",
+      "2.83 BM"
+    ],
+    "a": 1,
+    "e": "Fe²⁺ has configuration [Ar] 3d⁶ with n = 4 unpaired electrons. μ = √(n(n+2)) = √(4×6) = √24 ≈ 4.90 BM.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 4 · Magnetic Properties"
+  },
+  {
+    "id": "pyq_c_ext_005",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "Crystal Field Theory",
+    "type": "MCQ",
+    "d": "h",
+    "q": "Which of the following octahedral complexes is paramagnetic and high-spin?",
+    "o": [
+      "[Co(CN)₆]³⁻",
+      "[Fe(CN)₆]⁴⁻",
+      "[FeF₆]³⁻",
+      "[Co(NH₃)₆]³⁺"
+    ],
+    "a": 2,
+    "e": "F⁻ is a weak-field ligand (Δo < P), so Fe³⁺ (3d⁵) retains 5 unpaired electrons in [FeF₆]³⁻, making it high-spin and strongly paramagnetic.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 5 · Crystal Field Theory"
+  },
+  {
+    "id": "pyq_c_ext_006",
+    "s": "chemistry",
+    "c": "chem12_ch05",
+    "topic": "IUPAC Naming",
+    "type": "MCQ",
+    "d": "m",
+    "q": "The coordination number and oxidation state of Co in [Co(en)₂Cl₂]⁺ are respectively:",
+    "o": [
+      "4 and +3",
+      "6 and +3",
+      "6 and +2",
+      "4 and +2"
+    ],
+    "a": 1,
+    "e": "Ethylenediamine (en) is bidentate (2×2 = 4) plus two Cl⁻ gives CN = 6. Let oxidation state be x: x + 0 − 2 = +1 ⇒ x = +3.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 5 · Definitions & Nomenclature"
+  },
+  {
+    "id": "pyq_c_ext_007",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "SN1 vs SN2 Reactivity",
+    "type": "MCQ",
+    "d": "m",
+    "q": "Which alkyl halide undergoes SN1 hydrolysis most rapidly in aqueous ethanol?",
+    "o": [
+      "CH₃Cl",
+      "CH₃CH₂Cl",
+      "(CH₃)₂CHCl",
+      "(CH₃)₃CCl"
+    ],
+    "a": 3,
+    "e": "SN1 rate depends on carbocation stability. Tertiary butyl chloride forms the most stable 3° carbocation (CH₃)₃C⁺.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6 · Nucleophilic Substitution"
+  },
+  {
+    "id": "pyq_c_ext_008",
+    "s": "chemistry",
+    "c": "chem12_ch06",
+    "topic": "Named Reactions",
+    "type": "MCQ",
+    "d": "m",
+    "q": "The reaction of an alkyl chloride with NaI in dry acetone to produce an alkyl iodide is known as:",
+    "o": [
+      "Swarts reaction",
+      "Finkelstein reaction",
+      "Wurtz reaction",
+      "Sandmeyer reaction"
+    ],
+    "a": 1,
+    "e": "Finkelstein reaction exchanges Cl/Br with I using NaI in dry acetone; NaCl/NaBr precipitates and drives equilibrium forward.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 6 · Halogen Exchange"
+  },
+  {
+    "id": "pyq_c_ext_009",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Lucas Test",
+    "type": "Application",
+    "d": "m",
+    "q": "Which alcohol produces turbidity immediately at room temperature with Lucas reagent (conc. HCl + anhyd. ZnCl₂)?",
+    "o": [
+      "Propan-1-ol",
+      "Propan-2-ol",
+      "2-Methylpropan-2-ol",
+      "Ethanol"
+    ],
+    "a": 2,
+    "e": "2-Methylpropan-2-ol is a tertiary alcohol; it reacts instantaneously via a stable 3° carbocation to form insoluble alkyl chloride.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7 · Distinction of Alcohols"
+  },
+  {
+    "id": "pyq_c_ext_010",
+    "s": "chemistry",
+    "c": "chem12_ch07",
+    "topic": "Kolbe's Reaction",
+    "type": "MCQ",
+    "d": "m",
+    "q": "Treatment of sodium phenoxide with CO₂ followed by acidification yields predominantly:",
+    "o": [
+      "Salicylaldehyde",
+      "Salicylic acid",
+      "Benzoic acid",
+      "Picric acid"
+    ],
+    "a": 1,
+    "e": "Kolbe's reaction converts sodium phenoxide + CO₂ (then H⁺) into 2-hydroxybenzoic acid (salicylic acid).",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 7 · Reactions of Phenols"
+  },
+  {
+    "id": "pyq_c_ext_011",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Cannizzaro Reaction",
+    "type": "MCQ",
+    "d": "h",
+    "q": "Which of the following aldehydes undergoes Cannizzaro reaction with concentrated NaOH?",
+    "o": [
+      "Ethanal",
+      "Propanal",
+      "Benzaldehyde",
+      "Butanal"
+    ],
+    "a": 2,
+    "e": "Cannizzaro reaction occurs only with aldehydes lacking an α-hydrogen atom, such as HCHO and benzaldehyde (C₆H₅CHO).",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8 · Cannizzaro Reaction"
+  },
+  {
+    "id": "pyq_c_ext_012",
+    "s": "chemistry",
+    "c": "chem12_ch08",
+    "topic": "Aldol & Tollens Test",
+    "type": "Statement",
+    "d": "m",
+    "q": "Which test distinguishes propanal from propanone?",
+    "o": [
+      "Solubility in water",
+      "Tollens' reagent (silver mirror test)",
+      "Reaction with PCl₅",
+      "Reaction with Br₂ in CCl₄"
+    ],
+    "a": 1,
+    "e": "Aldehydes like propanal reduce Tollens' reagent to a silver mirror, whereas ketones like propanone do not respond.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 8 · Oxidation of Aldehydes"
+  },
+  {
+    "id": "pyq_c_ext_013",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Hinsberg Test",
+    "type": "Application",
+    "d": "h",
+    "q": "In Hinsberg's test (benzenesulphonyl chloride), which class of amine gives a sulphonamide insoluble in aqueous KOH?",
+    "o": [
+      "Primary amine (1°)",
+      "Secondary amine (2°)",
+      "Tertiary amine (3°)",
+      "Aniline"
+    ],
+    "a": 1,
+    "e": "Secondary amines form N,N-dialkylbenzenesulphonamide lacking an acidic N–H hydrogen, so it is insoluble in alkali.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9 · Hinsberg Test"
+  },
+  {
+    "id": "pyq_c_ext_014",
+    "s": "chemistry",
+    "c": "chem12_ch09",
+    "topic": "Basicity of Amines",
+    "type": "MCQ",
+    "d": "h",
+    "q": "In aqueous solution, which methyl-substituted amine is the strongest base?",
+    "o": [
+      "NH₃",
+      "CH₃NH₂",
+      "(CH₃)₂NH",
+      "(CH₃)₃N"
+    ],
+    "a": 2,
+    "e": "Combined inductive, solvation, and steric effects make (CH₃)₂NH the strongest base among methylamines in water: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 9 · Basic Character of Amines"
+  },
+  {
+    "id": "pyq_c_ext_015",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Protein Structure",
+    "type": "MCQ",
+    "d": "m",
+    "q": "Which level of protein structure remains intact during thermal denaturation of an enzyme?",
+    "o": [
+      "Primary structure",
+      "Secondary structure",
+      "Tertiary structure",
+      "Quaternary structure"
+    ],
+    "a": 0,
+    "e": "Denaturation disrupts hydrogen bonds and hydrophobic interactions (2°, 3°, 4° structures), while covalent peptide bonds of the primary structure stay intact.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10 · Denaturation of Proteins"
+  },
+  {
+    "id": "pyq_c_ext_016",
+    "s": "chemistry",
+    "c": "chem12_ch10",
+    "topic": "Amino Acids",
+    "type": "MCQ",
+    "d": "m",
+    "q": "In aqueous solution, an α-amino acid exists predominantly as a dipolar ion called a:",
+    "o": [
+      "Carbonium ion",
+      "Zwitterion",
+      "Enolate ion",
+      "Oxonium ion"
+    ],
+    "a": 1,
+    "e": "In water, the carboxyl group loses a proton (–COO⁻) and the amino group accepts it (–NH₃⁺), forming a neutral dipolar zwitterion.",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chem Ch 10 · Amino Acids"
+  },
+  {
+    "id": "pyq_c_m001",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 200 g of solvent.",
+    "o": [
+      "10 m",
+      "21.5 m",
+      "40 m",
+      "20 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 4 / 0.2 = 20 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m002",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 250 g of solvent.",
+    "o": [
+      "32 m",
+      "17.5 m",
+      "16 m",
+      "8 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 4 / 0.25 = 16 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m003",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 400 g of solvent.",
+    "o": [
+      "20 m",
+      "5 m",
+      "11.5 m",
+      "10 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 4 / 0.4 = 10 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m004",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 500 g of solvent.",
+    "o": [
+      "16 m",
+      "4 m",
+      "8 m",
+      "9.5 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 4 / 0.5 = 8 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m005",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 800 g of solvent.",
+    "o": [
+      "6.5 m",
+      "5 m",
+      "10 m",
+      "2.5 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 4 / 0.8 = 5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m006",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 1000 g of solvent.",
+    "o": [
+      "2 m",
+      "8 m",
+      "4 m",
+      "5.5 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 4 / 1 = 4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m007",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 1250 g of solvent.",
+    "o": [
+      "6.4 m",
+      "4.7 m",
+      "3.2 m",
+      "1.6 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 4 / 1.25 = 3.2 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m008",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 2000 g of solvent.",
+    "o": [
+      "4 m",
+      "3.5 m",
+      "1 m",
+      "2 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 4 / 2 = 2 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m009",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 2500 g of solvent.",
+    "o": [
+      "0.8 m",
+      "3.1 m",
+      "3.2 m",
+      "1.6 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 4 / 2.5 = 1.6 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m010",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 4 mol of solute in 4000 g of solvent.",
+    "o": [
+      "2 m",
+      "1 m",
+      "0.5 m",
+      "2.5 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 4 / 4 = 1 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m011",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 200 g of solvent.",
+    "o": [
+      "12.5 m",
+      "26.5 m",
+      "25 m",
+      "50 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 5 / 0.2 = 25 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m012",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 250 g of solvent.",
+    "o": [
+      "20 m",
+      "40 m",
+      "21.5 m",
+      "10 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 5 / 0.25 = 20 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m013",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 400 g of solvent.",
+    "o": [
+      "12.5 m",
+      "14 m",
+      "6.25 m",
+      "25 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 5 / 0.4 = 12.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m014",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 500 g of solvent.",
+    "o": [
+      "20 m",
+      "10 m",
+      "5 m",
+      "11.5 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 5 / 0.5 = 10 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m015",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 800 g of solvent.",
+    "o": [
+      "7.75 m",
+      "12.5 m",
+      "6.25 m",
+      "3.12 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 5 / 0.8 = 6.25 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m016",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 1000 g of solvent.",
+    "o": [
+      "5 m",
+      "2.5 m",
+      "10 m",
+      "6.5 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 5 / 1 = 5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m017",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 1250 g of solvent.",
+    "o": [
+      "4 m",
+      "8 m",
+      "5.5 m",
+      "2 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 5 / 1.25 = 4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m018",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 2000 g of solvent.",
+    "o": [
+      "5 m",
+      "4 m",
+      "2.5 m",
+      "1.25 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 5 / 2 = 2.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m019",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 2500 g of solvent.",
+    "o": [
+      "3.5 m",
+      "1 m",
+      "4 m",
+      "2 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 5 / 2.5 = 2 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m020",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 5 mol of solute in 4000 g of solvent.",
+    "o": [
+      "0.62 m",
+      "1.25 m",
+      "2.5 m",
+      "2.75 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 5 / 4 = 1.25 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m021",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 200 g of solvent.",
+    "o": [
+      "60 m",
+      "15 m",
+      "30 m",
+      "31.5 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 6 / 0.2 = 30 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m022",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 250 g of solvent.",
+    "o": [
+      "12 m",
+      "24 m",
+      "48 m",
+      "25.5 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 6 / 0.25 = 24 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m023",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 400 g of solvent.",
+    "o": [
+      "15 m",
+      "30 m",
+      "16.5 m",
+      "7.5 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 6 / 0.4 = 15 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m024",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 500 g of solvent.",
+    "o": [
+      "12 m",
+      "6 m",
+      "13.5 m",
+      "24 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 6 / 0.5 = 12 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m025",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 800 g of solvent.",
+    "o": [
+      "15 m",
+      "7.5 m",
+      "3.75 m",
+      "9 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 6 / 0.8 = 7.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m026",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 1000 g of solvent.",
+    "o": [
+      "7.5 m",
+      "3 m",
+      "12 m",
+      "6 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 6 / 1 = 6 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m027",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 1250 g of solvent.",
+    "o": [
+      "2.4 m",
+      "4.8 m",
+      "6.3 m",
+      "9.6 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 6 / 1.25 = 4.8 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m028",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 2000 g of solvent.",
+    "o": [
+      "3 m",
+      "4.5 m",
+      "6 m",
+      "1.5 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 6 / 2 = 3 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m029",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 2500 g of solvent.",
+    "o": [
+      "2.4 m",
+      "1.2 m",
+      "4.8 m",
+      "3.9 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 6 / 2.5 = 2.4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m030",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 6 mol of solute in 4000 g of solvent.",
+    "o": [
+      "1.5 m",
+      "0.75 m",
+      "3 m",
+      "2.25 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 6 / 4 = 1.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m031",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 200 g of solvent.",
+    "o": [
+      "41.5 m",
+      "20 m",
+      "80 m",
+      "40 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 8 / 0.2 = 40 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m032",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 250 g of solvent.",
+    "o": [
+      "16 m",
+      "32 m",
+      "33.5 m",
+      "64 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 8 / 0.25 = 32 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m033",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 400 g of solvent.",
+    "o": [
+      "20 m",
+      "21.5 m",
+      "40 m",
+      "10 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 8 / 0.4 = 20 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m034",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 500 g of solvent.",
+    "o": [
+      "17.5 m",
+      "16 m",
+      "8 m",
+      "32 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 8 / 0.5 = 16 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m035",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 800 g of solvent.",
+    "o": [
+      "11.5 m",
+      "10 m",
+      "5 m",
+      "20 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 8 / 0.8 = 10 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m036",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 1000 g of solvent.",
+    "o": [
+      "16 m",
+      "9.5 m",
+      "8 m",
+      "4 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 8 / 1 = 8 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m037",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 1250 g of solvent.",
+    "o": [
+      "3.2 m",
+      "7.9 m",
+      "12.8 m",
+      "6.4 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 8 / 1.25 = 6.4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m038",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 2000 g of solvent.",
+    "o": [
+      "5.5 m",
+      "4 m",
+      "8 m",
+      "2 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 8 / 2 = 4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m039",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 2500 g of solvent.",
+    "o": [
+      "6.4 m",
+      "4.7 m",
+      "1.6 m",
+      "3.2 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 8 / 2.5 = 3.2 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m040",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 8 mol of solute in 4000 g of solvent.",
+    "o": [
+      "4 m",
+      "2 m",
+      "3.5 m",
+      "1 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 8 / 4 = 2 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m041",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 200 g of solvent.",
+    "o": [
+      "50 m",
+      "51.5 m",
+      "25 m",
+      "100 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 10 / 0.2 = 50 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m042",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 250 g of solvent.",
+    "o": [
+      "20 m",
+      "40 m",
+      "41.5 m",
+      "80 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 10 / 0.25 = 40 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m043",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 400 g of solvent.",
+    "o": [
+      "25 m",
+      "26.5 m",
+      "50 m",
+      "12.5 m"
+    ],
+    "a": 0,
+    "e": "m = moles / kg of solvent = 10 / 0.4 = 25 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m044",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 500 g of solvent.",
+    "o": [
+      "21.5 m",
+      "20 m",
+      "10 m",
+      "40 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 10 / 0.5 = 20 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m045",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 800 g of solvent.",
+    "o": [
+      "25 m",
+      "6.25 m",
+      "14 m",
+      "12.5 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 10 / 0.8 = 12.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m046",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 1000 g of solvent.",
+    "o": [
+      "11.5 m",
+      "20 m",
+      "5 m",
+      "10 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 10 / 1 = 10 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m047",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 1250 g of solvent.",
+    "o": [
+      "16 m",
+      "4 m",
+      "8 m",
+      "9.5 m"
+    ],
+    "a": 2,
+    "e": "m = moles / kg of solvent = 10 / 1.25 = 8 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m048",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 2000 g of solvent.",
+    "o": [
+      "6.5 m",
+      "5 m",
+      "10 m",
+      "2.5 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 10 / 2 = 5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m049",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 2500 g of solvent.",
+    "o": [
+      "5.5 m",
+      "4 m",
+      "2 m",
+      "8 m"
+    ],
+    "a": 1,
+    "e": "m = moles / kg of solvent = 10 / 2.5 = 4 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m050",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Calculate the molality of a solution containing 10 mol of solute in 4000 g of solvent.",
+    "o": [
+      "1.25 m",
+      "4 m",
+      "5 m",
+      "2.5 m"
+    ],
+    "a": 3,
+    "e": "m = moles / kg of solvent = 10 / 4 = 2.5 m.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m051",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 250 K.",
+    "o": [
+      "2.05 atm",
+      "3.07 atm",
+      "1.02 atm",
+      "4.50 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.1 × 0.0821 × 250 = 2.05 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m052",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 270 K.",
+    "o": [
+      "2.22 atm",
+      "4.67 atm",
+      "1.11 atm",
+      "3.33 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.1 × 0.0821 × 270 = 2.22 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m053",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 280 K.",
+    "o": [
+      "3.45 atm",
+      "1.15 atm",
+      "4.75 atm",
+      "2.30 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.1 × 0.0821 × 280 = 2.30 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m054",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 290 K.",
+    "o": [
+      "3.57 atm",
+      "1.19 atm",
+      "2.38 atm",
+      "4.83 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.1 × 0.0821 × 290 = 2.38 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m055",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 300 K.",
+    "o": [
+      "1.23 atm",
+      "4.91 atm",
+      "2.46 atm",
+      "3.69 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.1 × 0.0821 × 300 = 2.46 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m056",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 310 K.",
+    "o": [
+      "2.55 atm",
+      "5.00 atm",
+      "1.27 atm",
+      "3.82 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.1 × 0.0821 × 310 = 2.55 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m057",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 320 K.",
+    "o": [
+      "5.08 atm",
+      "2.63 atm",
+      "3.94 atm",
+      "1.31 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.1 × 0.0821 × 320 = 2.63 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m058",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 350 K.",
+    "o": [
+      "2.87 atm",
+      "5.32 atm",
+      "4.30 atm",
+      "1.44 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.1 × 0.0821 × 350 = 2.87 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m059",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 400 K.",
+    "o": [
+      "1.64 atm",
+      "5.73 atm",
+      "3.28 atm",
+      "4.92 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.1 × 0.0821 × 400 = 3.28 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m060",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.1 M non-electrolyte solution at 450 K.",
+    "o": [
+      "3.69 atm",
+      "1.84 atm",
+      "5.54 atm",
+      "6.14 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.1 × 0.0821 × 450 = 3.69 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m061",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 250 K.",
+    "o": [
+      "6.17 atm",
+      "2.06 atm",
+      "4.11 atm",
+      "6.56 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.2 × 0.0821 × 250 = 4.11 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m062",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 270 K.",
+    "o": [
+      "4.43 atm",
+      "6.64 atm",
+      "2.21 atm",
+      "6.88 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.2 × 0.0821 × 270 = 4.43 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m063",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 280 K.",
+    "o": [
+      "2.30 atm",
+      "4.60 atm",
+      "6.90 atm",
+      "7.05 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.2 × 0.0821 × 280 = 4.60 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m064",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 290 K.",
+    "o": [
+      "2.38 atm",
+      "7.14 atm",
+      "4.76 atm",
+      "7.21 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.2 × 0.0821 × 290 = 4.76 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m065",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 300 K.",
+    "o": [
+      "2.46 atm",
+      "4.93 atm",
+      "7.39 atm",
+      "7.38 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.2 × 0.0821 × 300 = 4.93 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m066",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 310 K.",
+    "o": [
+      "7.63 atm",
+      "2.54 atm",
+      "5.09 atm",
+      "7.54 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.2 × 0.0821 × 310 = 5.09 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m067",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 320 K.",
+    "o": [
+      "2.62 atm",
+      "7.88 atm",
+      "5.25 atm",
+      "7.70 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.2 × 0.0821 × 320 = 5.25 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m068",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 350 K.",
+    "o": [
+      "8.20 atm",
+      "5.75 atm",
+      "8.62 atm",
+      "2.88 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.2 × 0.0821 × 350 = 5.75 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m069",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 400 K.",
+    "o": [
+      "9.02 atm",
+      "6.57 atm",
+      "9.86 atm",
+      "3.29 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.2 × 0.0821 × 400 = 6.57 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m070",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.2 M non-electrolyte solution at 450 K.",
+    "o": [
+      "11.08 atm",
+      "3.69 atm",
+      "9.84 atm",
+      "7.39 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.2 × 0.0821 × 450 = 7.39 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m071",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 250 K.",
+    "o": [
+      "3.08 atm",
+      "6.16 atm",
+      "8.61 atm",
+      "9.24 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.3 × 0.0821 × 250 = 6.16 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m072",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 270 K.",
+    "o": [
+      "3.33 atm",
+      "9.98 atm",
+      "9.10 atm",
+      "6.65 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.3 × 0.0821 × 270 = 6.65 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m073",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 280 K.",
+    "o": [
+      "10.35 atm",
+      "6.90 atm",
+      "3.45 atm",
+      "9.35 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.3 × 0.0821 × 280 = 6.90 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m074",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 290 K.",
+    "o": [
+      "9.59 atm",
+      "3.57 atm",
+      "10.71 atm",
+      "7.14 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.3 × 0.0821 × 290 = 7.14 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m075",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 300 K.",
+    "o": [
+      "7.39 atm",
+      "3.69 atm",
+      "11.08 atm",
+      "9.84 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.3 × 0.0821 × 300 = 7.39 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m076",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 310 K.",
+    "o": [
+      "3.82 atm",
+      "10.09 atm",
+      "7.64 atm",
+      "11.46 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.3 × 0.0821 × 310 = 7.64 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m077",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 320 K.",
+    "o": [
+      "3.94 atm",
+      "11.82 atm",
+      "7.88 atm",
+      "10.33 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.3 × 0.0821 × 320 = 7.88 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m078",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 350 K.",
+    "o": [
+      "8.62 atm",
+      "11.07 atm",
+      "4.31 atm",
+      "12.93 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.3 × 0.0821 × 350 = 8.62 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m079",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 400 K.",
+    "o": [
+      "4.92 atm",
+      "9.85 atm",
+      "14.77 atm",
+      "12.30 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.3 × 0.0821 × 400 = 9.85 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m080",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.3 M non-electrolyte solution at 450 K.",
+    "o": [
+      "11.08 atm",
+      "13.53 atm",
+      "16.62 atm",
+      "5.54 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.3 × 0.0821 × 450 = 11.08 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m081",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 250 K.",
+    "o": [
+      "4.11 atm",
+      "12.32 atm",
+      "10.66 atm",
+      "8.21 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.4 × 0.0821 × 250 = 8.21 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m082",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 270 K.",
+    "o": [
+      "4.43 atm",
+      "11.32 atm",
+      "13.30 atm",
+      "8.87 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.4 × 0.0821 × 270 = 8.87 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m083",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 280 K.",
+    "o": [
+      "13.80 atm",
+      "4.60 atm",
+      "11.65 atm",
+      "9.20 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.4 × 0.0821 × 280 = 9.20 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m084",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 290 K.",
+    "o": [
+      "4.76 atm",
+      "11.97 atm",
+      "9.52 atm",
+      "14.28 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.4 × 0.0821 × 290 = 9.52 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m085",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 300 K.",
+    "o": [
+      "4.92 atm",
+      "14.77 atm",
+      "12.30 atm",
+      "9.85 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.4 × 0.0821 × 300 = 9.85 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m086",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 310 K.",
+    "o": [
+      "5.09 atm",
+      "15.27 atm",
+      "10.18 atm",
+      "12.63 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.4 × 0.0821 × 310 = 10.18 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m087",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 320 K.",
+    "o": [
+      "10.51 atm",
+      "12.96 atm",
+      "5.25 atm",
+      "15.77 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.4 × 0.0821 × 320 = 10.51 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m088",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 350 K.",
+    "o": [
+      "5.75 atm",
+      "17.23 atm",
+      "11.49 atm",
+      "13.94 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.4 × 0.0821 × 350 = 11.49 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m089",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 400 K.",
+    "o": [
+      "15.59 atm",
+      "6.57 atm",
+      "19.71 atm",
+      "13.14 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.4 × 0.0821 × 400 = 13.14 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m090",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.4 M non-electrolyte solution at 450 K.",
+    "o": [
+      "14.78 atm",
+      "22.17 atm",
+      "17.23 atm",
+      "7.39 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.4 × 0.0821 × 450 = 14.78 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m091",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 250 K.",
+    "o": [
+      "15.39 atm",
+      "10.26 atm",
+      "12.71 atm",
+      "5.13 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.5 × 0.0821 × 250 = 10.26 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m092",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 270 K.",
+    "o": [
+      "5.54 atm",
+      "11.08 atm",
+      "13.53 atm",
+      "16.62 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.5 × 0.0821 × 270 = 11.08 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m093",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 280 K.",
+    "o": [
+      "11.49 atm",
+      "17.23 atm",
+      "13.94 atm",
+      "5.75 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.5 × 0.0821 × 280 = 11.49 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m094",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 290 K.",
+    "o": [
+      "5.95 atm",
+      "11.90 atm",
+      "17.85 atm",
+      "14.35 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.5 × 0.0821 × 290 = 11.90 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m095",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 300 K.",
+    "o": [
+      "18.48 atm",
+      "12.32 atm",
+      "14.77 atm",
+      "6.16 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.5 × 0.0821 × 300 = 12.32 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m096",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 310 K.",
+    "o": [
+      "12.73 atm",
+      "15.18 atm",
+      "6.37 atm",
+      "19.09 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.5 × 0.0821 × 310 = 12.73 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m097",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 320 K.",
+    "o": [
+      "15.59 atm",
+      "6.57 atm",
+      "19.71 atm",
+      "13.14 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.5 × 0.0821 × 320 = 13.14 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m098",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 350 K.",
+    "o": [
+      "7.18 atm",
+      "16.82 atm",
+      "14.37 atm",
+      "21.55 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.5 × 0.0821 × 350 = 14.37 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m099",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 400 K.",
+    "o": [
+      "8.21 atm",
+      "24.63 atm",
+      "18.87 atm",
+      "16.42 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.5 × 0.0821 × 400 = 16.42 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m100",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.5 M non-electrolyte solution at 450 K.",
+    "o": [
+      "20.92 atm",
+      "9.23 atm",
+      "18.47 atm",
+      "27.70 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.5 × 0.0821 × 450 = 18.47 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m101",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 250 K.",
+    "o": [
+      "6.16 atm",
+      "12.32 atm",
+      "18.48 atm",
+      "14.77 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.6 × 0.0821 × 250 = 12.32 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m102",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 270 K.",
+    "o": [
+      "15.75 atm",
+      "19.95 atm",
+      "6.65 atm",
+      "13.30 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.6 × 0.0821 × 270 = 13.30 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m103",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 280 K.",
+    "o": [
+      "6.89 atm",
+      "16.24 atm",
+      "13.79 atm",
+      "20.68 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.6 × 0.0821 × 280 = 13.79 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m104",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 290 K.",
+    "o": [
+      "7.14 atm",
+      "14.29 atm",
+      "16.74 atm",
+      "21.43 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.6 × 0.0821 × 290 = 14.29 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m105",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 300 K.",
+    "o": [
+      "14.78 atm",
+      "7.39 atm",
+      "17.23 atm",
+      "22.17 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.6 × 0.0821 × 300 = 14.78 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m106",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 310 K.",
+    "o": [
+      "15.27 atm",
+      "22.91 atm",
+      "7.63 atm",
+      "17.72 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.6 × 0.0821 × 310 = 15.27 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m107",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 320 K.",
+    "o": [
+      "15.76 atm",
+      "23.64 atm",
+      "18.21 atm",
+      "7.88 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.6 × 0.0821 × 320 = 15.76 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m108",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 350 K.",
+    "o": [
+      "25.86 atm",
+      "17.24 atm",
+      "19.69 atm",
+      "8.62 atm"
+    ],
+    "a": 1,
+    "e": "π = 0.6 × 0.0821 × 350 = 17.24 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m109",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 400 K.",
+    "o": [
+      "29.55 atm",
+      "22.15 atm",
+      "9.85 atm",
+      "19.70 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.6 × 0.0821 × 400 = 19.70 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m110",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.6 M non-electrolyte solution at 450 K.",
+    "o": [
+      "33.26 atm",
+      "24.62 atm",
+      "11.09 atm",
+      "22.17 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.6 × 0.0821 × 450 = 22.17 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m111",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 250 K.",
+    "o": [
+      "18.87 atm",
+      "24.63 atm",
+      "16.42 atm",
+      "8.21 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.8 × 0.0821 × 250 = 16.42 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m112",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 270 K.",
+    "o": [
+      "8.87 atm",
+      "26.59 atm",
+      "20.18 atm",
+      "17.73 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.8 × 0.0821 × 270 = 17.73 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m113",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 280 K.",
+    "o": [
+      "18.39 atm",
+      "27.59 atm",
+      "20.84 atm",
+      "9.20 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.8 × 0.0821 × 280 = 18.39 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m114",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 290 K.",
+    "o": [
+      "28.58 atm",
+      "9.53 atm",
+      "19.05 atm",
+      "21.50 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.8 × 0.0821 × 290 = 19.05 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m115",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 300 K.",
+    "o": [
+      "29.55 atm",
+      "9.85 atm",
+      "22.15 atm",
+      "19.70 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.8 × 0.0821 × 300 = 19.70 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m116",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 310 K.",
+    "o": [
+      "30.54 atm",
+      "22.81 atm",
+      "10.18 atm",
+      "20.36 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.8 × 0.0821 × 310 = 20.36 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m117",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 320 K.",
+    "o": [
+      "10.51 atm",
+      "23.47 atm",
+      "21.02 atm",
+      "31.53 atm"
+    ],
+    "a": 2,
+    "e": "π = 0.8 × 0.0821 × 320 = 21.02 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m118",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 350 K.",
+    "o": [
+      "11.49 atm",
+      "25.44 atm",
+      "34.48 atm",
+      "22.99 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.8 × 0.0821 × 350 = 22.99 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m119",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 400 K.",
+    "o": [
+      "13.13 atm",
+      "39.41 atm",
+      "28.72 atm",
+      "26.27 atm"
+    ],
+    "a": 3,
+    "e": "π = 0.8 × 0.0821 × 400 = 26.27 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m120",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 0.8 M non-electrolyte solution at 450 K.",
+    "o": [
+      "29.56 atm",
+      "44.34 atm",
+      "14.78 atm",
+      "32.01 atm"
+    ],
+    "a": 0,
+    "e": "π = 0.8 × 0.0821 × 450 = 29.56 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m121",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 250 K.",
+    "o": [
+      "22.98 atm",
+      "20.53 atm",
+      "30.80 atm",
+      "10.27 atm"
+    ],
+    "a": 1,
+    "e": "π = 1.0 × 0.0821 × 250 = 20.53 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m122",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 270 K.",
+    "o": [
+      "22.17 atm",
+      "24.62 atm",
+      "11.09 atm",
+      "33.26 atm"
+    ],
+    "a": 0,
+    "e": "π = 1.0 × 0.0821 × 270 = 22.17 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m123",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 280 K.",
+    "o": [
+      "22.99 atm",
+      "11.49 atm",
+      "34.48 atm",
+      "25.44 atm"
+    ],
+    "a": 0,
+    "e": "π = 1.0 × 0.0821 × 280 = 22.99 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m124",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 290 K.",
+    "o": [
+      "23.81 atm",
+      "26.26 atm",
+      "35.71 atm",
+      "11.90 atm"
+    ],
+    "a": 0,
+    "e": "π = 1.0 × 0.0821 × 290 = 23.81 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m125",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 300 K.",
+    "o": [
+      "36.95 atm",
+      "27.08 atm",
+      "12.31 atm",
+      "24.63 atm"
+    ],
+    "a": 3,
+    "e": "π = 1.0 × 0.0821 × 300 = 24.63 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m126",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 310 K.",
+    "o": [
+      "25.45 atm",
+      "27.90 atm",
+      "12.72 atm",
+      "38.17 atm"
+    ],
+    "a": 0,
+    "e": "π = 1.0 × 0.0821 × 310 = 25.45 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m127",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 320 K.",
+    "o": [
+      "26.27 atm",
+      "13.13 atm",
+      "28.72 atm",
+      "39.41 atm"
+    ],
+    "a": 0,
+    "e": "π = 1.0 × 0.0821 × 320 = 26.27 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m128",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 350 K.",
+    "o": [
+      "28.74 atm",
+      "43.11 atm",
+      "14.37 atm",
+      "31.19 atm"
+    ],
+    "a": 0,
+    "e": "π = 1.0 × 0.0821 × 350 = 28.74 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m129",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 400 K.",
+    "o": [
+      "35.29 atm",
+      "49.26 atm",
+      "16.42 atm",
+      "32.84 atm"
+    ],
+    "a": 3,
+    "e": "π = 1.0 × 0.0821 × 400 = 32.84 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m130",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.0 M non-electrolyte solution at 450 K.",
+    "o": [
+      "55.43 atm",
+      "39.40 atm",
+      "36.95 atm",
+      "18.48 atm"
+    ],
+    "a": 2,
+    "e": "π = 1.0 × 0.0821 × 450 = 36.95 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m131",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 250 K.",
+    "o": [
+      "24.63 atm",
+      "27.08 atm",
+      "36.95 atm",
+      "12.31 atm"
+    ],
+    "a": 0,
+    "e": "π = 1.2 × 0.0821 × 250 = 24.63 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m132",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 270 K.",
+    "o": [
+      "39.90 atm",
+      "13.30 atm",
+      "26.60 atm",
+      "29.05 atm"
+    ],
+    "a": 2,
+    "e": "π = 1.2 × 0.0821 × 270 = 26.60 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m133",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 280 K.",
+    "o": [
+      "13.79 atm",
+      "27.59 atm",
+      "41.38 atm",
+      "30.04 atm"
+    ],
+    "a": 1,
+    "e": "π = 1.2 × 0.0821 × 280 = 27.59 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m134",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 290 K.",
+    "o": [
+      "14.29 atm",
+      "42.86 atm",
+      "31.02 atm",
+      "28.57 atm"
+    ],
+    "a": 3,
+    "e": "π = 1.2 × 0.0821 × 290 = 28.57 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m135",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 300 K.",
+    "o": [
+      "44.34 atm",
+      "29.56 atm",
+      "32.01 atm",
+      "14.78 atm"
+    ],
+    "a": 1,
+    "e": "π = 1.2 × 0.0821 × 300 = 29.56 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m136",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 310 K.",
+    "o": [
+      "32.99 atm",
+      "45.81 atm",
+      "15.27 atm",
+      "30.54 atm"
+    ],
+    "a": 3,
+    "e": "π = 1.2 × 0.0821 × 310 = 30.54 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m137",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 320 K.",
+    "o": [
+      "33.98 atm",
+      "47.30 atm",
+      "31.53 atm",
+      "15.77 atm"
+    ],
+    "a": 2,
+    "e": "π = 1.2 × 0.0821 × 320 = 31.53 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m138",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 350 K.",
+    "o": [
+      "51.72 atm",
+      "34.48 atm",
+      "36.93 atm",
+      "17.24 atm"
+    ],
+    "a": 1,
+    "e": "π = 1.2 × 0.0821 × 350 = 34.48 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m139",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 400 K.",
+    "o": [
+      "41.86 atm",
+      "59.11 atm",
+      "39.41 atm",
+      "19.70 atm"
+    ],
+    "a": 2,
+    "e": "π = 1.2 × 0.0821 × 400 = 39.41 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m140",
+    "s": "chemistry",
+    "c": "chem12_ch01",
+    "topic": "Ch 1 NCERT Concept",
+    "q": "Find the osmotic pressure (π = CRT, R = 0.0821 L·atm·mol⁻¹·K⁻¹) of a 1.2 M non-electrolyte solution at 450 K.",
+    "o": [
+      "22.16 atm",
+      "44.33 atm",
+      "66.50 atm",
+      "46.78 atm"
+    ],
+    "a": 1,
+    "e": "π = 1.2 × 0.0821 × 450 = 44.33 atm.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 1"
+  },
+  {
+    "id": "pyq_c_m141",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 25 minutes?",
+    "o": [
+      "6,000 C",
+      "3,000 C",
+      "50 C",
+      "1,500 C"
+    ],
+    "a": 1,
+    "e": "t = 25 × 60 = 1500 s. Q = 2.0 × 1500 = 3,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m142",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 30 minutes?",
+    "o": [
+      "3,600 C",
+      "7,200 C",
+      "60 C",
+      "1,800 C"
+    ],
+    "a": 0,
+    "e": "t = 30 × 60 = 1800 s. Q = 2.0 × 1800 = 3,600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m143",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 40 minutes?",
+    "o": [
+      "4,800 C",
+      "80 C",
+      "2,400 C",
+      "9,600 C"
+    ],
+    "a": 0,
+    "e": "t = 40 × 60 = 2400 s. Q = 2.0 × 2400 = 4,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m144",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 50 minutes?",
+    "o": [
+      "12,000 C",
+      "3,000 C",
+      "6,000 C",
+      "100 C"
+    ],
+    "a": 2,
+    "e": "t = 50 × 60 = 3000 s. Q = 2.0 × 3000 = 6,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m145",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 60 minutes?",
+    "o": [
+      "3,600 C",
+      "7,200 C",
+      "14,400 C",
+      "120 C"
+    ],
+    "a": 1,
+    "e": "t = 60 × 60 = 3600 s. Q = 2.0 × 3600 = 7,200 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m146",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.0 A flows for 100 minutes?",
+    "o": [
+      "12,000 C",
+      "24,000 C",
+      "200 C",
+      "6,000 C"
+    ],
+    "a": 0,
+    "e": "t = 100 × 60 = 6000 s. Q = 2.0 × 6000 = 12,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m147",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 5 minutes?",
+    "o": [
+      "750 C",
+      "1,500 C",
+      "375 C",
+      "12 C"
+    ],
+    "a": 0,
+    "e": "t = 5 × 60 = 300 s. Q = 2.5 × 300 = 750 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m148",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 10 minutes?",
+    "o": [
+      "25 C",
+      "750 C",
+      "3,000 C",
+      "1,500 C"
+    ],
+    "a": 3,
+    "e": "t = 10 × 60 = 600 s. Q = 2.5 × 600 = 1,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m149",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 15 minutes?",
+    "o": [
+      "1,125 C",
+      "38 C",
+      "2,250 C",
+      "4,500 C"
+    ],
+    "a": 2,
+    "e": "t = 15 × 60 = 900 s. Q = 2.5 × 900 = 2,250 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m150",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 20 minutes?",
+    "o": [
+      "50 C",
+      "1,500 C",
+      "3,000 C",
+      "6,000 C"
+    ],
+    "a": 2,
+    "e": "t = 20 × 60 = 1200 s. Q = 2.5 × 1200 = 3,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m151",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 25 minutes?",
+    "o": [
+      "7,500 C",
+      "3,750 C",
+      "1,875 C",
+      "62 C"
+    ],
+    "a": 1,
+    "e": "t = 25 × 60 = 1500 s. Q = 2.5 × 1500 = 3,750 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m152",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 30 minutes?",
+    "o": [
+      "4,500 C",
+      "75 C",
+      "9,000 C",
+      "2,250 C"
+    ],
+    "a": 0,
+    "e": "t = 30 × 60 = 1800 s. Q = 2.5 × 1800 = 4,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m153",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 40 minutes?",
+    "o": [
+      "6,000 C",
+      "100 C",
+      "3,000 C",
+      "12,000 C"
+    ],
+    "a": 0,
+    "e": "t = 40 × 60 = 2400 s. Q = 2.5 × 2400 = 6,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m154",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 50 minutes?",
+    "o": [
+      "15,000 C",
+      "3,750 C",
+      "125 C",
+      "7,500 C"
+    ],
+    "a": 3,
+    "e": "t = 50 × 60 = 3000 s. Q = 2.5 × 3000 = 7,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m155",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 60 minutes?",
+    "o": [
+      "150 C",
+      "4,500 C",
+      "9,000 C",
+      "18,000 C"
+    ],
+    "a": 2,
+    "e": "t = 60 × 60 = 3600 s. Q = 2.5 × 3600 = 9,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m156",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 2.5 A flows for 100 minutes?",
+    "o": [
+      "15,000 C",
+      "30,000 C",
+      "250 C",
+      "7,500 C"
+    ],
+    "a": 0,
+    "e": "t = 100 × 60 = 6000 s. Q = 2.5 × 6000 = 15,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m157",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 5 minutes?",
+    "o": [
+      "15 C",
+      "900 C",
+      "450 C",
+      "1,800 C"
+    ],
+    "a": 1,
+    "e": "t = 5 × 60 = 300 s. Q = 3.0 × 300 = 900 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m158",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 10 minutes?",
+    "o": [
+      "1,800 C",
+      "3,600 C",
+      "900 C",
+      "30 C"
+    ],
+    "a": 0,
+    "e": "t = 10 × 60 = 600 s. Q = 3.0 × 600 = 1,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m159",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 15 minutes?",
+    "o": [
+      "5,400 C",
+      "2,700 C",
+      "1,350 C",
+      "45 C"
+    ],
+    "a": 1,
+    "e": "t = 15 × 60 = 900 s. Q = 3.0 × 900 = 2,700 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m160",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 20 minutes?",
+    "o": [
+      "1,800 C",
+      "7,200 C",
+      "60 C",
+      "3,600 C"
+    ],
+    "a": 3,
+    "e": "t = 20 × 60 = 1200 s. Q = 3.0 × 1200 = 3,600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m161",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 25 minutes?",
+    "o": [
+      "4,500 C",
+      "75 C",
+      "9,000 C",
+      "2,250 C"
+    ],
+    "a": 0,
+    "e": "t = 25 × 60 = 1500 s. Q = 3.0 × 1500 = 4,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m162",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 30 minutes?",
+    "o": [
+      "10,800 C",
+      "90 C",
+      "5,400 C",
+      "2,700 C"
+    ],
+    "a": 2,
+    "e": "t = 30 × 60 = 1800 s. Q = 3.0 × 1800 = 5,400 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m163",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 40 minutes?",
+    "o": [
+      "7,200 C",
+      "120 C",
+      "3,600 C",
+      "14,400 C"
+    ],
+    "a": 0,
+    "e": "t = 40 × 60 = 2400 s. Q = 3.0 × 2400 = 7,200 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m164",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 50 minutes?",
+    "o": [
+      "9,000 C",
+      "150 C",
+      "18,000 C",
+      "4,500 C"
+    ],
+    "a": 0,
+    "e": "t = 50 × 60 = 3000 s. Q = 3.0 × 3000 = 9,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m165",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 60 minutes?",
+    "o": [
+      "180 C",
+      "5,400 C",
+      "10,800 C",
+      "21,600 C"
+    ],
+    "a": 2,
+    "e": "t = 60 × 60 = 3600 s. Q = 3.0 × 3600 = 10,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m166",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 3.0 A flows for 100 minutes?",
+    "o": [
+      "9,000 C",
+      "36,000 C",
+      "300 C",
+      "18,000 C"
+    ],
+    "a": 3,
+    "e": "t = 100 × 60 = 6000 s. Q = 3.0 × 6000 = 18,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m167",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 5 minutes?",
+    "o": [
+      "1,200 C",
+      "20 C",
+      "600 C",
+      "2,400 C"
+    ],
+    "a": 0,
+    "e": "t = 5 × 60 = 300 s. Q = 4.0 × 300 = 1,200 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m168",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 10 minutes?",
+    "o": [
+      "40 C",
+      "4,800 C",
+      "1,200 C",
+      "2,400 C"
+    ],
+    "a": 3,
+    "e": "t = 10 × 60 = 600 s. Q = 4.0 × 600 = 2,400 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m169",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 15 minutes?",
+    "o": [
+      "60 C",
+      "3,600 C",
+      "1,800 C",
+      "7,200 C"
+    ],
+    "a": 1,
+    "e": "t = 15 × 60 = 900 s. Q = 4.0 × 900 = 3,600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m170",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 20 minutes?",
+    "o": [
+      "9,600 C",
+      "2,400 C",
+      "4,800 C",
+      "80 C"
+    ],
+    "a": 2,
+    "e": "t = 20 × 60 = 1200 s. Q = 4.0 × 1200 = 4,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m171",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 25 minutes?",
+    "o": [
+      "12,000 C",
+      "100 C",
+      "3,000 C",
+      "6,000 C"
+    ],
+    "a": 3,
+    "e": "t = 25 × 60 = 1500 s. Q = 4.0 × 1500 = 6,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m172",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 30 minutes?",
+    "o": [
+      "7,200 C",
+      "14,400 C",
+      "3,600 C",
+      "120 C"
+    ],
+    "a": 0,
+    "e": "t = 30 × 60 = 1800 s. Q = 4.0 × 1800 = 7,200 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m173",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 40 minutes?",
+    "o": [
+      "19,200 C",
+      "160 C",
+      "9,600 C",
+      "4,800 C"
+    ],
+    "a": 2,
+    "e": "t = 40 × 60 = 2400 s. Q = 4.0 × 2400 = 9,600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m174",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 50 minutes?",
+    "o": [
+      "200 C",
+      "6,000 C",
+      "24,000 C",
+      "12,000 C"
+    ],
+    "a": 3,
+    "e": "t = 50 × 60 = 3000 s. Q = 4.0 × 3000 = 12,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m175",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 60 minutes?",
+    "o": [
+      "28,800 C",
+      "7,200 C",
+      "14,400 C",
+      "240 C"
+    ],
+    "a": 2,
+    "e": "t = 60 × 60 = 3600 s. Q = 4.0 × 3600 = 14,400 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m176",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 4.0 A flows for 100 minutes?",
+    "o": [
+      "400 C",
+      "12,000 C",
+      "24,000 C",
+      "48,000 C"
+    ],
+    "a": 2,
+    "e": "t = 100 × 60 = 6000 s. Q = 4.0 × 6000 = 24,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m177",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 5 minutes?",
+    "o": [
+      "3,000 C",
+      "750 C",
+      "1,500 C",
+      "25 C"
+    ],
+    "a": 2,
+    "e": "t = 5 × 60 = 300 s. Q = 5.0 × 300 = 1,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m178",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 10 minutes?",
+    "o": [
+      "50 C",
+      "1,500 C",
+      "6,000 C",
+      "3,000 C"
+    ],
+    "a": 3,
+    "e": "t = 10 × 60 = 600 s. Q = 5.0 × 600 = 3,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m179",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 15 minutes?",
+    "o": [
+      "4,500 C",
+      "2,250 C",
+      "9,000 C",
+      "75 C"
+    ],
+    "a": 0,
+    "e": "t = 15 × 60 = 900 s. Q = 5.0 × 900 = 4,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m180",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 20 minutes?",
+    "o": [
+      "12,000 C",
+      "3,000 C",
+      "100 C",
+      "6,000 C"
+    ],
+    "a": 3,
+    "e": "t = 20 × 60 = 1200 s. Q = 5.0 × 1200 = 6,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m181",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 25 minutes?",
+    "o": [
+      "3,750 C",
+      "125 C",
+      "7,500 C",
+      "15,000 C"
+    ],
+    "a": 2,
+    "e": "t = 25 × 60 = 1500 s. Q = 5.0 × 1500 = 7,500 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m182",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 30 minutes?",
+    "o": [
+      "150 C",
+      "9,000 C",
+      "18,000 C",
+      "4,500 C"
+    ],
+    "a": 1,
+    "e": "t = 30 × 60 = 1800 s. Q = 5.0 × 1800 = 9,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m183",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 40 minutes?",
+    "o": [
+      "12,000 C",
+      "200 C",
+      "24,000 C",
+      "6,000 C"
+    ],
+    "a": 0,
+    "e": "t = 40 × 60 = 2400 s. Q = 5.0 × 2400 = 12,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m184",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 50 minutes?",
+    "o": [
+      "250 C",
+      "15,000 C",
+      "30,000 C",
+      "7,500 C"
+    ],
+    "a": 1,
+    "e": "t = 50 × 60 = 3000 s. Q = 5.0 × 3000 = 15,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m185",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 60 minutes?",
+    "o": [
+      "36,000 C",
+      "9,000 C",
+      "300 C",
+      "18,000 C"
+    ],
+    "a": 3,
+    "e": "t = 60 × 60 = 3600 s. Q = 5.0 × 3600 = 18,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m186",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 5.0 A flows for 100 minutes?",
+    "o": [
+      "15,000 C",
+      "500 C",
+      "30,000 C",
+      "60,000 C"
+    ],
+    "a": 2,
+    "e": "t = 100 × 60 = 6000 s. Q = 5.0 × 6000 = 30,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m187",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 5 minutes?",
+    "o": [
+      "1,800 C",
+      "900 C",
+      "30 C",
+      "3,600 C"
+    ],
+    "a": 0,
+    "e": "t = 5 × 60 = 300 s. Q = 6.0 × 300 = 1,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m188",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 10 minutes?",
+    "o": [
+      "60 C",
+      "3,600 C",
+      "7,200 C",
+      "1,800 C"
+    ],
+    "a": 1,
+    "e": "t = 10 × 60 = 600 s. Q = 6.0 × 600 = 3,600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m189",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 15 minutes?",
+    "o": [
+      "2,700 C",
+      "5,400 C",
+      "90 C",
+      "10,800 C"
+    ],
+    "a": 1,
+    "e": "t = 15 × 60 = 900 s. Q = 6.0 × 900 = 5,400 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m190",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 20 minutes?",
+    "o": [
+      "3,600 C",
+      "7,200 C",
+      "14,400 C",
+      "120 C"
+    ],
+    "a": 1,
+    "e": "t = 20 × 60 = 1200 s. Q = 6.0 × 1200 = 7,200 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m191",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 25 minutes?",
+    "o": [
+      "9,000 C",
+      "18,000 C",
+      "4,500 C",
+      "150 C"
+    ],
+    "a": 0,
+    "e": "t = 25 × 60 = 1500 s. Q = 6.0 × 1500 = 9,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m192",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 30 minutes?",
+    "o": [
+      "180 C",
+      "10,800 C",
+      "5,400 C",
+      "21,600 C"
+    ],
+    "a": 1,
+    "e": "t = 30 × 60 = 1800 s. Q = 6.0 × 1800 = 10,800 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m193",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 40 minutes?",
+    "o": [
+      "240 C",
+      "28,800 C",
+      "14,400 C",
+      "7,200 C"
+    ],
+    "a": 2,
+    "e": "t = 40 × 60 = 2400 s. Q = 6.0 × 2400 = 14,400 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m194",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 50 minutes?",
+    "o": [
+      "36,000 C",
+      "18,000 C",
+      "9,000 C",
+      "300 C"
+    ],
+    "a": 1,
+    "e": "t = 50 × 60 = 3000 s. Q = 6.0 × 3000 = 18,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m195",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 60 minutes?",
+    "o": [
+      "43,200 C",
+      "360 C",
+      "10,800 C",
+      "21,600 C"
+    ],
+    "a": 3,
+    "e": "t = 60 × 60 = 3600 s. Q = 6.0 × 3600 = 21,600 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m196",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "How much electric charge (Q = I × t) passes when a current of 6.0 A flows for 100 minutes?",
+    "o": [
+      "72,000 C",
+      "600 C",
+      "36,000 C",
+      "18,000 C"
+    ],
+    "a": 2,
+    "e": "t = 100 × 60 = 6000 s. Q = 6.0 × 6000 = 36,000 C.",
+    "d": "e",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m197",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.1 V.",
+    "o": [
+      "9.7 kJ/mol",
+      "-9.7 kJ/mol",
+      "-4.8 kJ/mol",
+      "-19.4 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.1 = -9.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m198",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.2 V.",
+    "o": [
+      "-9.7 kJ/mol",
+      "19.3 kJ/mol",
+      "-19.3 kJ/mol",
+      "-38.6 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.2 = -19.3 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m199",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.3 V.",
+    "o": [
+      "-28.9 kJ/mol",
+      "-57.8 kJ/mol",
+      "28.9 kJ/mol",
+      "-14.4 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.3 = -28.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m200",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.4 V.",
+    "o": [
+      "-77.2 kJ/mol",
+      "-19.3 kJ/mol",
+      "38.6 kJ/mol",
+      "-38.6 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.4 = -38.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m201",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.5 V.",
+    "o": [
+      "-24.1 kJ/mol",
+      "-96.4 kJ/mol",
+      "-48.2 kJ/mol",
+      "48.2 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.5 = -48.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m202",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.6 V.",
+    "o": [
+      "-28.9 kJ/mol",
+      "-115.8 kJ/mol",
+      "57.9 kJ/mol",
+      "-57.9 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.6 = -57.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m203",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.7 V.",
+    "o": [
+      "67.5 kJ/mol",
+      "-67.5 kJ/mol",
+      "-135.0 kJ/mol",
+      "-33.8 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.7 = -67.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m204",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.8 V.",
+    "o": [
+      "77.2 kJ/mol",
+      "-38.6 kJ/mol",
+      "-77.2 kJ/mol",
+      "-154.4 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.8 = -77.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m205",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 0.9 V.",
+    "o": [
+      "-173.8 kJ/mol",
+      "86.9 kJ/mol",
+      "-86.9 kJ/mol",
+      "-43.5 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 0.9 = -86.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m206",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.0 V.",
+    "o": [
+      "-48.2 kJ/mol",
+      "96.5 kJ/mol",
+      "-96.5 kJ/mol",
+      "-193.0 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.0 = -96.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m207",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.1 V.",
+    "o": [
+      "-53.1 kJ/mol",
+      "-106.2 kJ/mol",
+      "106.2 kJ/mol",
+      "-212.4 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.1 = -106.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m208",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.2 V.",
+    "o": [
+      "-115.8 kJ/mol",
+      "-231.6 kJ/mol",
+      "115.8 kJ/mol",
+      "-57.9 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.2 = -115.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m209",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.3 V.",
+    "o": [
+      "-251.0 kJ/mol",
+      "125.5 kJ/mol",
+      "-62.8 kJ/mol",
+      "-125.5 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.3 = -125.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m210",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.4 V.",
+    "o": [
+      "-135.1 kJ/mol",
+      "-270.2 kJ/mol",
+      "135.1 kJ/mol",
+      "-67.5 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.4 = -135.1 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m211",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.5 V.",
+    "o": [
+      "144.8 kJ/mol",
+      "-289.6 kJ/mol",
+      "-144.8 kJ/mol",
+      "-72.4 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.5 = -144.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m212",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.6 V.",
+    "o": [
+      "-154.4 kJ/mol",
+      "154.4 kJ/mol",
+      "-77.2 kJ/mol",
+      "-308.8 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.6 = -154.4 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m213",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.7 V.",
+    "o": [
+      "164.0 kJ/mol",
+      "-82.0 kJ/mol",
+      "-328.0 kJ/mol",
+      "-164.0 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.7 = -164.0 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m214",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.8 V.",
+    "o": [
+      "-173.7 kJ/mol",
+      "173.7 kJ/mol",
+      "-347.4 kJ/mol",
+      "-86.8 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.8 = -173.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m215",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 1.9 V.",
+    "o": [
+      "-183.3 kJ/mol",
+      "-366.6 kJ/mol",
+      "-91.7 kJ/mol",
+      "183.3 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 1.9 = -183.3 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m216",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.0 V.",
+    "o": [
+      "-96.5 kJ/mol",
+      "193.0 kJ/mol",
+      "-193.0 kJ/mol",
+      "-386.0 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.0 = -193.0 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m217",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.1 V.",
+    "o": [
+      "202.7 kJ/mol",
+      "-405.4 kJ/mol",
+      "-202.7 kJ/mol",
+      "-101.3 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.1 = -202.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m218",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.2 V.",
+    "o": [
+      "-212.3 kJ/mol",
+      "-106.2 kJ/mol",
+      "212.3 kJ/mol",
+      "-424.6 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.2 = -212.3 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m219",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.3 V.",
+    "o": [
+      "-443.8 kJ/mol",
+      "221.9 kJ/mol",
+      "-111.0 kJ/mol",
+      "-221.9 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.3 = -221.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m220",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.4 V.",
+    "o": [
+      "-231.6 kJ/mol",
+      "-463.2 kJ/mol",
+      "231.6 kJ/mol",
+      "-115.8 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.4 = -231.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m221",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.5 V.",
+    "o": [
+      "-482.4 kJ/mol",
+      "241.2 kJ/mol",
+      "-241.2 kJ/mol",
+      "-120.6 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.5 = -241.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m222",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.6 V.",
+    "o": [
+      "-250.9 kJ/mol",
+      "-125.5 kJ/mol",
+      "-501.8 kJ/mol",
+      "250.9 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.6 = -250.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m223",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.7 V.",
+    "o": [
+      "-130.3 kJ/mol",
+      "260.6 kJ/mol",
+      "-260.6 kJ/mol",
+      "-521.2 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.7 = -260.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m224",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.8 V.",
+    "o": [
+      "-540.4 kJ/mol",
+      "-270.2 kJ/mol",
+      "270.2 kJ/mol",
+      "-135.1 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.8 = -270.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m225",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 2.9 V.",
+    "o": [
+      "-139.9 kJ/mol",
+      "-559.6 kJ/mol",
+      "279.8 kJ/mol",
+      "-279.8 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 2.9 = -279.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m226",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.0 V.",
+    "o": [
+      "289.5 kJ/mol",
+      "-144.8 kJ/mol",
+      "-289.5 kJ/mol",
+      "-579.0 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.0 = -289.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m227",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.1 V.",
+    "o": [
+      "299.2 kJ/mol",
+      "-598.4 kJ/mol",
+      "-149.6 kJ/mol",
+      "-299.2 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.1 = -299.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m228",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.2 V.",
+    "o": [
+      "-617.6 kJ/mol",
+      "-308.8 kJ/mol",
+      "-154.4 kJ/mol",
+      "308.8 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.2 = -308.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m229",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.3 V.",
+    "o": [
+      "-318.4 kJ/mol",
+      "-159.2 kJ/mol",
+      "318.4 kJ/mol",
+      "-636.8 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.3 = -318.4 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m230",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.4 V.",
+    "o": [
+      "-656.2 kJ/mol",
+      "-328.1 kJ/mol",
+      "328.1 kJ/mol",
+      "-164.1 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.4 = -328.1 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m231",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.5 V.",
+    "o": [
+      "337.8 kJ/mol",
+      "-168.9 kJ/mol",
+      "-337.8 kJ/mol",
+      "-675.6 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.5 = -337.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m232",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.6 V.",
+    "o": [
+      "-694.8 kJ/mol",
+      "-347.4 kJ/mol",
+      "347.4 kJ/mol",
+      "-173.7 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.6 = -347.4 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m233",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.7 V.",
+    "o": [
+      "-714.2 kJ/mol",
+      "-357.1 kJ/mol",
+      "-178.6 kJ/mol",
+      "357.1 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.7 = -357.1 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m234",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.8 V.",
+    "o": [
+      "366.7 kJ/mol",
+      "-366.7 kJ/mol",
+      "-183.3 kJ/mol",
+      "-733.4 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.8 = -366.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m235",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 1 and E°_cell = 3.9 V.",
+    "o": [
+      "-376.3 kJ/mol",
+      "376.3 kJ/mol",
+      "-752.6 kJ/mol",
+      "-188.2 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −1 × 96.5 × 3.9 = -376.3 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m236",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.1 V.",
+    "o": [
+      "-9.7 kJ/mol",
+      "-19.3 kJ/mol",
+      "19.3 kJ/mol",
+      "-38.6 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.1 = -19.3 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m237",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.2 V.",
+    "o": [
+      "-38.6 kJ/mol",
+      "-77.2 kJ/mol",
+      "-19.3 kJ/mol",
+      "38.6 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.2 = -38.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m238",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.3 V.",
+    "o": [
+      "-28.9 kJ/mol",
+      "-115.8 kJ/mol",
+      "57.9 kJ/mol",
+      "-57.9 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.3 = -57.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m239",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.4 V.",
+    "o": [
+      "-77.2 kJ/mol",
+      "-154.4 kJ/mol",
+      "-38.6 kJ/mol",
+      "77.2 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.4 = -77.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m240",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.5 V.",
+    "o": [
+      "96.5 kJ/mol",
+      "-96.5 kJ/mol",
+      "-193.0 kJ/mol",
+      "-48.2 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.5 = -96.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m241",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.6 V.",
+    "o": [
+      "-231.6 kJ/mol",
+      "-57.9 kJ/mol",
+      "115.8 kJ/mol",
+      "-115.8 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.6 = -115.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m242",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.7 V.",
+    "o": [
+      "-135.1 kJ/mol",
+      "-67.5 kJ/mol",
+      "-270.2 kJ/mol",
+      "135.1 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.7 = -135.1 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m243",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.8 V.",
+    "o": [
+      "-77.2 kJ/mol",
+      "-154.4 kJ/mol",
+      "-308.8 kJ/mol",
+      "154.4 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.8 = -154.4 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m244",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 0.9 V.",
+    "o": [
+      "-86.8 kJ/mol",
+      "173.7 kJ/mol",
+      "-173.7 kJ/mol",
+      "-347.4 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 0.9 = -173.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m245",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.0 V.",
+    "o": [
+      "-386.0 kJ/mol",
+      "193.0 kJ/mol",
+      "-193.0 kJ/mol",
+      "-96.5 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.0 = -193.0 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m246",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.1 V.",
+    "o": [
+      "-106.2 kJ/mol",
+      "-424.6 kJ/mol",
+      "-212.3 kJ/mol",
+      "212.3 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.1 = -212.3 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m247",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.2 V.",
+    "o": [
+      "-231.6 kJ/mol",
+      "-115.8 kJ/mol",
+      "-463.2 kJ/mol",
+      "231.6 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.2 = -231.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m248",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.3 V.",
+    "o": [
+      "-250.9 kJ/mol",
+      "250.9 kJ/mol",
+      "-125.5 kJ/mol",
+      "-501.8 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.3 = -250.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m249",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.4 V.",
+    "o": [
+      "270.2 kJ/mol",
+      "-135.1 kJ/mol",
+      "-540.4 kJ/mol",
+      "-270.2 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.4 = -270.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m250",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.5 V.",
+    "o": [
+      "-579.0 kJ/mol",
+      "289.5 kJ/mol",
+      "-144.8 kJ/mol",
+      "-289.5 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.5 = -289.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m251",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.6 V.",
+    "o": [
+      "-154.4 kJ/mol",
+      "-617.6 kJ/mol",
+      "-308.8 kJ/mol",
+      "308.8 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.6 = -308.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m252",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.7 V.",
+    "o": [
+      "-328.1 kJ/mol",
+      "328.1 kJ/mol",
+      "-164.1 kJ/mol",
+      "-656.2 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.7 = -328.1 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m253",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.8 V.",
+    "o": [
+      "-347.4 kJ/mol",
+      "347.4 kJ/mol",
+      "-694.8 kJ/mol",
+      "-173.7 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.8 = -347.4 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m254",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 1.9 V.",
+    "o": [
+      "366.7 kJ/mol",
+      "-366.7 kJ/mol",
+      "-183.3 kJ/mol",
+      "-733.4 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 1.9 = -366.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m255",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.0 V.",
+    "o": [
+      "-386.0 kJ/mol",
+      "-772.0 kJ/mol",
+      "386.0 kJ/mol",
+      "-193.0 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.0 = -386.0 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m256",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.1 V.",
+    "o": [
+      "-810.6 kJ/mol",
+      "-405.3 kJ/mol",
+      "405.3 kJ/mol",
+      "-202.7 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.1 = -405.3 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m257",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.2 V.",
+    "o": [
+      "-424.6 kJ/mol",
+      "424.6 kJ/mol",
+      "-212.3 kJ/mol",
+      "-849.2 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.2 = -424.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m258",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.3 V.",
+    "o": [
+      "-887.8 kJ/mol",
+      "-443.9 kJ/mol",
+      "-221.9 kJ/mol",
+      "443.9 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.3 = -443.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m259",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.4 V.",
+    "o": [
+      "-463.2 kJ/mol",
+      "-231.6 kJ/mol",
+      "463.2 kJ/mol",
+      "-926.4 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.4 = -463.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m260",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.5 V.",
+    "o": [
+      "482.5 kJ/mol",
+      "-965.0 kJ/mol",
+      "-241.2 kJ/mol",
+      "-482.5 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.5 = -482.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m261",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.6 V.",
+    "o": [
+      "-501.8 kJ/mol",
+      "501.8 kJ/mol",
+      "-250.9 kJ/mol",
+      "-1003.6 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.6 = -501.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m262",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.7 V.",
+    "o": [
+      "-260.6 kJ/mol",
+      "521.1 kJ/mol",
+      "-1042.2 kJ/mol",
+      "-521.1 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.7 = -521.1 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m263",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.8 V.",
+    "o": [
+      "-540.4 kJ/mol",
+      "-1080.8 kJ/mol",
+      "540.4 kJ/mol",
+      "-270.2 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.8 = -540.4 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m264",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 2.9 V.",
+    "o": [
+      "-559.7 kJ/mol",
+      "559.7 kJ/mol",
+      "-279.9 kJ/mol",
+      "-1119.4 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 2.9 = -559.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m265",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.0 V.",
+    "o": [
+      "579.0 kJ/mol",
+      "-289.5 kJ/mol",
+      "-1158.0 kJ/mol",
+      "-579.0 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.0 = -579.0 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m266",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.1 V.",
+    "o": [
+      "-598.3 kJ/mol",
+      "598.3 kJ/mol",
+      "-1196.6 kJ/mol",
+      "-299.1 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.1 = -598.3 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m267",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.2 V.",
+    "o": [
+      "-308.8 kJ/mol",
+      "617.6 kJ/mol",
+      "-617.6 kJ/mol",
+      "-1235.2 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.2 = -617.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m268",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.3 V.",
+    "o": [
+      "-318.4 kJ/mol",
+      "636.9 kJ/mol",
+      "-636.9 kJ/mol",
+      "-1273.8 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.3 = -636.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m269",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.4 V.",
+    "o": [
+      "-328.1 kJ/mol",
+      "-656.2 kJ/mol",
+      "-1312.4 kJ/mol",
+      "656.2 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.4 = -656.2 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m270",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.5 V.",
+    "o": [
+      "-337.8 kJ/mol",
+      "-1351.0 kJ/mol",
+      "675.5 kJ/mol",
+      "-675.5 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.5 = -675.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m271",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.6 V.",
+    "o": [
+      "-347.4 kJ/mol",
+      "-1389.6 kJ/mol",
+      "-694.8 kJ/mol",
+      "694.8 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.6 = -694.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m272",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.7 V.",
+    "o": [
+      "-357.1 kJ/mol",
+      "-1428.2 kJ/mol",
+      "-714.1 kJ/mol",
+      "714.1 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.7 = -714.1 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m273",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.8 V.",
+    "o": [
+      "-366.7 kJ/mol",
+      "-733.4 kJ/mol",
+      "733.4 kJ/mol",
+      "-1466.8 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.8 = -733.4 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m274",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 2 and E°_cell = 3.9 V.",
+    "o": [
+      "-752.7 kJ/mol",
+      "752.7 kJ/mol",
+      "-376.4 kJ/mol",
+      "-1505.4 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −2 × 96.5 × 3.9 = -752.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m275",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.1 V.",
+    "o": [
+      "-58.0 kJ/mol",
+      "-29.0 kJ/mol",
+      "29.0 kJ/mol",
+      "-14.5 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.1 = -29.0 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m276",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.2 V.",
+    "o": [
+      "-57.9 kJ/mol",
+      "57.9 kJ/mol",
+      "-115.8 kJ/mol",
+      "-28.9 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.2 = -57.9 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m277",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.3 V.",
+    "o": [
+      "-86.8 kJ/mol",
+      "-43.4 kJ/mol",
+      "-173.6 kJ/mol",
+      "86.8 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.3 = -86.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m278",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.4 V.",
+    "o": [
+      "-115.8 kJ/mol",
+      "-57.9 kJ/mol",
+      "115.8 kJ/mol",
+      "-231.6 kJ/mol"
+    ],
+    "a": 0,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.4 = -115.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m279",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.5 V.",
+    "o": [
+      "-72.4 kJ/mol",
+      "-289.6 kJ/mol",
+      "-144.8 kJ/mol",
+      "144.8 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.5 = -144.8 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m280",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.6 V.",
+    "o": [
+      "-347.4 kJ/mol",
+      "173.7 kJ/mol",
+      "-173.7 kJ/mol",
+      "-86.8 kJ/mol"
+    ],
+    "a": 2,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.6 = -173.7 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m281",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.7 V.",
+    "o": [
+      "202.6 kJ/mol",
+      "-202.6 kJ/mol",
+      "-101.3 kJ/mol",
+      "-405.2 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.7 = -202.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m282",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.8 V.",
+    "o": [
+      "-463.2 kJ/mol",
+      "-115.8 kJ/mol",
+      "231.6 kJ/mol",
+      "-231.6 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.8 = -231.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m283",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 0.9 V.",
+    "o": [
+      "-130.3 kJ/mol",
+      "-260.6 kJ/mol",
+      "260.6 kJ/mol",
+      "-521.2 kJ/mol"
+    ],
+    "a": 1,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 0.9 = -260.6 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
+  },
+  {
+    "id": "pyq_c_m284",
+    "s": "chemistry",
+    "c": "chem12_ch02",
+    "topic": "Ch 2 NCERT Concept",
+    "q": "Calculate ΔG° (F = 96,500 C/mol) for a cell reaction with n = 3 and E°_cell = 1.0 V.",
+    "o": [
+      "289.5 kJ/mol",
+      "-579.0 kJ/mol",
+      "-144.8 kJ/mol",
+      "-289.5 kJ/mol"
+    ],
+    "a": 3,
+    "e": "ΔG° = −nFE° = −3 × 96.5 × 1.0 = -289.5 kJ/mol.",
+    "d": "m",
+    "type": "Numerical",
+    "sourceType": "NCERT_PRACTICE",
+    "boardYear": null,
+    "ncertRef": "Class 12 Chemistry Ch 2"
   }
 ]

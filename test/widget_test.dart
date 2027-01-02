@@ -107,13 +107,13 @@ void main() {
     }
   });
 
-  test('Phase 1 PYQ banks contain 200 unique questions per subject across all 37 chapters', () {
+  test('Phase 1 PYQ banks contain 500 unique questions per subject (1,500 total) across all 37 chapters', () {
     final globalIds = <String>{};
     for (final subj in BioSubject.values) {
       final file = File('assets/data/pyq_${subj.code}.json');
       expect(file.existsSync(), true, reason: 'Missing ${file.path}');
       final raw = jsonDecode(file.readAsStringSync()) as List<dynamic>;
-      expect(raw.length, 200, reason: '${subj.label} PYQ bank must have 200 questions');
+      expect(raw.length, 500, reason: '${subj.label} PYQ bank must have 500 questions');
 
       final expectedChapters = chaptersForSubject(subj).map((c) => c.id).toSet();
       final seenChapters = <String>{};
@@ -139,10 +139,14 @@ void main() {
         expect((m['topic'] as String).trim().isNotEmpty, true);
         expect((m['type'] as String).trim().isNotEmpty, true);
         expect((m['ncertRef'] as String).trim().isNotEmpty, true);
-        expect(['BOARD_PRACTICE', 'EXACT_PYQ'].contains(m['sourceType']), true);
-        if (m['sourceType'] == 'BOARD_PRACTICE') {
+        expect(
+          ['BOARD_PRACTICE', 'NCERT_PRACTICE', 'EXACT_PYQ']
+              .contains(m['sourceType']),
+          true,
+        );
+        if (m['sourceType'] != 'EXACT_PYQ') {
           expect(m['boardYear'], isNull,
-              reason: 'BOARD_PRACTICE question $id must not fabricate boardYear');
+              reason: 'Non-EXACT_PYQ question $id must not fabricate boardYear');
         }
       }
 

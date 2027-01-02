@@ -95,7 +95,9 @@ class PyqQuestionCard extends StatelessWidget {
                         ? (item.boardYear != null
                             ? 'VERIFIED PYQ · ${item.boardYear}'
                             : 'VERIFIED PYQ')
-                        : 'BOARD PRACTICE',
+                        : (item.sourceType == 'NCERT_PRACTICE'
+                            ? 'NCERT PRACTICE'
+                            : 'BOARD PRACTICE'),
                     color: sourceBadgeColor,
                     outlined: !isExactPyq,
                   ),

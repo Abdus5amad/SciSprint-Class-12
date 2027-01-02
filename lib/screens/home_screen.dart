@@ -704,7 +704,7 @@ class HomeScreen extends StatelessWidget {
                   iconBg: const Color(0xFF102A1C),
                   iconColor: const Color(0xFF34D37B),
                   title: 'PYQ & Exam Bank',
-                  subtitle: '600 CBSE-pattern Qs',
+                  subtitle: '1,500 NCERT & Board Qs',
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => PyqBankScreen(appState: appState),

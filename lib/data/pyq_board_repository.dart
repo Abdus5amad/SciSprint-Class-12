@@ -52,8 +52,8 @@ List<Map<String, dynamic>> _decodePyqJson(String raw) {
   return decoded.cast<Map<String, dynamic>>();
 }
 
-/// Loads **200 unique Class 12 Board Practice & PYQ-Pattern questions per subject**
-/// (600 total: 200 Biology + 200 Chemistry + 200 Physics) strictly offline from
+/// Loads **500 unique Class 12 Board Practice & NCERT questions per subject**
+/// (1,500 total: 500 Biology + 500 Chemistry + 500 Physics) strictly offline from
 /// `assets/data/pyq_*.json` covering all 37 NCERT Class 12 chapters.
 /// JSON parsing runs in a background isolate via [compute] to avoid main-thread jank.
 /// Never fabricates official CBSE paper years or exact PYQ labels.
@@ -63,7 +63,7 @@ class PyqBoardRepository {
 
   final Map<BioSubject, List<PyqBoardItem>> _cache = {};
 
-  static const int questionsPerSubject = 200;
+  static const int questionsPerSubject = 500;
 
   static String _assetFor(BioSubject s) => switch (s) {
         BioSubject.biology => 'assets/data/pyq_biology.json',
@@ -88,6 +88,9 @@ class PyqBoardRepository {
       return boardYear != null
           ? 'Verified PYQ · CBSE $boardYear'
           : 'Verified PYQ';
+    }
+    if (sourceType == 'NCERT_PRACTICE') {
+      return 'NCERT Practice';
     }
     return 'Board Practice · NCERT';
   }
